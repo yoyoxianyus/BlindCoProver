@@ -1,0 +1,15 @@
+.work/
+.venv/
+.env
+.env.*
+*.eco
+*.pyc
+__pycache__/
+.DS_Store
+.ruff_cache/
+.pytest_cache/
+**/.pending-*
+results/v4/*/
+results/public/
+results/live/
+*.zip

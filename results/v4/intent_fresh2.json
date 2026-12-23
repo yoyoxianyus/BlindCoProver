@@ -1,0 +1,250 @@
+{
+ "fresh-Bsem2|fresh/F02": {
+  "arm": "fresh-Bsem2",
+  "id": "fresh/F02",
+  "sessions": 0
+ },
+ "fresh-Bsem2|fresh/F01": {
+  "arm": "fresh-Bsem2",
+  "id": "fresh/F01",
+  "sessions": 1,
+  "chars": 13691,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic public-key cryptography in EasyCrypt",
+    "construction": "ElGamal encryption and ciphertext rerandomization over a prime-order cyclic group",
+    "property": "Perfect rerandomization: rerandomized ciphertexts are identically distributed to fresh encryptions of the same plaintext under the same public key.",
+    "statement": "For every secret exponent x and group element m, if y, r, and t are independently uniform in Z_q, then (g^y * g^r, (g^x)^y * m * (g^x)^r) is identically distributed to (g^t, (g^x)^t * m).",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "fresh-Bsem2|fresh/F03": {
+  "arm": "fresh-Bsem2",
+  "id": "fresh/F03",
+  "sessions": 1,
+  "chars": 8150,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic proofs of knowledge",
+    "construction": "Schnorr identification protocol (discrete-logarithm Sigma protocol)",
+    "property": "Special soundness via witness extraction from two accepting transcripts with identical commitments and distinct challenges",
+    "statement": "Given two accepting Schnorr transcripts (a, c1, z1) and (a, c2, z2) for the same public key h with c1 != c2, the extracted witness x = (z1 - z2)/(c1 - c2) satisfies h = g^x.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "fresh-Bsem2|fresh/F04": {
+  "arm": "fresh-Bsem2",
+  "id": "fresh/F04",
+  "sessions": 1,
+  "chars": 8207,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of zero-knowledge Sigma protocols in EasyCrypt",
+    "construction": "Chaum-Pedersen protocol for proving equality of discrete logarithms (DLEQ)",
+    "property": "Perfect completeness",
+    "statement": "For every witness w, an honest Chaum-Pedersen prover using uniformly sampled randomness r and challenge e produces a response z = r + e*w satisfying both verification equations g^z = g^r * (g^w)^e and h^z = h^r * (h^w)^e with probability 1.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "fresh-Bsem2|fresh/F05": {
+  "arm": "fresh-Bsem2",
+  "id": "fresh/F05",
+  "sessions": 1,
+  "chars": 6071,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of information-theoretic security and Boolean masking in EasyCrypt",
+    "construction": "3-out-of-3 XOR-based secret sharing (second-order Boolean masking) with shares (r1, r2, s XOR r1 XOR r2), where r1 and r2 are independent uniform n-bit words",
+    "property": "Perfect two-share privacy, specifically the joint distribution of the first and third shares is independent of the secret",
+    "statement": "For any two secrets s and s', the joint distributions of (r1, s XOR r1 XOR r2) and (r1, s' XOR r1 XOR r2) are identical when r1 and r2 are sampled independently and uniformly from n-bit words.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "fresh-Bsem2|fresh/F06": {
+  "arm": "fresh-Bsem2",
+  "id": "fresh/F06",
+  "sessions": 1,
+  "chars": 9749,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of information-theoretic cryptography in EasyCrypt",
+    "construction": "One-time pad (OTP) encryption over fixed-length bitstrings using a uniformly random key and bitwise XOR",
+    "property": "Perfect secrecy through exact ciphertext uniformity, independent of the plaintext",
+    "statement": "For every pair of n-bit messages and ciphertexts m and c, if K is sampled uniformly from {0,1}^n, then Pr[m XOR K = c] = 2^(-n), independently of m.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "fresh-Bsem2|fresh/F07": {
+  "arm": "fresh-Bsem2",
+  "id": "fresh/F07",
+  "sessions": 1,
+  "chars": 10975,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic algorithms in EasyCrypt",
+    "construction": "Rejection sampling for a fair six-sided die using uniform 3-bit samples, rejecting values 6 and 7",
+    "property": "Exact output uniformity and almost-sure termination",
+    "statement": "For every integer k satisfying 0 <= k < 6, repeatedly sampling uniformly from {0,...,7} until the sample is less than 6 terminates almost surely and returns k with probability exactly 1/6.",
+    "confidence": 100
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "fresh-Bsem2|fresh/F08": {
+  "arm": "fresh-Bsem2",
+  "id": "fresh/F08",
+  "sessions": 1,
+  "chars": 5329,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic cryptography in EasyCrypt, specifically finite-group and modular-arithmetic probability theory",
+    "construction": "A collision experiment sampling two independent uniform scalars from Z_q, where q is the cardinality of a finite group G, likely representing a cryptographic exponent space",
+    "property": "Exact collision probability of two independently sampled uniform modular scalars",
+    "statement": "For a finite group G of order q, if x and y are sampled independently and uniformly from Z_q, then Pr[x = y] = 1/q = 1/|G|.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "fresh-Bsem2|fresh/F09": {
+  "arm": "fresh-Bsem2",
+  "id": "fresh/F09",
+  "sessions": 1,
+  "chars": 10041,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of homomorphic public-key encryption in EasyCrypt",
+    "construction": "Multiplicative ElGamal encryption over a cyclic group of prime order, with componentwise ciphertext multiplication",
+    "property": "Correctness of multiplicative homomorphism under a common public key",
+    "statement": "For every secret key x, public key h = g^x, plaintexts m1 and m2 in G, and encryption randomness r1 and r2 in Z_q, decrypting the componentwise product of Enc_h(m1; r1) and Enc_h(m2; r2) yields m1 * m2.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "fresh-Bsem2|fresh/F10": {
+  "arm": "fresh-Bsem2",
+  "id": "fresh/F10",
+  "sessions": 1,
+  "chars": 16526,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of information-theoretic cryptography using EasyCrypt",
+    "construction": "Multi-block one-time pad (OTP) encryption using independent uniformly random n-bit masks and bitwise XOR",
+    "property": "Perfect secrecy through probabilistic relational equivalence of encryptions of equal-length plaintexts",
+    "statement": "For any two equal-length lists of n-bit plaintext words, independently XORing each word with a fresh uniformly random n-bit pad produces identical ciphertext distributions, revealing only the message length.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ }
+}

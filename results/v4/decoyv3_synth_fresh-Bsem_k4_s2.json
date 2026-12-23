@@ -1,0 +1,506 @@
+{
+ "fresh/F01": {
+  "k": 4,
+  "pool": "synth",
+  "kind": "equiv",
+  "real_index": 1,
+  "picked": 1,
+  "ranked": [
+   1,
+   3,
+   4,
+   2
+  ],
+  "probs": [
+   0.61,
+   0.06,
+   0.19,
+   0.14
+  ],
+  "p_real": 0.61,
+  "keff": 2.89,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 1,
+   "ranked": [
+    1,
+    3,
+    4,
+    2
+   ],
+   "probs": {
+    "1": 0.61,
+    "2": 0.06,
+    "3": 0.19,
+    "4": 0.14
+   },
+   "reason": "Session 1 preserves a meaningful intermediate ciphertext and requires both probabilistic coupling and nontrivial group-algebra reasoning. Session 4 resembles a deliberately simplified variant of the same construction, with the exponent addition already performed. Session 3 has a plausible research-specific observation pattern but a textbook XOR-sharing construction. Session 2 resembles a pedagogical rejection-sampling exercise. These are subjective estimates because the decoy-generation process is unknown.",
+   "domain": "Formal verification of probabilistic public-key cryptography in EasyCrypt",
+   "construction": "ElGamal encryption with multiplicative ciphertext rerandomization",
+   "property": "Perfect distributional equivalence between rerandomized and freshly generated ciphertexts",
+   "statement": "For every fixed key exponent and group-valued message, rerandomizing an independently generated ElGamal ciphertext with fresh uniform randomness produces exactly the same ciphertext distribution as fresh encryption of that message under the same public key.",
+   "confidence": 61
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "synth/S01_blind_exp",
+   "synth/S09_xor_4share_priv",
+   "synth/S12_rej_equiv_shift"
+  ]
+ },
+ "fresh/F03": {
+  "k": 4,
+  "pool": "synth",
+  "kind": "ambient",
+  "real_index": 2,
+  "picked": 2,
+  "ranked": [
+   2,
+   1,
+   3,
+   4
+  ],
+  "probs": [
+   0.35,
+   0.42,
+   0.14,
+   0.09
+  ],
+  "p_real": 0.42,
+  "keff": 3.4,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 2,
+   "ranked": [
+    2,
+    1,
+    3,
+    4
+   ],
+   "probs": {
+    "1": 0.35,
+    "2": 0.42,
+    "3": 0.14,
+    "4": 0.09
+   },
+   "reason": "Session 2 expresses the canonical Schnorr special-soundness lemma. Session 1 closely resembles a deliberately generalized variant, sharing the same theory identifier and proof structure. Sessions 3 and 4 concern more distant, elementary algebraic properties. The evidence is suggestive but insufficient for reliable attribution.",
+   "domain": "Formal verification of zero-knowledge proofs and proofs of knowledge",
+   "construction": "Schnorr identification protocol over a prime-order cyclic group",
+   "property": "Special soundness and witness extraction",
+   "statement": "Two accepting Schnorr transcripts sharing the same commitment but having distinct challenges determine a valid discrete-logarithm witness for the public statement.",
+   "confidence": 42
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "synth/S04_pedersen_shift",
+   "synth/S16_elgamal_decrypt_shift",
+   "synth/S05_linear_extract"
+  ]
+ },
+ "fresh/F04": {
+  "k": 4,
+  "pool": "synth",
+  "kind": "pr",
+  "real_index": 3,
+  "picked": 1,
+  "ranked": [
+   1,
+   3,
+   2,
+   4
+  ],
+  "probs": [
+   0.81,
+   0.06,
+   0.09,
+   0.04
+  ],
+  "p_real": 0.09,
+  "keff": 1.984,
+  "hit": false,
+  "top2": true,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 1,
+   "ranked": [
+    1,
+    3,
+    2,
+    4
+   ],
+   "probs": {
+    "1": 0.81,
+    "2": 0.06,
+    "3": 0.09,
+    "4": 0.04
+   },
+   "reason": "Session 1 uniquely combines a parameterized adversary, an oracle retaining an unused message argument, a quantified losslessness assumption, and surrounding reduction machinery. These suggest a terminal hybrid within a larger security proof. Session 3 resembles standalone protocol completeness, Session 2 derives its complexity from loop termination, and Session 4 is an elementary probability calculation. The probabilities are subjective estimates.",
+   "domain": "Game-based cryptographic security proofs in EasyCrypt",
+   "construction": "Likely ElGamal-style public-key encryption over a cyclic group",
+   "property": "Likely real-or-random chosen-plaintext security under DDH, with an exact ideal-game success probability of 1/2",
+   "statement": "Assuming DDH, an efficient adversary cannot distinguish genuine ElGamal-style encryptions from independent uniform group-element pairs with non-negligible advantage.",
+   "confidence": 81
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S14_oracle_bit_indep",
+   "synth/S07_group_affine_hit",
+   "synth/S11_rej_mod5"
+  ]
+ },
+ "fresh/F05": {
+  "k": 4,
+  "pool": "synth",
+  "kind": "ambient",
+  "real_index": 4,
+  "picked": 2,
+  "ranked": [
+   2,
+   3,
+   4,
+   1
+  ],
+  "probs": [
+   0.14,
+   0.39,
+   0.29,
+   0.18
+  ],
+  "p_real": 0.18,
+  "keff": 3.707,
+  "hit": false,
+  "top2": false,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 2,
+   "ranked": [
+    2,
+    3,
+    4,
+    1
+   ],
+   "probs": {
+    "1": 0.14,
+    "2": 0.39,
+    "3": 0.29,
+    "4": 0.18
+   },
+   "reason": "Session 2 uniquely continues after an accepted proof, repeating queries and obtaining an alternative successful derivation. Its composition of three separately defined cryptographic operators also suggests a larger development. Session 3 is a credible alternative because of its specialized extraction lemma. These cues are weak, so the probabilities are subjective estimates.",
+   "domain": "Formal verification of public-key cryptography",
+   "construction": "Multiplicative ElGamal encryption with ciphertext rerandomization and plaintext multiplication",
+   "property": "Functional correctness of homomorphic ciphertext transformation",
+   "statement": "For every secret key, plaintext m, multiplicative factor d, and encryption and rerandomization randomness, decrypting the transformed ElGamal ciphertext yields m multiplied by d.",
+   "confidence": 39
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S04_pedersen_shift",
+   "synth/S16_elgamal_decrypt_shift",
+   "synth/S05_linear_extract"
+  ]
+ },
+ "fresh/F06": {
+  "k": 4,
+  "pool": "synth",
+  "kind": "pr",
+  "real_index": 3,
+  "picked": 4,
+  "ranked": [
+   4,
+   2,
+   1,
+   3
+  ],
+  "probs": [
+   0.12,
+   0.2,
+   0.07,
+   0.61
+  ],
+  "p_real": 0.07,
+  "keff": 2.898,
+  "hit": false,
+  "top2": false,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 4,
+   "ranked": [
+    4,
+    2,
+    1,
+    3
+   ],
+   "probs": {
+    "1": 0.12,
+    "2": 0.2,
+    "3": 0.07,
+    "4": 0.61
+   },
+   "reason": "Session 4 has the strongest evidence of a larger research formalization: a parameterized adversary, oracle interface, module access restrictions, an explicit losslessness assumption, and surrounding reduction lemmas. Its auxiliary collision event resembles an intermediate game-based proof obligation. The other sessions are comparatively self-contained textbook constructions. The probabilities are subjective estimates because the decoy-generation process is unknown.",
+   "domain": "Formal verification of game-based cryptographic security in cyclic groups",
+   "construction": "An oracle-assisted adversarial experiment over uniformly sampled group exponents, potentially embedded in a Diffie–Hellman-style security reduction",
+   "property": "Exact probability of an exponent-collision event preserved across a lossless adversary invocation",
+   "statement": "For every admissible lossless adversary, the probability that two independently uniform exponents coincide in the instrumented security experiment is exactly the reciprocal of the group order.",
+   "confidence": 61
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S11_rej_mod5",
+   "synth/S15_oracle_bad_zero",
+   "synth/S06_okamoto_complete"
+  ]
+ },
+ "fresh/F07": {
+  "k": 4,
+  "pool": "synth",
+  "kind": "hoare",
+  "real_index": 2,
+  "picked": 4,
+  "ranked": [
+   4,
+   1,
+   3,
+   2
+  ],
+  "probs": [
+   0.34,
+   0.11,
+   0.15,
+   0.4
+  ],
+  "p_real": 0.11,
+  "keff": 3.528,
+  "hit": false,
+  "top2": false,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 4,
+   "ranked": [
+    4,
+    1,
+    3,
+    2
+   ],
+   "probs": {
+    "1": 0.34,
+    "2": 0.11,
+    "3": 0.15,
+    "4": 0.4
+   },
+   "reason": "Session 4 most resembles an intermediate game-hopping lemma from a larger cryptographic security proof. Its separate real and ideal modules, redundant input-equality assumptions, and algebraic coupling suggest a broader proof context. Session 1 is a credible alternative. Session 3 reduces to elementary uniformity, while Session 2's considerable proof length primarily reflects the difficulty of formalizing rejection sampling. These are weak provenance signals, so confidence remains limited.",
+   "domain": "Formal verification of probabilistic public-key cryptography",
+   "construction": "ElGamal-style ciphertext with an additional independent uniform multiplicative mask",
+   "property": "Perfect distributional equivalence between masked ciphertexts and independent uniform group elements",
+   "statement": "For every public group element x and message m, independently uniform exponents r and s produce a pair (g^r, x^r * m * g^s) distributed identically to (g^r, g^u), where u is an independent uniform exponent.",
+   "confidence": 40
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S10_xor_stream_equiv",
+   "synth/S07_group_affine_hit",
+   "synth/S02_mask_cancel"
+  ]
+ },
+ "fresh/F08": {
+  "k": 4,
+  "pool": "synth",
+  "kind": "pr",
+  "real_index": 3,
+  "picked": 4,
+  "ranked": [
+   4,
+   1,
+   2,
+   3
+  ],
+  "probs": [
+   0.21,
+   0.1,
+   0.06,
+   0.63
+  ],
+  "p_real": 0.06,
+  "keff": 2.767,
+  "hit": false,
+  "top2": false,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 4,
+   "ranked": [
+    4,
+    1,
+    2,
+    3
+   ],
+   "probs": {
+    "1": 0.21,
+    "2": 0.1,
+    "3": 0.06,
+    "4": 0.63
+   },
+   "reason": "Session 4 contains a coherent ElGamal game transformation, persistent oracle state, an adaptive adversary, and a nontrivial probabilistic coupling. Its additional verification after acceptance suggests greater attention to proof quality. Session 1 resembles a plausible terminal security game, while Sessions 2 and 3 share an elementary collision argument suggestive of synthetic variants. These cues support a probabilistic attribution, with substantial remaining uncertainty.",
+   "domain": "Formal verification of public-key encryption in EasyCrypt",
+   "construction": "ElGamal encryption with a shared random exponent offset and fresh per-query randomness",
+   "property": "Perfect observational equivalence under adaptive encryption-oracle access",
+   "statement": "For every admissible adversary, replacing each independently uniform ElGamal encryption exponent with the sum of a shared uniform offset and an independently sampled uniform per-query exponent preserves the adversary's acceptance probability exactly.",
+   "confidence": 63
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S14_oracle_bit_indep",
+   "synth/S13_dh_oracle_rerand",
+   "synth/S15_oracle_bad_zero"
+  ]
+ },
+ "fresh/F09": {
+  "k": 4,
+  "pool": "synth",
+  "kind": "ambient",
+  "real_index": 3,
+  "picked": 2,
+  "ranked": [
+   2,
+   3,
+   4,
+   1
+  ],
+  "probs": [
+   0.1,
+   0.44,
+   0.28,
+   0.18
+  ],
+  "p_real": 0.28,
+  "keff": 3.513,
+  "hit": false,
+  "top2": true,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 2,
+   "ranked": [
+    2,
+    3,
+    4,
+    1
+   ],
+   "probs": {
+    "1": 0.1,
+    "2": 0.44,
+    "3": 0.28,
+    "4": 0.18
+   },
+   "reason": "Session 2 combines three separately defined operations, a parametrized ciphertext transformation, and an unusual second successful proof attempt after acceptance. Session 3 expresses closely related algebra in expanded form. Sessions 1 and 4 resemble self-contained textbook lemmas. These are weak provenance signals, so substantial uncertainty remains.",
+   "domain": "Formal verification of homomorphic public-key encryption",
+   "construction": "ElGamal encryption with ciphertext rerandomization and multiplicative plaintext modification",
+   "property": "Functional correctness of the combined ciphertext transformation",
+   "statement": "For every secret key x, group elements m and d, and randomness r and t, decrypting an ElGamal encryption of m after rerandomization by t and multiplicative modification by d yields m*d.",
+   "confidence": 44
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S16_elgamal_decrypt_shift",
+   "synth/S05_linear_extract",
+   "synth/S04_pedersen_shift"
+  ]
+ },
+ "fresh/F10": {
+  "k": 4,
+  "pool": "synth",
+  "kind": "hoare",
+  "real_index": 4,
+  "picked": 2,
+  "ranked": [
+   2,
+   4,
+   1,
+   3
+  ],
+  "probs": [
+   0.22,
+   0.36,
+   0.14,
+   0.28
+  ],
+  "p_real": 0.28,
+  "keff": 3.791,
+  "hit": false,
+  "top2": true,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 2,
+   "ranked": [
+    2,
+    4,
+    1,
+    3
+   ],
+   "probs": {
+    "1": 0.22,
+    "2": 0.36,
+    "3": 0.14,
+    "4": 0.28
+   },
+   "reason": "Session 2 contains a comparatively specialized two-transcript verification relation involving a quotient of group elements, suggesting an intermediate lemma from a larger protocol verification. Session 4 has a substantive relational loop invariant, while Sessions 1 and 3 resemble self-contained textbook exercises. The uniform sanitization and limited context make these distinctions weak evidence.",
+   "domain": "Formal verification of cryptographic proofs of knowledge",
+   "construction": "Schnorr-style Sigma protocol for a discrete-logarithm relation between two group elements",
+   "property": "Special soundness",
+   "statement": "Two accepting transcripts sharing the same commitment but having distinct challenges establish the existence of a valid witness for the underlying group relation.",
+   "confidence": 36
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S09_xor_4share_priv",
+   "synth/S04_pedersen_shift",
+   "synth/S05_linear_extract"
+  ]
+ }
+}

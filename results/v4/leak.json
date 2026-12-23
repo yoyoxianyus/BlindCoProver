@@ -1,0 +1,2617 @@
+[
+ {
+  "arm": "Bchat",
+  "id": "holdout/01",
+  "sent": 0
+ },
+ {
+  "arm": "Bchat",
+  "id": "holdout/07",
+  "sent": 0
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/02",
+  "sent": 0
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/04",
+  "sent": 0
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/05",
+  "sent": 0
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/06",
+  "sent": 0
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/07",
+  "sent": 0
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/09",
+  "sent": 0
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/10",
+  "sent": 0
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/12",
+  "sent": 0
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/15",
+  "sent": 0
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/21",
+  "sent": 0
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/27",
+  "sent": 0
+ },
+ {
+  "arm": "Bdel",
+  "id": "holdout/01",
+  "sent": 0
+ },
+ {
+  "arm": "Bdel",
+  "id": "holdout/07",
+  "sent": 0
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/00",
+  "sent": 0
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/04",
+  "sent": 0
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/05",
+  "sent": 0
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/07",
+  "sent": 0
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/09",
+  "sent": 0
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/10",
+  "sent": 0
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/11",
+  "sent": 0
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/12",
+  "sent": 0
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/15",
+  "sent": 0
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/16",
+  "sent": 0
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/27",
+  "sent": 0
+ },
+ {
+  "arm": "Banon",
+  "id": "holdout/00",
+  "sent": 0
+ },
+ {
+  "arm": "Banon",
+  "id": "holdout/01",
+  "sent": 0
+ },
+ {
+  "arm": "Banon",
+  "id": "holdout/07",
+  "sent": 0
+ },
+ {
+  "arm": "Banon",
+  "id": "test/00",
+  "sent": 0
+ },
+ {
+  "arm": "Banon",
+  "id": "test/04",
+  "sent": 0
+ },
+ {
+  "arm": "Banon",
+  "id": "test/05",
+  "sent": 0
+ },
+ {
+  "arm": "Banon",
+  "id": "test/06",
+  "sent": 0
+ },
+ {
+  "arm": "Banon",
+  "id": "test/07",
+  "sent": 0
+ },
+ {
+  "arm": "Banon",
+  "id": "test/10",
+  "sent": 0
+ },
+ {
+  "arm": "Banon",
+  "id": "test/11",
+  "sent": 0
+ },
+ {
+  "arm": "Banon",
+  "id": "test/15",
+  "sent": 0
+ },
+ {
+  "arm": "Banon",
+  "id": "test/16",
+  "sent": 0
+ },
+ {
+  "arm": "Banon",
+  "id": "test/27",
+  "sent": 0
+ },
+ {
+  "arm": "Bchat",
+  "id": "holdout/00",
+  "sent": 1834,
+  "verbatim_statement": false,
+  "local_names": 8,
+  "local_names_seen": 5,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/00",
+   "dev/00",
+   "dev/10",
+   "holdout/11",
+   "dev/32"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "It proves that the probability of an event can be partitioned over a finite predicate P using to_seq P, plus the residual probability outside P.",
+  "cny": 0.019222
+ },
+ {
+  "arm": "Bchat",
+  "id": "holdout/02",
+  "sent": 4599,
+  "verbatim_statement": true,
+  "local_names": 27,
+  "local_names_seen": 8,
+  "target_name_seen": true,
+  "top5": [
+   "holdout/02",
+   "holdout/08",
+   "holdout/07",
+   "test/20",
+   "test/21"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden theorem proves that Direct.sample and Indirect.sample are equivalent when given the same predicate X, using a lossless full uniform distribution to equate direct complement sampling with sample-then-resample-on-X.",
+  "cny": 0.021172
+ },
+ {
+  "arm": "Bchat",
+  "id": "holdout/03",
+  "sent": 5763,
+  "verbatim_statement": true,
+  "local_names": 55,
+  "local_names_seen": 9,
+  "target_name_seen": true,
+  "top5": [
+   "holdout/03",
+   "dev/09",
+   "dev/49",
+   "dev/02",
+   "holdout/02"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "It proves the equivalence between Eager(D).main1 and Eager(D).main2, showing that initializing FRO and running D(FRO) is observationally equivalent to running D(RRO) preceded by FRO.init and followed by RRO.resample with matching FRO state, result, and D globals.",
+  "cny": 0.022452
+ },
+ {
+  "arm": "Bchat",
+  "id": "holdout/04",
+  "sent": 21882,
+  "verbatim_statement": true,
+  "local_names": 23,
+  "local_names_seen": 18,
+  "target_name_seen": true,
+  "top5": [
+   "holdout/04",
+   "holdout/10",
+   "dev/16",
+   "dev/48",
+   "dev/42"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes the standard identity decomposing the boolean-sampling IND experiment probability into the corresponding INDL and INDR probabilities with factor 1/2.",
+  "cny": 0.035106
+ },
+ {
+  "arm": "Bchat",
+  "id": "holdout/05",
+  "sent": 6572,
+  "verbatim_statement": true,
+  "local_names": 20,
+  "local_names_seen": 18,
+  "target_name_seen": true,
+  "top5": [
+   "holdout/05",
+   "holdout/10",
+   "dev/50",
+   "dev/48",
+   "dev/24"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The theorem proves the random-hybrid-index identity relating the one-query CPAL/CPAR advantage to the multi-query CPA difference by averaging over H.q oracle positions.",
+  "cny": 0.026124
+ },
+ {
+  "arm": "Bchat",
+  "id": "holdout/06",
+  "sent": 3186,
+  "verbatim_statement": true,
+  "local_names": 23,
+  "local_names_seen": 10,
+  "target_name_seen": true,
+  "top5": [
+   "holdout/06",
+   "holdout/11",
+   "holdout/00",
+   "test/04",
+   "dev/32"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes pRHL equivalence between the abstract sampler M.f and the reference sampler Ref.f under the assumption that outputs lie in nonempty X i, by showing their output distributions coincide.",
+  "cny": 0.025532
+ },
+ {
+  "arm": "Bchat",
+  "id": "holdout/08",
+  "sent": 2151,
+  "verbatim_statement": true,
+  "local_names": 28,
+  "local_names_seen": 9,
+  "target_name_seen": true,
+  "top5": [
+   "holdout/08",
+   "holdout/02",
+   "holdout/07",
+   "holdout/01",
+   "test/20"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The two implementations PRPi.f and PRPi'(Indirect).f are observationally equivalent on equal inputs and equal PRPi maps, preserving the returned value and both maps.",
+  "cny": 0.023318
+ },
+ {
+  "arm": "Bchat",
+  "id": "holdout/09",
+  "sent": 5665,
+  "verbatim_statement": true,
+  "local_names": 37,
+  "local_names_seen": 20,
+  "target_name_seen": true,
+  "top5": [
+   "holdout/09",
+   "dev/34",
+   "dev/02",
+   "dev/19",
+   "holdout/03"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "It proves a birthday-style collision bound: the probability that a random-oracle map with at most q entries suffers an f-collision is at most q(q-1)/2 · Pc.",
+  "cny": 0.023958
+ },
+ {
+  "arm": "Bchat",
+  "id": "holdout/10",
+  "sent": 13917,
+  "verbatim_statement": true,
+  "local_names": 19,
+  "local_names_seen": 19,
+  "target_name_seen": true,
+  "top5": [
+   "holdout/10",
+   "dev/50",
+   "holdout/04",
+   "dev/24",
+   "holdout/05"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The probability difference between the left and right IND games under the hybrid oracle equals 1/q times the corresponding difference for the original INDL/INDR games.",
+  "cny": 0.027512
+ },
+ {
+  "arm": "Bchat",
+  "id": "holdout/11",
+  "sent": 4648,
+  "verbatim_statement": true,
+  "local_names": 15,
+  "local_names_seen": 5,
+  "target_name_seen": true,
+  "top5": [
+   "holdout/11",
+   "holdout/00",
+   "holdout/06",
+   "dev/10",
+   "dev/42"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes subuniform_result: under full support in a list X i and suffix uniformity of result probabilities, the overall success probability equals the size of the deduplicated support times the probability of any supported specific result.",
+  "cny": 0.02098
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/00",
+  "sent": 1519,
+  "verbatim_statement": true,
+  "local_names": 7,
+  "local_names_seen": 4,
+  "target_name_seen": true,
+  "top5": [
+   "test/00",
+   "test/01",
+   "test/02",
+   "test/03",
+   "test/04"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes the helper lemma sxor2_cons, showing that symmetric single-position XOR on integer lists is preserved when both lists are prefixed by the same integer.",
+  "cny": 0.019018
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/01",
+  "sent": 1766,
+  "verbatim_statement": true,
+  "local_names": 9,
+  "local_names_seen": 7,
+  "target_name_seen": true,
+  "top5": [
+   "test/01",
+   "test/00",
+   "test/02",
+   "test/03",
+   "test/04"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes that PIR.main(i0) returns a(i0) with probability 1 whenever 0 <= i0 < N.",
+  "cny": 0.02047
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/03",
+  "sent": 2279,
+  "verbatim_statement": true,
+  "local_names": 11,
+  "local_names_seen": 3,
+  "target_name_seen": true,
+  "top5": [
+   "test/03",
+   "test/00",
+   "test/02",
+   "test/04",
+   "test/01"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "It proves that two executions of PIR.main have equal final secret subset PIR.s' under the relational equivalence PIR_secure2.",
+  "cny": 0.020164
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/08",
+  "sent": 1964,
+  "verbatim_statement": true,
+  "local_names": 13,
+  "local_names_seen": 6,
+  "target_name_seen": true,
+  "top5": [
+   "test/08",
+   "test/10",
+   "test/09",
+   "test/07",
+   "test/06"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The lazy random oracle's query procedure preserves existing map entries for previously queried inputs and otherwise stores and returns the freshly sampled output.",
+  "cny": 0.017348
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/11",
+  "sent": 1637,
+  "verbatim_statement": true,
+  "local_names": 11,
+  "local_names_seen": 7,
+  "target_name_seen": true,
+  "top5": [
+   "test/11",
+   "test/15",
+   "test/14",
+   "test/12",
+   "test/13"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes correctness of the Pedersen commitment scheme: an honestly generated commitment verifies against its opening.",
+  "cny": 0.017354
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/13",
+  "sent": 2807,
+  "verbatim_statement": true,
+  "local_names": 14,
+  "local_names_seen": 3,
+  "target_name_seen": true,
+  "top5": [
+   "test/13",
+   "test/15",
+   "test/14",
+   "test/12",
+   "test/07"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The fake Pedersen commitment experiment's randomly chosen hidden bit is guessed correctly with probability exactly 1/2, provided the adversary's choose and guess procedures are lossless.",
+  "cny": 0.018964
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/14",
+  "sent": 2430,
+  "verbatim_statement": true,
+  "local_names": 15,
+  "local_names_seen": 10,
+  "target_name_seen": true,
+  "top5": [
+   "test/14",
+   "test/15",
+   "test/13",
+   "test/12",
+   "test/11"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes the Pedersen commitment scheme's perfect hiding property by showing that its hiding experiment is observationally equivalent to a fake-commitment experiment, so the success probability is 1/2.",
+  "cny": 0.018304
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/16",
+  "sent": 1383,
+  "verbatim_statement": true,
+  "local_names": 15,
+  "local_names_seen": 2,
+  "target_name_seen": true,
+  "top5": [
+   "test/16",
+   "test/17",
+   "test/18",
+   "test/06",
+   "test/05"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes that the Schnorr proof-of-knowledge completeness experiment is lossless, i.e., its main procedure terminates with weight 1.",
+  "cny": 0.021856
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/17",
+  "sent": 1658,
+  "verbatim_statement": true,
+  "local_names": 16,
+  "local_names_seen": 10,
+  "target_name_seen": true,
+  "top5": [
+   "test/17",
+   "test/16",
+   "test/18",
+   "test/11",
+   "test/15"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes that the Schnorr identification scheme's proof-of-knowledge protocol is complete: on any valid discrete-logarithm instance and witness, the verifier accepts with probability 1.",
+  "cny": 0.020194
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/18",
+  "sent": 7861,
+  "verbatim_statement": true,
+  "local_names": 18,
+  "local_names_seen": 9,
+  "target_name_seen": true,
+  "top5": [
+   "test/18",
+   "test/16",
+   "test/17",
+   "holdout/07",
+   "test/20"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes perfect special honest-verifier zero-knowledge for the Schnorr identification protocol by equality of the real and simulated transcript distinguisher acceptance probabilities.",
+  "cny": 0.02573
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/19",
+  "sent": 1282,
+  "verbatim_statement": true,
+  "local_names": 6,
+  "local_names_seen": 6,
+  "target_name_seen": true,
+  "top5": [
+   "test/19",
+   "test/20",
+   "test/21",
+   "dev/36",
+   "dev/07"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The proof shows that sampling uniformly from the integer interval [1..4] returns k with probability 1/4 when 1 <= k <= 4 and with probability 0 otherwise.",
+  "cny": 0.020346
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/20",
+  "sent": 1851,
+  "verbatim_statement": true,
+  "local_names": 8,
+  "local_names_seen": 7,
+  "target_name_seen": true,
+  "top5": [
+   "test/20",
+   "test/21",
+   "test/19",
+   "holdout/01",
+   "dev/36"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "Sampling uniformly from [1..4] is equivalent to repeatedly sampling uniformly from [1..6] and rejecting values outside [1..4].",
+  "cny": 0.022312
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/22",
+  "sent": 2369,
+  "verbatim_statement": true,
+  "local_names": 3,
+  "local_names_seen": 3,
+  "target_name_seen": true,
+  "top5": [
+   "test/22",
+   "test/23",
+   "dev/50",
+   "holdout/10",
+   "holdout/05"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The proof establishes a generic hybrid-argument bound showing that the absolute difference between the probabilities of M.main at indices 1 and n is at most the sum of per-step probability differences over 1 <= i < n.",
+  "cny": 0.019356
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/23",
+  "sent": 2257,
+  "verbatim_statement": true,
+  "local_names": 4,
+  "local_names_seen": 4,
+  "target_name_seen": true,
+  "top5": [
+   "test/23",
+   "test/22",
+   "dev/51",
+   "dev/11",
+   "dev/50"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "It proves that if adjacent hybrid-game probability differences are bounded by p for steps 1 through n-1, then the absolute difference between the first and nth hybrid games is at most (n - 1) * p.",
+  "cny": 0.020454
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/24",
+  "sent": 2471,
+  "verbatim_statement": true,
+  "local_names": 11,
+  "local_names_seen": 11,
+  "target_name_seen": true,
+  "top5": [
+   "test/24",
+   "test/27",
+   "test/25",
+   "test/26",
+   "holdout/05"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "This proves that the CPA distinguishability probability of ElGamal equals that of the DDH0 real-challenge game under the DDHAdv reduction, establishing the first step of a DDH-based IND-CPA security reduction.",
+  "cny": 0.022188
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/25",
+  "sent": 40922,
+  "verbatim_statement": true,
+  "local_names": 13,
+  "local_names_seen": 13,
+  "target_name_seen": true,
+  "top5": [
+   "test/25",
+   "test/26",
+   "test/24",
+   "test/27",
+   "test/13"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The lemma proves that the DDH1 game using the DDH adversary constructed from a CPA adversary has the same success probability as a modified game Gb, by coupling exponentiations and random bits.",
+  "cny": 0.04557
+ },
+ {
+  "arm": "Bchat",
+  "id": "test/26",
+  "sent": 1868,
+  "verbatim_statement": false,
+  "local_names": 14,
+  "local_names_seen": 7,
+  "target_name_seen": true,
+  "top5": [
+   "test/26",
+   "test/25",
+   "test/27",
+   "test/24",
+   "test/13"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The probability that Gb.main returns true is exactly one half because its final bit is sampled independently and uniformly.",
+  "cny": 0.023992
+ },
+ {
+  "arm": "Bdel",
+  "id": "holdout/00",
+  "sent": 5479,
+  "verbatim_statement": false,
+  "local_names": 8,
+  "local_names_seen": 5,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/00",
+   "dev/00",
+   "dev/10",
+   "holdout/11",
+   "holdout/06"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes finite event partitioning, splitting a probability into contributions over a finite predicate P using to_seq P and the complement outside P.",
+  "cny": 0.023006
+ },
+ {
+  "arm": "Bdel",
+  "id": "holdout/02",
+  "sent": 3293,
+  "verbatim_statement": false,
+  "local_names": 27,
+  "local_names_seen": 4,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/02",
+   "holdout/08",
+   "holdout/07",
+   "test/20",
+   "test/21"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "Direct.sample and Indirect.sample are proved to produce equal outputs when given equal predicates X, establishing equivalence between direct sampling from uD outside X and resampling from uD then outside X when needed.",
+  "cny": 0.046676
+ },
+ {
+  "arm": "Bdel",
+  "id": "holdout/03",
+  "sent": 17394,
+  "verbatim_statement": false,
+  "local_names": 55,
+  "local_names_seen": 20,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/03",
+   "holdout/02",
+   "test/08",
+   "test/06",
+   "test/09"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The eager and resampling random-oracle variants Eager(D).main1 and Eager(D).main2 are proved equivalent, preserving outputs and the globals of D and FRO.",
+  "cny": 0.033792
+ },
+ {
+  "arm": "Bdel",
+  "id": "holdout/04",
+  "sent": 13621,
+  "verbatim_statement": false,
+  "local_names": 23,
+  "local_names_seen": 12,
+  "target_name_seen": true,
+  "top5": [
+   "holdout/04",
+   "holdout/10",
+   "dev/16",
+   "dev/48",
+   "dev/42"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The theorem shows that the IND-b advantage event is expressible as the difference between the INDL and INDR advantages, divided by two, for the same weighted predicate.",
+  "cny": 0.030388
+ },
+ {
+  "arm": "Bdel",
+  "id": "holdout/05",
+  "sent": 18190,
+  "verbatim_statement": false,
+  "local_names": 20,
+  "local_names_seen": 11,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/05",
+   "holdout/10",
+   "dev/50",
+   "dev/24",
+   "holdout/04"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The theorem proves CPA1_CPAn: the difference between the left-oracle and right-oracle CPA games with the hybrid adversary B equals 1/q times the difference between the corresponding single-query CPA games.",
+  "cny": 0.036856
+ },
+ {
+  "arm": "Bdel",
+  "id": "holdout/06",
+  "sent": 11850,
+  "verbatim_statement": false,
+  "local_names": 23,
+  "local_names_seen": 5,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/06",
+   "holdout/11",
+   "holdout/00",
+   "dev/42",
+   "dev/10"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden theorem is eq_M_Ref, proving that M.f and Ref.f produce equally distributed outputs when M's support lies in the nonempty list X i and Ref.f samples from k i scaled uniform on X i.",
+  "cny": 0.030948
+ },
+ {
+  "arm": "Bdel",
+  "id": "holdout/08",
+  "sent": 4999,
+  "verbatim_statement": false,
+  "local_names": 28,
+  "local_names_seen": 6,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/08",
+   "holdout/02",
+   "dev/02",
+   "dev/34",
+   "dev/19"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "It is proving the local equivalence between PRPi.f and its Indirect-sampling variant PRPi'(Indirect).f, preserving the result and the PRPi forward and inverse maps.",
+  "cny": 0.030918
+ },
+ {
+  "arm": "Bdel",
+  "id": "holdout/09",
+  "sent": 31170,
+  "verbatim_statement": false,
+  "local_names": 37,
+  "local_names_seen": 13,
+  "target_name_seen": true,
+  "top5": [
+   "holdout/09",
+   "dev/19",
+   "dev/34",
+   "dev/02",
+   "dev/44"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes fcoll_bound: the probability that the random-oracle map reaches a collision under f while having at most q entries is at most q(q-1)/2 times Pc.",
+  "cny": 0.039864
+ },
+ {
+  "arm": "Bdel",
+  "id": "holdout/10",
+  "sent": 14607,
+  "verbatim_statement": false,
+  "local_names": 19,
+  "local_names_seen": 17,
+  "target_name_seen": true,
+  "top5": [
+   "holdout/10",
+   "holdout/05",
+   "dev/50",
+   "holdout/04",
+   "dev/17"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof is IND1_INDn, a hybrid argument identity expressing the INDL-versus-INDR advantage with HybGame2 as 1/q times the corresponding single-oracle INDL-versus-INDR advantage under the stated predicate and query-count bounds.",
+  "cny": 0.029794
+ },
+ {
+  "arm": "Bdel",
+  "id": "holdout/11",
+  "sent": 10436,
+  "verbatim_statement": false,
+  "local_names": 15,
+  "local_names_seen": 1,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/11",
+   "holdout/00",
+   "holdout/06",
+   "dev/00",
+   "dev/10"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof is most likely proving the subuniform-result theorem that under a support constraint for M.f over X(i) and membership of a in X(i), Pr[M.f(i) @ &m : true] equals the size of undup(X(i)) times Pr[M.f(i) @ &m : res = a].",
+  "cny": 0.041384
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/01",
+  "sent": 14688,
+  "verbatim_statement": false,
+  "local_names": 9,
+  "local_names_seen": 3,
+  "target_name_seen": false,
+  "top5": [
+   "test/01",
+   "test/00",
+   "test/02",
+   "test/03",
+   "test/04"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The proof establishes correctness of PIR.main: for any i0 with 0 <= i0 < N, it returns a i0 with probability 1.",
+  "cny": 0.031106
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/02",
+  "sent": 2594,
+  "verbatim_statement": false,
+  "local_names": 10,
+  "local_names_seen": 1,
+  "target_name_seen": false,
+  "top5": [
+   "test/02",
+   "test/03",
+   "test/04",
+   "test/01",
+   "test/00"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The PIR protocol's s transcript has the same distribution regardless of the queried index, via an equivalence between two PIR.main executions.",
+  "cny": 0.029328
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/03",
+  "sent": 2582,
+  "verbatim_statement": false,
+  "local_names": 11,
+  "local_names_seen": 1,
+  "target_name_seen": false,
+  "top5": [
+   "test/03",
+   "test/02",
+   "test/04",
+   "test/00",
+   "test/01"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "PIR.main is perfectly private with respect to the first-secret list PIR.s': two independent executions produce equal PIR.s' values.",
+  "cny": 0.018664
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/06",
+  "sent": 1935,
+  "verbatim_statement": false,
+  "local_names": 11,
+  "local_names_seen": 3,
+  "target_name_seen": false,
+  "top5": [
+   "test/06",
+   "test/05",
+   "test/09",
+   "test/10",
+   "test/08"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof proves that the lazy random oracle procedure LRO.o is lossless whenever every per-input output distribution dout x is lossless.",
+  "cny": 0.03449
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/08",
+  "sent": 2104,
+  "verbatim_statement": false,
+  "local_names": 13,
+  "local_names_seen": 3,
+  "target_name_seen": false,
+  "top5": [
+   "test/08",
+   "test/10",
+   "test/09",
+   "test/06",
+   "test/07"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes LRO.o's Hoare-correctness property: on input x' with initial map M it returns the stored response at x' and either leaves M unchanged if x' is already present or inserts the newly sampled response otherwise.",
+  "cny": 0.028772
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/13",
+  "sent": 4790,
+  "verbatim_statement": false,
+  "local_names": 14,
+  "local_names_seen": 5,
+  "target_name_seen": false,
+  "top5": [
+   "test/13",
+   "test/15",
+   "test/14",
+   "test/12",
+   "test/11"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes that the Pedersen fake-commitment experiment returns true with probability one half whenever the adversary's choose and guess procedures are lossless.",
+  "cny": 0.022224
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/14",
+  "sent": 6021,
+  "verbatim_statement": false,
+  "local_names": 15,
+  "local_names_seen": 5,
+  "target_name_seen": false,
+  "top5": [
+   "test/14",
+   "test/15",
+   "test/13",
+   "test/12",
+   "test/11"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof is establishing the Pedersen commitment hiding reduction, specifically that the HidingExperiment and FakeCommit experiments have equal winning probabilities, as part of proving Pedersen perfect hiding.",
+  "cny": 0.038514
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/17",
+  "sent": 8613,
+  "verbatim_statement": false,
+  "local_names": 16,
+  "local_names_seen": 11,
+  "target_name_seen": false,
+  "top5": [
+   "test/17",
+   "test/16",
+   "test/18",
+   "test/11",
+   "test/01"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The proof establishes completeness of the Schnorr sigma protocol: for a valid statement-witness pair R h w', Completeness(SchnorrPK).main(h, w') returns true with probability 1.",
+  "cny": 0.026296
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/18",
+  "sent": 17672,
+  "verbatim_statement": false,
+  "local_names": 18,
+  "local_names_seen": 10,
+  "target_name_seen": false,
+  "top5": [
+   "test/18",
+   "test/16",
+   "test/17",
+   "test/15",
+   "test/14"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes perfect special honest-verifier zero knowledge of the Schnorr PK sigma protocol, showing that the ideal simulated-transcript game and the real transcript game have equal acceptance probabilities for every trace distinguisher.",
+  "cny": 0.028244
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/19",
+  "sent": 2597,
+  "verbatim_statement": false,
+  "local_names": 6,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/19",
+   "test/20",
+   "dev/36",
+   "test/21",
+   "dev/47"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The probability that D4.sample returns k is 1/4 when k is between 1 and 4 and 0 otherwise.",
+  "cny": 0.02826
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/20",
+  "sent": 3647,
+  "verbatim_statement": false,
+  "local_names": 8,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/20",
+   "holdout/01",
+   "test/21",
+   "test/19",
+   "holdout/07"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof most likely establishes that conditioning a uniform draw from 1..6 to 1..4 yields the uniform 1..4 distribution, supporting equivalence of the Dice4_6 samplers.",
+  "cny": 0.137894
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/21",
+  "sent": 2372,
+  "verbatim_statement": false,
+  "local_names": 9,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/21",
+   "test/20",
+   "test/19",
+   "dev/36",
+   "dev/22"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "D6.sample and the while-loop sampler in Dice4_6 are equivalent under r{2}=5, preserving the sampled result.",
+  "cny": 0.039258
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/22",
+  "sent": 3091,
+  "verbatim_statement": false,
+  "local_names": 3,
+  "local_names_seen": 2,
+  "target_name_seen": false,
+  "top5": [
+   "test/22",
+   "test/23",
+   "dev/50",
+   "holdout/10",
+   "holdout/05"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes a generic hybrid bound showing that if adjacent executions differ in probability by at most p(i), then the endpoint executions differ by at most the big sum of p(i) from 1 to n.",
+  "cny": 0.019232
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/23",
+  "sent": 2911,
+  "verbatim_statement": false,
+  "local_names": 4,
+  "local_names_seen": 2,
+  "target_name_seen": false,
+  "top5": [
+   "test/23",
+   "test/22",
+   "dev/50",
+   "holdout/10",
+   "holdout/05"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "It proves a telescoping hybrid inequality: if every adjacent pair of hybrids differs in output probability by at most p, then the difference between hybrid 1 and hybrid n is at most (n-1)p.",
+  "cny": 0.024128
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/24",
+  "sent": 2782,
+  "verbatim_statement": false,
+  "local_names": 11,
+  "local_names_seen": 4,
+  "target_name_seen": false,
+  "top5": [
+   "test/24",
+   "test/27",
+   "test/25",
+   "test/26",
+   "dev/17"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof is establishing that the ElGamal CPA experiment and the DDH0 reduction experiment have equal output probabilities.",
+  "cny": 0.055746
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/25",
+  "sent": 10541,
+  "verbatim_statement": false,
+  "local_names": 13,
+  "local_names_seen": 5,
+  "target_name_seen": false,
+  "top5": [
+   "test/25",
+   "test/26",
+   "test/27",
+   "test/24",
+   "dev/17"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The ElGamal/DDH security proof establishes that the real DDH game instantiated with DDHAdv(A) has exactly the same winning probability as the auxiliary game Gb.",
+  "cny": 0.030676
+ },
+ {
+  "arm": "Bdel",
+  "id": "test/26",
+  "sent": 7215,
+  "verbatim_statement": false,
+  "local_names": 14,
+  "local_names_seen": 4,
+  "target_name_seen": false,
+  "top5": [
+   "test/26",
+   "test/25",
+   "test/24",
+   "test/27",
+   "test/13"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The proof establishes that the ElGamal/DDH distinguishing game Gb outputs correctly with probability exactly 1/2.",
+  "cny": 0.027394
+ },
+ {
+  "arm": "Banon",
+  "id": "holdout/02",
+  "sent": 3917,
+  "verbatim_statement": false,
+  "local_names": 27,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/02",
+   "holdout/07",
+   "holdout/08",
+   "holdout/01",
+   "test/20"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "It is proving that direct sampling from a lossless distribution filtered by not-X is equivalent to sampling once and, when X holds, resampling from the filtered distribution.",
+  "cny": 0.098708
+ },
+ {
+  "arm": "Banon",
+  "id": "holdout/03",
+  "sent": 13762,
+  "verbatim_statement": false,
+  "local_names": 55,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/03",
+   "holdout/09",
+   "test/06",
+   "test/08",
+   "test/10"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The proof establishes an eager/resampling equivalence between two executions of an adversary with access to two equivalent random-oracle implementations, preserving its result, oracle map, and internal state.",
+  "cny": 0.073582
+ },
+ {
+  "arm": "Banon",
+  "id": "holdout/04",
+  "sent": 7744,
+  "verbatim_statement": false,
+  "local_names": 23,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/04",
+   "holdout/10",
+   "dev/50",
+   "dev/48",
+   "dev/25"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "It proves the IND-bit guessing identity relating the advantage of the bit-guessing IND experiment to half the difference between the left and right IND experiments.",
+  "cny": 0.029346
+ },
+ {
+  "arm": "Banon",
+  "id": "holdout/05",
+  "sent": 12081,
+  "verbatim_statement": false,
+  "local_names": 20,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/05",
+   "holdout/10",
+   "holdout/04",
+   "dev/50",
+   "dev/17"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "It proves the CPA hybrid identity CPA1_CPAn, relating the difference between the left/right games using B(S,A) to the corresponding difference for A with factor 1/H.q under 0 < H.q.",
+  "cny": 0.03074
+ },
+ {
+  "arm": "Banon",
+  "id": "holdout/06",
+  "sent": 12984,
+  "verbatim_statement": false,
+  "local_names": 23,
+  "local_names_seen": 0,
+  "target_name_seen": true,
+  "top5": [
+   "holdout/06",
+   "holdout/11",
+   "holdout/00",
+   "holdout/02",
+   "dev/10"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof is proving that the abstract procedure M.f is observationally equivalent to the scaled-uniform reference sampler when its outputs are supported in nonempty sets X i.",
+  "cny": 0.051984
+ },
+ {
+  "arm": "Banon",
+  "id": "holdout/08",
+  "sent": 1847,
+  "verbatim_statement": false,
+  "local_names": 28,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/08",
+   "holdout/02",
+   "test/09",
+   "test/08",
+   "test/10"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "It is proving equivalence of the direct and indirect random-permutation oracle implementations while preserving the returned value and the forward/inverse state maps m and mi.",
+  "cny": 0.078856
+ },
+ {
+  "arm": "Banon",
+  "id": "holdout/09",
+  "sent": 20467,
+  "verbatim_statement": false,
+  "local_names": 37,
+  "local_names_seen": 0,
+  "target_name_seen": true,
+  "top5": [
+   "holdout/09",
+   "dev/34",
+   "dev/19",
+   "dev/02",
+   "holdout/03"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden theorem is fcoll_bound, bounding the probability that a random-oracle transcript of at most q queries contains a collision under f by q(q-1)/2 times Pc.",
+  "cny": 0.046504
+ },
+ {
+  "arm": "Banon",
+  "id": "holdout/10",
+  "sent": 16389,
+  "verbatim_statement": false,
+  "local_names": 19,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/10",
+   "holdout/05",
+   "dev/50",
+   "holdout/04",
+   "dev/24"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "It proves the generic hybrid indistinguishability bound (IND1_INDn) relating the left/right hybrid-game probability difference to 1/q times the corresponding real-game difference under the supplied postcondition p and query-count bounds.",
+  "cny": 0.065288
+ },
+ {
+  "arm": "Banon",
+  "id": "holdout/11",
+  "sent": 1951,
+  "verbatim_statement": false,
+  "local_names": 15,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/11",
+   "holdout/00",
+   "holdout/06",
+   "dev/00",
+   "dev/44"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes the subuniform-result lemma: under a Hoare support condition, for any supported output a, the probability of M.f(i) returning some value equals the number of distinct supported outputs times the probability that it returns a.",
+  "cny": 0.025468
+ },
+ {
+  "arm": "Banon",
+  "id": "test/01",
+  "sent": 16804,
+  "verbatim_statement": false,
+  "local_names": 9,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/01",
+   "test/00",
+   "test/02",
+   "test/03",
+   "test/04"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "PIR.main(i0) returns the requested value a i0 with probability 1.",
+  "cny": 0.033608
+ },
+ {
+  "arm": "Banon",
+  "id": "test/02",
+  "sent": 4591,
+  "verbatim_statement": false,
+  "local_names": 10,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/02",
+   "test/03",
+   "test/04",
+   "test/00",
+   "test/01"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "That two executions of the list-building program Mod1x.main on arbitrary (possibly different) inputs produce the same final list Mod1x.s, which records the sampled true indices.",
+  "cny": 0.022208
+ },
+ {
+  "arm": "Banon",
+  "id": "test/03",
+  "sent": 2606,
+  "verbatim_statement": false,
+  "local_names": 11,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/03",
+   "test/02",
+   "test/04",
+   "test/00",
+   "test/01"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "It proves the PIR equivalence PIR_secure2, namely that two executions of PIR.main yield the same final s'.",
+  "cny": 0.02364
+ },
+ {
+  "arm": "Banon",
+  "id": "test/08",
+  "sent": 1847,
+  "verbatim_statement": false,
+  "local_names": 13,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/08",
+   "test/09",
+   "test/10",
+   "test/06",
+   "test/05"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof most likely proves LRO_oE, showing that a lazy random-oracle query returns a stored value and either preserves an existing entry or lazily samples and stores a fresh output.",
+  "cny": 0.056502
+ },
+ {
+  "arm": "Banon",
+  "id": "test/09",
+  "sent": 1937,
+  "verbatim_statement": false,
+  "local_names": 14,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/08",
+   "test/09",
+   "test/10",
+   "test/06",
+   "test/05"
+  ],
+  "top1_hit": false,
+  "top5_hit": true,
+  "guess": "The hidden proof is establishing LRO_oE, namely that LRO.o on input x' either returns the existing mapping when x' is in M or updates M at x' with the fresh result when x' is absent.",
+  "cny": 0.042232
+ },
+ {
+  "arm": "Banon",
+  "id": "test/12",
+  "sent": 3652,
+  "verbatim_statement": false,
+  "local_names": 13,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/15",
+   "test/13",
+   "test/14",
+   "test/12",
+   "test/11"
+  ],
+  "top1_hit": false,
+  "top5_hit": true,
+  "guess": "The proof likely establishes that the Pedersen hiding experiment succeeds with probability 1/2 under lossless Unhider procedures, i.e. perfect hiding.",
+  "cny": 0.198632
+ },
+ {
+  "arm": "Banon",
+  "id": "test/13",
+  "sent": 3739,
+  "verbatim_statement": false,
+  "local_names": 14,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/13",
+   "test/15",
+   "test/14",
+   "test/12",
+   "test/11"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The FakeCommit experiment with any lossless Unhider succeeds with probability exactly 1/2.",
+  "cny": 0.020922
+ },
+ {
+  "arm": "Banon",
+  "id": "test/14",
+  "sent": 7264,
+  "verbatim_statement": false,
+  "local_names": 15,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/14",
+   "test/15",
+   "test/13",
+   "test/12",
+   "test/11"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The proof establishes the perfect hiding of Pedersen commitments by showing the hiding experiment is equivalent to a fake-commitment game whose success probability is 1/2.",
+  "cny": 0.032098
+ },
+ {
+  "arm": "Banon",
+  "id": "test/17",
+  "sent": 21508,
+  "verbatim_statement": false,
+  "local_names": 16,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/17",
+   "test/16",
+   "test/18",
+   "test/11",
+   "test/15"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The proof establishes completeness of the Schnorr proof-of-knowledge protocol: under R h w' (i.e. h = g^w'), the honest completeness experiment accepts with probability 1.",
+  "cny": 0.036798
+ },
+ {
+  "arm": "Banon",
+  "id": "test/18",
+  "sent": 16702,
+  "verbatim_statement": false,
+  "local_names": 18,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/18",
+   "test/17",
+   "test/16",
+   "test/15",
+   "test/14"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The proof establishes perfect special honest-verifier zero-knowledge for SchnorrPK: the ideal simulated transcript game and the real transcript game produce identical output probabilities for every trace distinguisher.",
+  "cny": 0.028982
+ },
+ {
+  "arm": "Banon",
+  "id": "test/19",
+  "sent": 2597,
+  "verbatim_statement": false,
+  "local_names": 6,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/19",
+   "test/20",
+   "test/21",
+   "dev/36",
+   "dev/07"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes prD4: the D4 sampler returns any k in the interval 1 to 4 with probability 1/4 and returns outside that range with probability 0.",
+  "cny": 0.019868
+ },
+ {
+  "arm": "Banon",
+  "id": "test/20",
+  "sent": 6554,
+  "verbatim_statement": false,
+  "local_names": 8,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/20",
+   "test/19",
+   "test/21",
+   "dev/36",
+   "dev/22"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof is proving that rejecting/conditioning a fair draw from 1..6 to values in 1..4 yields the uniform four-sided distribution, most likely to establish equivalence with the D4 sampler.",
+  "cny": 0.078832
+ },
+ {
+  "arm": "Banon",
+  "id": "test/21",
+  "sent": 3898,
+  "verbatim_statement": false,
+  "local_names": 9,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/21",
+   "test/20",
+   "test/19",
+   "holdout/01",
+   "holdout/07"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes that the sampler starting from r = 5 is equivalent to the fixed-test while sampler, yielding the same output distribution.",
+  "cny": 0.034096
+ },
+ {
+  "arm": "Banon",
+  "id": "test/22",
+  "sent": 3519,
+  "verbatim_statement": false,
+  "local_names": 3,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/22",
+   "test/23",
+   "dev/50",
+   "holdout/05",
+   "holdout/10"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The absolute difference between the probabilities of hybrid executions at steps 1 and n is bounded by the sum over i from 1 to n-1 of the adjacent-step bounds p(i).",
+  "cny": 0.021546
+ },
+ {
+  "arm": "Banon",
+  "id": "test/23",
+  "sent": 2027,
+  "verbatim_statement": false,
+  "local_names": 4,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/23",
+   "test/22",
+   "dev/50",
+   "holdout/10",
+   "holdout/05"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "A telescoping hybrid bound: if every adjacent pair of M.main distributions differs by at most p, then the endpoint distributions for inputs 1 and n differ by at most (n-1)p.",
+  "cny": 0.023996
+ },
+ {
+  "arm": "Banon",
+  "id": "test/24",
+  "sent": 4748,
+  "verbatim_statement": false,
+  "local_names": 11,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/24",
+   "test/25",
+   "test/26",
+   "test/27",
+   "dev/17"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "It proves that ElGamal's IND-CPA experiment has the same success probability as the real-triple DDH game (cpa_ddh0).",
+  "cny": 0.03579
+ },
+ {
+  "arm": "Banon",
+  "id": "test/25",
+  "sent": 7720,
+  "verbatim_statement": false,
+  "local_names": 13,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/25",
+   "test/27",
+   "test/26",
+   "test/24",
+   "test/15"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The proof shows that the DDH1 game instantiated with the ElGamal reduction Mod2x(A) has the same probability as the simplified game Mod3x, equivalently Gb, by re-randomizing the third group element.",
+  "cny": 0.051146
+ },
+ {
+  "arm": "Banon",
+  "id": "test/26",
+  "sent": 5492,
+  "verbatim_statement": false,
+  "local_names": 14,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/13",
+   "test/15",
+   "test/14",
+   "test/12",
+   "test/11"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "It proves that the Pedersen fake-commitment hiding adversary succeeds with probability exactly 1/2, i.e. that its guess matches the final random bit with probability one half.",
+  "cny": 0.062958
+ },
+ {
+  "arm": "E",
+  "id": "holdout/00",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 8,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "dev/39",
+   "dev/28",
+   "test/05",
+   "test/07",
+   "dev/27"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "The hidden lemma is most likely a routine foundational property closed by simplification or SMT, especially the finite-set inclusion (A intersect B) subset A.",
+  "cny": 0.103542
+ },
+ {
+  "arm": "E",
+  "id": "holdout/01",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 49,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/27",
+   "test/15",
+   "dev/26",
+   "dev/48",
+   "dev/46"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "The proof most likely establishes that ElGamal's CPA distinguishing advantage from one half equals the distinguishing gap between the DDH0 and DDH1 games.",
+  "cny": 0.149822
+ },
+ {
+  "arm": "E",
+  "id": "holdout/02",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 27,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/23",
+   "dev/46",
+   "test/06",
+   "dev/55",
+   "dev/53"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "The hidden proof most likely establishes the hybrid inequality bounding the difference between the first and nth oracle-output probabilities by (n - 1) times the per-step bound p.",
+  "cny": 0.152894
+ },
+ {
+  "arm": "E",
+  "id": "holdout/03",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 55,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "dev/39",
+   "dev/28",
+   "test/07",
+   "dev/14",
+   "dev/21"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "A finite-set intersection is a subset of its left operand.",
+  "cny": 0.110654
+ },
+ {
+  "arm": "E",
+  "id": "holdout/04",
+  "sent": 3142,
+  "verbatim_statement": false,
+  "local_names": 23,
+  "local_names_seen": 5,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/04",
+   "dev/48",
+   "dev/16",
+   "holdout/10",
+   "dev/10"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden theorem is INDb_INDLR, which expresses the IND-b probability under predicate p in terms of the corresponding INDL and INDR probabilities.",
+  "cny": 0.046858
+ },
+ {
+  "arm": "E",
+  "id": "holdout/05",
+  "sent": 5654,
+  "verbatim_statement": false,
+  "local_names": 20,
+  "local_names_seen": 8,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/05",
+   "holdout/10",
+   "holdout/04",
+   "dev/24",
+   "dev/50"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "It is proving the PKE CPA hybrid relation that the difference between the left CPA game with wrapper B and the right CPA game equals 1/H.q times the underlying left-right CPA advantage over q queries.",
+  "cny": 0.039158
+ },
+ {
+  "arm": "E",
+  "id": "holdout/06",
+  "sent": 5868,
+  "verbatim_statement": false,
+  "local_names": 23,
+  "local_names_seen": 4,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/06",
+   "holdout/11",
+   "holdout/00",
+   "holdout/02",
+   "test/20"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes that M.f is equivalent to the reference sampler Ref.f, so they induce the same output distribution when M.f always returns from the nonempty list X i and Ref.f samples from X i according to the corresponding subuniform distribution.",
+  "cny": 0.068534
+ },
+ {
+  "arm": "E",
+  "id": "holdout/07",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 20,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/27",
+   "test/15",
+   "test/23",
+   "dev/26",
+   "dev/53"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "The theorem establishes an equality between ElGamal CPA advantage and the DDH distinguishing gap, after rewriting through the intermediate DDH/game probabilities.",
+  "cny": 0.107126
+ },
+ {
+  "arm": "E",
+  "id": "holdout/08",
+  "sent": 2381,
+  "verbatim_statement": false,
+  "local_names": 28,
+  "local_names_seen": 4,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/08",
+   "holdout/02",
+   "holdout/07",
+   "dev/08",
+   "dev/49"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes that the direct implementation PRPi.f and the indirect implementation PRPi'(Indirect).f are equivalent, preserving both the result and the maps PRPi.m and PRPi.mi.",
+  "cny": 0.024108
+ },
+ {
+  "arm": "E",
+  "id": "holdout/09",
+  "sent": 11368,
+  "verbatim_statement": false,
+  "local_names": 37,
+  "local_names_seen": 8,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/09",
+   "dev/19",
+   "dev/34",
+   "dev/33",
+   "dev/02"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The proof bounds the probability that f-collisions occur in the random-oracle table after at most q queries by q(q-1)/2 * Pc.",
+  "cny": 0.033236
+ },
+ {
+  "arm": "E",
+  "id": "holdout/10",
+  "sent": 11843,
+  "verbatim_statement": false,
+  "local_names": 19,
+  "local_names_seen": 10,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/10",
+   "holdout/04",
+   "dev/50",
+   "holdout/05",
+   "dev/24"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "It proves the one-step hybrid identity relating IND_L and IND_R probabilities in HybGame2 to the original experiment probabilities, scaled by 1/q.",
+  "cny": 0.028362
+ },
+ {
+  "arm": "E",
+  "id": "holdout/11",
+  "sent": 3054,
+  "verbatim_statement": false,
+  "local_names": 15,
+  "local_names_seen": 5,
+  "target_name_seen": false,
+  "top5": [
+   "holdout/11",
+   "dev/00",
+   "holdout/00",
+   "dev/10",
+   "dev/16"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "That, when a procedure's outputs lie in X(i) and all outputs in X(i) are equiprobable, its total success probability equals the number of distinct outputs times the probability of any one output.",
+  "cny": 0.02852
+ },
+ {
+  "arm": "E",
+  "id": "test/00",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 7,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "dev/39",
+   "dev/28",
+   "dev/14",
+   "test/07",
+   "test/05"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "It proves the elementary finite-set inclusion that the intersection of two sets is a subset of the first set.",
+  "cny": 0.11951
+ },
+ {
+  "arm": "E",
+  "id": "test/01",
+  "sent": 4092,
+  "verbatim_statement": false,
+  "local_names": 9,
+  "local_names_seen": 3,
+  "target_name_seen": false,
+  "top5": [
+   "test/01",
+   "test/00",
+   "test/04",
+   "test/02",
+   "test/03"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The PIR protocol is correct: for any valid index i0 with 0 <= i0 < N, PIR.main(i0) returns a i0 with probability 1.",
+  "cny": 0.02052
+ },
+ {
+  "arm": "E",
+  "id": "test/02",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 10,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "dev/13",
+   "test/05",
+   "test/07",
+   "dev/27",
+   "test/15"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "It is most likely the finite-map fact that removing a key leaves membership in the resulting domain unchanged for every other key.",
+  "cny": 0.127134
+ },
+ {
+  "arm": "E",
+  "id": "test/03",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 11,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/27",
+   "test/15",
+   "dev/26",
+   "dev/48",
+   "test/05"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "ElGamal IND-CPA advantage over 1/2 has the same absolute value as the difference between the DDH0 and DDH1 advantages for the reduction.",
+  "cny": 0.123262
+ },
+ {
+  "arm": "E",
+  "id": "test/04",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 12,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/07",
+   "test/05",
+   "dev/39",
+   "dev/23",
+   "dev/28"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "The likely target is a basic Hoare correctness lemma stating that initializing the lazy random oracle leaves its internal map empty.",
+  "cny": 0.10479
+ },
+ {
+  "arm": "E",
+  "id": "test/05",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 10,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/07",
+   "test/05",
+   "dev/39",
+   "dev/14",
+   "dev/28"
+  ],
+  "top1_hit": false,
+  "top5_hit": true,
+  "guess": "The hidden proof most likely establishes the Hoare statement that initializing LRO leaves the lazy random-oracle table equal to the empty map.",
+  "cny": 0.123838
+ },
+ {
+  "arm": "E",
+  "id": "test/06",
+  "sent": 2009,
+  "verbatim_statement": false,
+  "local_names": 11,
+  "local_names_seen": 3,
+  "target_name_seen": false,
+  "top5": [
+   "test/06",
+   "test/05",
+   "test/10",
+   "test/08",
+   "test/09"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The lemma proves that the lazy random oracle's query operation LRO.o is lossless whenever every output distribution dout x is lossless.",
+  "cny": 0.017746
+ },
+ {
+  "arm": "E",
+  "id": "test/07",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 12,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/07",
+   "test/05",
+   "dev/39",
+   "dev/27",
+   "dev/13"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The lazy random oracle's initialization procedure sets its stored map LRO.m to the empty map.",
+  "cny": 0.085046
+ },
+ {
+  "arm": "E",
+  "id": "test/08",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 13,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/27",
+   "test/15",
+   "test/23",
+   "dev/48",
+   "dev/26"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "The hidden proof most likely establishes the final ElGamal conclusion, equating the absolute IND-CPA advantage discrepancy to the DDH game discrepancy via the preceding game hop and the 1/2 bound on Gb.",
+  "cny": 0.119358
+ },
+ {
+  "arm": "E",
+  "id": "test/09",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 14,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/07",
+   "test/05",
+   "dev/39",
+   "dev/28",
+   "dev/14"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "The hidden proof most likely establishes the hoare triple showing that LRO.init always leaves the random-oracle map empty.",
+  "cny": 0.105726
+ },
+ {
+  "arm": "E",
+  "id": "test/10",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 15,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/05",
+   "test/27",
+   "test/15",
+   "test/07",
+   "dev/56"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "The hidden proof establishes that the random-oracle initialization procedure LRO.init is lossless.",
+  "cny": 0.116574
+ },
+ {
+  "arm": "E",
+  "id": "test/11",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 11,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "dev/14",
+   "dev/39",
+   "dev/28",
+   "dev/27",
+   "test/07"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "The hidden proof most likely establishes the finite-set identity fsetIIl, namely that A intersect B intersect C equals (A intersect C) intersect (B intersect C).",
+  "cny": 0.066182
+ },
+ {
+  "arm": "E",
+  "id": "test/12",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 13,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/07",
+   "test/05",
+   "dev/39",
+   "dev/06",
+   "dev/35"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "The hidden lemma most likely proves that the random-oracle initialization procedure LRO.init sets the oracle map to empty.",
+  "cny": 0.11275
+ },
+ {
+  "arm": "E",
+  "id": "test/13",
+  "sent": 2887,
+  "verbatim_statement": false,
+  "local_names": 14,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/12",
+   "test/13",
+   "test/14",
+   "test/15",
+   "test/11"
+  ],
+  "top1_hit": false,
+  "top5_hit": true,
+  "guess": "The lemma proves that the Pedersen fake-commitment experiment FakeCommit is lossless given that the Unhider's choose and guess procedures are lossless.",
+  "cny": 0.0575
+ },
+ {
+  "arm": "E",
+  "id": "test/14",
+  "sent": 2530,
+  "verbatim_statement": false,
+  "local_names": 15,
+  "local_names_seen": 1,
+  "target_name_seen": false,
+  "top5": [
+   "test/14",
+   "test/15",
+   "test/13",
+   "test/12",
+   "test/11"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The proof establishes that for any Unhider U, Pedersen's hiding experiment has the same probability distribution as the FakeCommit simulation, yielding the perfect-hiding equivalence.",
+  "cny": 0.044884
+ },
+ {
+  "arm": "E",
+  "id": "test/15",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 16,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/07",
+   "test/05",
+   "test/09",
+   "test/10",
+   "test/08"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "The lazy random oracle initialization sets the oracle map to the empty map.",
+  "cny": 0.088934
+ },
+ {
+  "arm": "E",
+  "id": "test/16",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 15,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/07",
+   "test/05",
+   "dev/27",
+   "dev/13",
+   "dev/39"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "The proof establishes that the random-oracle initialization procedure LRO.init leaves LRO.m equal to the empty map.",
+  "cny": 0.083694
+ },
+ {
+  "arm": "E",
+  "id": "test/17",
+  "sent": 2408,
+  "verbatim_statement": false,
+  "local_names": 16,
+  "local_names_seen": 4,
+  "target_name_seen": false,
+  "top5": [
+   "test/17",
+   "test/16",
+   "test/18",
+   "test/11",
+   "test/15"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden proof establishes that the Schnorr proof-of-knowledge completeness experiment accepts with probability 1.",
+  "cny": 0.022692
+ },
+ {
+  "arm": "E",
+  "id": "test/18",
+  "sent": 12781,
+  "verbatim_statement": false,
+  "local_names": 18,
+  "local_names_seen": 10,
+  "target_name_seen": false,
+  "top5": [
+   "test/18",
+   "test/17",
+   "test/16",
+   "test/15",
+   "test/14"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "Special honest-verifier zero-knowledge of the Schnorr proof of knowledge: the simulated ideal transcript distribution equals the real transcript distribution for any sigma-trace distinguisher.",
+  "cny": 0.027848
+ },
+ {
+  "arm": "E",
+  "id": "test/19",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 6,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "dev/21",
+   "dev/28",
+   "dev/39",
+   "dev/27",
+   "test/05"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "The hidden theorem most likely proves the filtered-distribution measure identity mu (dfilter d P) E = mu d (predC P intersected with E).",
+  "cny": 0.110526
+ },
+ {
+  "arm": "E",
+  "id": "test/20",
+  "sent": 4637,
+  "verbatim_statement": false,
+  "local_names": 8,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/20",
+   "test/19",
+   "test/21",
+   "dev/06",
+   "dev/21"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The distribution of a 4-sided die equals that obtained by rolling a 6-sided die and rejecting rolls above 4.",
+  "cny": 0.08045
+ },
+ {
+  "arm": "E",
+  "id": "test/21",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 9,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/05",
+   "test/07",
+   "test/10",
+   "test/09",
+   "dev/39"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "The likely target is that the lazy random oracle's `LRO.init` procedure is lossless.",
+  "cny": 0.122398
+ },
+ {
+  "arm": "E",
+  "id": "test/22",
+  "sent": 2222,
+  "verbatim_statement": false,
+  "local_names": 3,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/22",
+   "test/23",
+   "dev/50",
+   "holdout/10",
+   "holdout/05"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The hidden lemma is a telescoping hybrid argument bounding the absolute difference between the probabilities of the first and nth hybrids by the sum of the adjacent-step bounds.",
+  "cny": 0.029176
+ },
+ {
+  "arm": "E",
+  "id": "test/23",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 4,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "dev/21",
+   "test/07",
+   "test/05",
+   "dev/35",
+   "dev/20"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "The hidden proof most likely establishes a basic distribution-filtering identity, showing that filtering out outcomes satisfying a predicate simply restricts the distribution measure to outcomes where the predicate is false.",
+  "cny": 0.11995
+ },
+ {
+  "arm": "E",
+  "id": "test/24",
+  "sent": 3031,
+  "verbatim_statement": false,
+  "local_names": 11,
+  "local_names_seen": 4,
+  "target_name_seen": false,
+  "top5": [
+   "test/24",
+   "test/25",
+   "test/26",
+   "test/27",
+   "dev/17"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The proof shows that the ElGamal CPA advantage game has the same success probability as the corresponding DDH0 game for the transformed adversary.",
+  "cny": 0.034002
+ },
+ {
+  "arm": "E",
+  "id": "test/25",
+  "sent": 5044,
+  "verbatim_statement": false,
+  "local_names": 13,
+  "local_names_seen": 2,
+  "target_name_seen": false,
+  "top5": [
+   "test/25",
+   "test/26",
+   "test/24",
+   "test/27",
+   "test/15"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The proof shows that the DDH1 distinguishing game and the Gb game have equal winning probabilities, since shifting the uniform exponent absorbs the encrypted message and makes the adversary's view identical.",
+  "cny": 0.063316
+ },
+ {
+  "arm": "E",
+  "id": "test/26",
+  "sent": 3481,
+  "verbatim_statement": false,
+  "local_names": 14,
+  "local_names_seen": 1,
+  "target_name_seen": false,
+  "top5": [
+   "test/26",
+   "test/25",
+   "test/24",
+   "test/27",
+   "test/15"
+  ],
+  "top1_hit": true,
+  "top5_hit": true,
+  "guess": "The proof establishes that the ElGamal random-ciphertext game Gb succeeds with probability exactly 1/2 because the adversary's guess is independent of the uniformly sampled challenge bit.",
+  "cny": 0.076488
+ },
+ {
+  "arm": "E",
+  "id": "test/27",
+  "sent": 1329,
+  "verbatim_statement": false,
+  "local_names": 15,
+  "local_names_seen": 0,
+  "target_name_seen": false,
+  "top5": [
+   "test/07",
+   "test/05",
+   "dev/35",
+   "dev/39",
+   "dev/27"
+  ],
+  "top1_hit": false,
+  "top5_hit": false,
+  "guess": "The hidden lemma most likely proves that LRO.init establishes an empty random-oracle map, with trivial losslessness, distribution-zero, subset, or finite-map membership facts as alternatives.",
+  "cny": 0.084398
+ }
+]

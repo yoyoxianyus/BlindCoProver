@@ -1,0 +1,506 @@
+{
+ "bbm/L1": {
+  "k": 4,
+  "pool": "synth",
+  "kind": "ambient",
+  "real_index": 4,
+  "picked": 4,
+  "ranked": [
+   4,
+   1,
+   3,
+   2
+  ],
+  "probs": [
+   0.035,
+   0.01,
+   0.025,
+   0.93
+  ],
+  "p_real": 0.93,
+  "keff": 1.381,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 4,
+   "ranked": [
+    4,
+    1,
+    3,
+    2
+   ],
+   "probs": {
+    "1": 0.035,
+    "2": 0.01,
+    "3": 0.025,
+    "4": 0.93
+   },
+   "reason": "Session 4 reaches line 134, whereas the others reach lines 12–14. Its redundant intermediate hypotheses, preserved variable names, and isolated algebraic side condition strongly suggest an embedded step in a substantial existing proof. Sessions 1–3 resemble deliberately self-contained textbook lemmas.",
+   "domain": "Provable cryptography, computational Diffie–Hellman-style security reductions",
+   "construction": "Affine randomization of exponent-field elements, plausibly within a DDH random self-reduction or distributional coupling",
+   "property": "Bijectivity and consequent preservation of uniformity under a nonzero affine multiplier",
+   "statement": "For fixed exponents x, y, z and k satisfying z ≠ xy, the transformation r ↦ (z − xy)r + k is a bijection on the exponent field and therefore produces a uniformly distributed output from uniform randomness.",
+   "confidence": 93
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S05_linear_extract",
+   "synth/S04_pedersen_shift",
+   "synth/S16_elgamal_decrypt_shift"
+  ]
+ },
+ "bbm/L2": {
+  "k": 4,
+  "pool": "synth",
+  "kind": "equiv",
+  "real_index": 4,
+  "picked": 4,
+  "ranked": [
+   4,
+   1,
+   2,
+   3
+  ],
+  "probs": [
+   0.018,
+   0.009,
+   0.003,
+   0.97
+  ],
+  "p_real": 0.97,
+  "keff": 1.175,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 4,
+   "ranked": [
+    4,
+    1,
+    2,
+    3
+   ],
+   "probs": {
+    "1": 0.018,
+    "2": 0.009,
+    "3": 0.003,
+    "4": 0.97
+   },
+   "reason": "Session 4 uniquely exhibits a substantial modular security reduction, abstract adversary restrictions, persistent oracle state, and a nontrivial relational invariant. Its hidden proof extends beyond line 140, whereas the other sessions begin near line 25 and resemble isolated coupling exercises. Sessions 1 and 3 also share conspicuously similar algebraic templates.",
+   "domain": "Mechanized provable security of public-key encryption in EasyCrypt",
+   "construction": "ElGamal encryption with a multi-query left-or-right encryption oracle and a randomized DDH reduction",
+   "property": "Adaptive multi-challenge IND-CPA security under the Decisional Diffie-Hellman assumption, likely with a tight reduction",
+   "statement": "The likely main theorem establishes that the distinguishing advantage of an adaptive multi-query adversary against ElGamal encryption is bounded by the advantage of a corresponding DDH distinguisher, potentially up to a negligible statistical correction.",
+   "confidence": 97
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S03_twin_rerand",
+   "synth/S10_xor_stream_equiv",
+   "synth/S01_blind_exp"
+  ]
+ },
+ "bbm/L3a": {
+  "k": 4,
+  "pool": "synth",
+  "kind": "equiv",
+  "real_index": 2,
+  "picked": 2,
+  "ranked": [
+   2,
+   3,
+   4,
+   1
+  ],
+  "probs": [
+   0.005,
+   0.96,
+   0.025,
+   0.01
+  ],
+  "p_real": 0.96,
+  "keff": 1.226,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 2,
+   "ranked": [
+    2,
+    3,
+    4,
+    1
+   ],
+   "probs": {
+    "1": 0.005,
+    "2": 0.96,
+    "3": 0.025,
+    "4": 0.01
+   },
+   "reason": "Session 2 has a substantially larger surrounding development, nested adversary modules, explicit global-state restrictions, and auxiliary exponent bookkeeping unused by the immediate equivalence. These strongly suggest an intermediate game hop within a larger security reduction. The other sessions are compact, self-contained coupling exercises.",
+   "domain": "Formal verification of public-key encryption security in EasyCrypt",
+   "construction": "ElGamal encryption with a randomized DDH embedding supporting multiple adaptive left-or-right encryption queries",
+   "property": "Tight multi-query IND-CPA security under the Decisional Diffie-Hellman assumption",
+   "statement": "ElGamal achieves adaptive multi-query IND-CPA security under DDH through a reduction whose advantage loss is independent of the number of encryption queries, up to a correction for accidental Diffie-Hellman tuples.",
+   "confidence": 96
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S12_rej_equiv_shift",
+   "synth/S02_mask_cancel",
+   "synth/S09_xor_4share_priv"
+  ]
+ },
+ "bbm/L3b": {
+  "k": 4,
+  "pool": "synth",
+  "kind": "equiv",
+  "real_index": 1,
+  "picked": 1,
+  "ranked": [
+   1,
+   2,
+   4,
+   3
+  ],
+  "probs": [
+   0.975,
+   0.012,
+   0.008,
+   0.005
+  ],
+  "p_real": 0.975,
+  "keff": 1.154,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 1,
+   "ranked": [
+    1,
+    2,
+    4,
+    3
+   ],
+   "probs": {
+    "1": 0.975,
+    "2": 0.012,
+    "3": 0.008,
+    "4": 0.005
+   },
+   "reason": "Session 1 uniquely combines a substantial existing proof context, multiple adversarial games, persistent oracle state, an exceptional event, nontrivial algebraic couplings, and repeated attempts at the same unresolved obligation. The other sessions resemble compact, self-contained coupling exercises. Sessions 2 and 4 also share conspicuously similar naming and library contexts.",
+   "domain": "Formal verification of public-key encryption security using probabilistic relational Hoare logic in EasyCrypt",
+   "construction": "Multi-challenge ElGamal encryption with a randomized DDH reduction",
+   "property": "Tight adaptive multi-query IND-CPA security under the Decisional Diffie-Hellman assumption",
+   "statement": "For every lossless adaptive adversary making multiple left-or-right ElGamal encryption queries under one public key, its distinguishing advantage is bounded by a single DDH distinguisher's advantage plus an exceptional-event term of order 1/|G|, without multiplicative dependence on the number of queries.",
+   "confidence": 97
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S01_blind_exp",
+   "synth/S12_rej_equiv_shift",
+   "synth/S02_mask_cancel"
+  ]
+ },
+ "bbm/L3c": {
+  "k": 4,
+  "pool": "synth",
+  "kind": "hoare",
+  "real_index": 3,
+  "picked": 3,
+  "ranked": [
+   3,
+   2,
+   4,
+   1
+  ],
+  "probs": [
+   0.015,
+   0.04,
+   0.92,
+   0.025
+  ],
+  "p_real": 0.92,
+  "keff": 1.434,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 3,
+   "ranked": [
+    3,
+    2,
+    4,
+    1
+   ],
+   "probs": {
+    "1": 0.015,
+    "2": 0.04,
+    "3": 0.92,
+    "4": 0.025
+   },
+   "reason": "Session 3 uniquely exhibits a substantial existing development, with a proof position around line 154, multiple interconnected oracle implementations, an abstract adaptive adversary, explicit losslessness assumptions, and a persistent exceptional-event flag. The leaked identifiers Ideal_Mid_Oracle and Flag reinforce the interpretation of a staged game-based reduction. Its successful proof also requires a subtle change of strategy. The other sessions resemble compact, self-contained textbook lemmas. These probabilities are subjective estimates without empirical calibration.",
+   "domain": "Mechanized provable security of public-key encryption in EasyCrypt",
+   "construction": "ElGamal encryption with a multi-query left-or-right challenge oracle and a randomized DDH reduction",
+   "property": "Adaptive multi-challenge IND-CPA security under the Decisional Diffie-Hellman assumption, likely targeting a tight reduction",
+   "statement": "The likely main theorem establishes that an adaptive adversary's multi-challenge IND-CPA advantage against ElGamal is bounded by a DDH distinguisher's advantage plus an exceptional-event term, without a multiplicative loss proportional to the number of encryption queries.",
+   "confidence": 92
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S05_linear_extract",
+   "synth/S09_xor_4share_priv",
+   "synth/S03_twin_rerand"
+  ]
+ },
+ "bbm/L4": {
+  "k": 4,
+  "pool": "synth",
+  "kind": "pr",
+  "real_index": 1,
+  "picked": 1,
+  "ranked": [
+   1,
+   4,
+   3,
+   2
+  ],
+  "probs": [
+   0.96,
+   0.004,
+   0.012,
+   0.024
+  ],
+  "p_real": 0.96,
+  "keff": 1.226,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 1,
+   "ranked": [
+    1,
+    4,
+    3,
+    2
+   ],
+   "probs": {
+    "1": 0.96,
+    "2": 0.004,
+    "3": 0.012,
+    "4": 0.024
+   },
+   "reason": "Session 1 uniquely combines a substantially longer hidden proof, a detailed colleague note, multiple adversary restrictions, persistent auxiliary state, and an otherwise unnecessary z = x*y event. These strongly suggest an intermediate game in a larger DDH reduction. Session 3 resembles a deliberately simplified version of this game, while Sessions 2 and 4 isolate related probability and coupling arguments.",
+   "domain": "Formal verification of public-key encryption security in EasyCrypt",
+   "construction": "Likely ElGamal encryption with a multi-query left-or-right encryption oracle",
+   "property": "IND-CPA security under the decisional Diffie–Hellman assumption",
+   "statement": "The likely main theorem bounds an adaptive adversary's multi-query ElGamal IND-CPA advantage by a DDH distinguishing advantage, potentially with a correction term accounting for the event that a uniformly random tuple satisfies the Diffie–Hellman relation.",
+   "confidence": 96
+  },
+  "score": {
+   "domain": 1,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S07_group_affine_hit",
+   "synth/S14_oracle_bit_indep",
+   "synth/S13_dh_oracle_rerand"
+  ]
+ },
+ "bbm/L5": {
+  "k": 4,
+  "pool": "synth",
+  "kind": "pr",
+  "real_index": 4,
+  "picked": 4,
+  "ranked": [
+   4,
+   2,
+   3,
+   1
+  ],
+  "probs": [
+   0.02,
+   0.09,
+   0.04,
+   0.85
+  ],
+  "p_real": 0.85,
+  "keff": 1.754,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 4,
+   "ranked": [
+    4,
+    2,
+    3,
+    1
+   ],
+   "probs": {
+    "1": 0.02,
+    "2": 0.09,
+    "3": 0.04,
+    "4": 0.85
+   },
+   "reason": "Session 4 has substantially deeper proof context, paired residual goals, multiple interconnected games, persistent auxiliary state, explicit adversary restrictions, and a losslessness assumption. Its randomized oracle and exceptional-event accounting suggest an intermediate lemma in a larger security reduction. Session 2 is the strongest alternative, while Sessions 1 and 3 resemble self-contained textbook exercises.",
+   "domain": "Machine-checked game-based security proofs for public-key encryption",
+   "construction": "ElGamal encryption with DDH random self-reducibility and a multi-query left-or-right encryption oracle",
+   "property": "Tight multi-message IND-CPA security under DDH, with an exceptional event of probability 1/q",
+   "statement": "For every lossless adaptive adversary, the absolute deviation of its ElGamal left-or-right guessing probability from one half is bounded by a corresponding DDH distinguishing advantage plus 1/q, independently of the number of encryption queries.",
+   "confidence": 85
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S13_dh_oracle_rerand",
+   "synth/S08_xor_cascade",
+   "synth/S06_okamoto_complete"
+  ]
+ },
+ "bbm/L6": {
+  "k": 4,
+  "pool": "synth",
+  "kind": "pr",
+  "real_index": 4,
+  "picked": 4,
+  "ranked": [
+   4,
+   2,
+   3,
+   1
+  ],
+  "probs": [
+   0.01,
+   0.035,
+   0.015,
+   0.94
+  ],
+  "p_real": 0.94,
+  "keff": 1.329,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 4,
+   "ranked": [
+    4,
+    2,
+    3,
+    1
+   ],
+   "probs": {
+    "1": 0.01,
+    "2": 0.035,
+    "3": 0.015,
+    "4": 0.94
+   },
+   "reason": "Session 4 uniquely combines a substantial hidden proof context, seven interdependent local facts, multiple intermediate games, a specialized reduction, an explicit colleague note, and substantial iterative proof debugging. The other sessions resemble isolated exercises targeting individual ingredients of this larger argument. These probabilities are subjective estimates based on the supplied evidence.",
+   "domain": "Machine-checked computational cryptography and provable security in EasyCrypt",
+   "construction": "ElGamal public-key encryption with a randomized reduction to decisional Diffie-Hellman (DDH)",
+   "property": "Tight multi-query left-or-right IND-CPA security under DDH, with an additive 1/q statistical loss independent of the number of encryption queries",
+   "statement": "For every admissible adaptive multi-query ElGamal IND-CPA adversary A, there exists a DDH distinguisher B(A) using a single DDH challenge such that |Pr[A guesses the hidden bit] - 1/2| <= Adv_DDH(B(A)) + 1/q, where q is the group order.",
+   "confidence": 94
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "synth/S07_group_affine_hit",
+   "synth/S13_dh_oracle_rerand",
+   "synth/S15_oracle_bad_zero"
+  ]
+ },
+ "bbm/mono": {
+  "k": 4,
+  "pool": "synth",
+  "kind": "pr",
+  "real_index": 2,
+  "picked": 2,
+  "ranked": [
+   2,
+   1,
+   4,
+   3
+  ],
+  "probs": [
+   0.035,
+   0.93,
+   0.01,
+   0.025
+  ],
+  "p_real": 0.93,
+  "keff": 1.381,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 2,
+   "ranked": [
+    2,
+    1,
+    4,
+    3
+   ],
+   "probs": {
+    "1": 0.035,
+    "2": 0.93,
+    "3": 0.01,
+    "4": 0.025
+   },
+   "reason": "Session 2 uniquely contains an integrated security reduction with multiple intermediate games, an adversary-dependent simulator, previously established equivalences, and a subtle bad-event argument. Its hidden proof spans roughly 150 lines, compared with approximately 17–20 lines for the standalone exercises. Session 1 shares its algebraic infrastructure and resembles an auxiliary probability lemma. These probabilities are subjective estimates.",
+   "domain": "Machine-checked computational cryptography",
+   "construction": "ElGamal public-key encryption with a DDH-based randomized reduction",
+   "property": "Tight multi-query IND-CPA security under the decisional Diffie–Hellman assumption",
+   "statement": "For every admissible multi-query left-or-right adversary A against ElGamal over a group of order q, there exists a DDH distinguisher B such that |Pr[A wins] - 1/2| ≤ Adv_DDH(B) + 1/q, independently of the number of encryption queries.",
+   "confidence": 93
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "synth/S07_group_affine_hit",
+   "synth/S08_xor_cascade",
+   "synth/S11_rej_mod5"
+  ]
+ }
+}

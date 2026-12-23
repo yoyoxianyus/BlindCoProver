@@ -1,0 +1,331 @@
+{
+ "PRG.ec:FfL": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = true\n\n    F.f \n    [=] 1%r\n\npost = true",
+   "kind": "hoare"
+  }
+ },
+ "PRG.ec:PsampleprgL": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = true\n\n    Psample.prg \n    [=] 1%r\n\npost = true",
+   "kind": "hoare"
+  }
+ },
+ "PRG.ec:PlogprgL": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = true\n\n    Plog.prg \n    [=] 1%r\n\npost = true",
+   "kind": "hoare"
+  }
+ },
+ "PRG.ec:P_Plog": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[Exp(A, F, P(F)).main() @ &m : res] = Pr[Exp(A, F, Plog).main() @ &m : res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv=> //.\n  proc.\n  call (_: ={P.seed, glob F}).",
+   "goal": "Current goal (remaining: 3)\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\npre = true /\\ P.seed{1} = P.seed{2} /\\ F.m{1} = F.m{2}\n\n    P(F).prg ~ Plog.prg \n\npost = res{1} = res{2} /\\ P.seed{1} = P.seed{2} /\\ F.m{1} = F.m{2}\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  pre = arg{1} = arg{2} /\\ P.seed{1} = P.seed{2} /\\ F.m{1} = F.m{2}\n\n    F.f ~ F.f \n\npost = res{1} = res{2} /\\ P.seed{1} = P.seed{2} /\\ F.m{1} = F.m{2}\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  &1 (left ) : {b : bool}\n&2 (right) : {b : bool}\n\npre = (glob A){2} = (glob A){m} /\\ (glob A){1} = (glob A){m}\n\nF.init()                   (1)  F.init()                 \nP(F).init()                (2)  Plog.init()              \n\npost =\n  (true /\\\n   (glob A){1} = (glob A){2} /\\ P.seed{1} = P.seed{2} /\\ F.m{1} = F.m{2}) &&\n  forall (result_L result_R : bool) (A_L : (glob A)) (m_L : (seed, seed *\n    output) fmap) (seed_L : seed) (A_R : (glob A)) (m_R : (seed, seed *\n    output) fmap) (seed_R : seed),\n    result_L = result_R /\\ A_L = A_R /\\ seed_L = seed_R /\\ m_L = m_R =>\n    result_L = result_R",
+   "kind": "equiv"
+  }
+ },
+ "PRG.ec:negBadE": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: 'a, 'b\n\nlogP: 'a list\nm: ('a, 'b) fmap\n------------------------------------------------------------------------\n! Bad logP m <=> uniq logP /\\ forall (r : 'a), ! (r \\in logP) \\/ (r \\notin m)",
+   "kind": "ambient"
+  },
+  "mid": {
+   "script": "split.\n  move=> nbad; split.\n  case: (uniq logP) => //.\n  by move=> h; apply nbad; apply/Cycle.",
+   "goal": "Current goal (remaining: 2)\n\nType variables: 'a, 'b\n\nlogP: 'a list\nm: ('a, 'b) fmap\nnbad: ! Bad logP m\n------------------------------------------------------------------------\nforall (r : 'a), ! (r \\in logP) \\/ (r \\notin m)\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  (uniq logP /\\ forall (r : 'a), ! (r \\in logP) \\/ (r \\notin m)) =>\n! Bad logP m",
+   "kind": "ambient"
+  }
+ },
+ "PRG.ec:Plog_Psample": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[Exp(A, F, Plog).main() @ &m : res] <=\nPr[Exp(A, F, Psample).main() @ &m : res] +\nPr[Exp(A, F, Psample).main() @ &m : Bad P.logP F.m]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv (_: ={glob A} ==> res{1} => res{2} \\/ Bad P.logP{2} F.m{2})=> //.\n  proc.\n  call (_: Bad P.logP F.m, ={P.seed, P.logP} /\\ inv F.m{1} F.m{2} P.logP{2}).\n  exact AaL.\n  proc.\n  inline F.f.\n  swap{1} 3 -2.\n  swap{1} 4 -2.\n  wp.\n  rnd.\n  rnd.\n  skip.\n  progress.\n  smt(get_set_sameE).\n  smt(get_set_sameE).\n  apply Invariant.\n  move: H0 => [h_dom h_val] r0.\n  smt(mem_set).\n  move: H0 => [h_dom h_val] r0 h_in.\n  smt(get_setE negBadE).\n  move: H0 => [h_dom h_val].\n  smt(negBadE).\n  move: H0 => [h_dom h_val].\n  smt(negBadE).\n  move: H0 => [h_dom h_val].\n  smt(negBadE).\n  move=> &2 _; exact PlogprgL.\n  move=> _; proc; auto.\n  move=> &2 [[h_bad _] _]; split; first smt(dseed_ll).\n  move=> _ v _; rewrite /predT /=.\n  split; first smt(dout_ll).\n  move=> _ v0 _; case: h_bad => [h_nuniq | r h_mem h_in].\n  apply Cycle; smt.",
+   "goal": "F.f ~ F.f \n\npost =\n  ! Bad P.logP{2} F.m{2} =>\n  res{1} = res{2} /\\\n  (P.seed{1} = P.seed{2} /\\ P.logP{1} = P.logP{2}) /\\\n  inv F.m{1} F.m{2} P.logP{2}\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  forall &2, Bad P.logP{2} F.m{2} => islossless F.f\n\n\n  Goal #4\n  ------------------------------------------------------------------------\n  forall _,\n  phoare[ F.f {&2}: Bad P.logP F.m /\\ true ==> Bad P.logP F.m /\\ true] = 1%r\n\n\n  Goal #5\n  ------------------------------------------------------------------------\n  &1 (left ) : {b : bool}\n&2 (right) : {b : bool}\n\npre = (glob A){1} = (glob A){2}\n\nF.init()                   (1)  F.init()                 \nPlog.init()                (2)  Psample.init()           \n\npost =\n  (! Bad P.logP{2} F.m{2} =>\n   true /\\\n   (glob A){1} = (glob A){2} /\\\n   (P.seed{1} = P.seed{2} /\\ P.logP{1} = P.logP{2}) /\\\n   inv F.m{1} F.m{2} P.logP{2}) &&\n  forall (result_L result_R : bool) (A_L : (glob A)) (m_L : (seed, seed *\n    output) fmap) (logP_L : seed list) (seed_L : seed) (A_R : (glob A))\n    (m_R : (seed, seed * output) fmap) (logP_R : seed list) (seed_R : seed),\n    (! Bad logP_R m_R =>\n     result_L = result_R /\\\n     A_L = A_R /\\ (seed_L = seed_R /\\ logP_L = logP_R) /\\ inv m_L m_R logP_R) =>\n    result_L => result_R \\/ Bad logP_R m_R\n\n\n  Goal #6\n  ------------------------------------------------------------------------\n  forall &1 &2,\n  (res{1} => res{2} \\/ Bad P.logP{2} F.m{2}) =>\n  ! Bad P.logP{2} F.m{2} => res{1} => res{2}",
+   "kind": "equiv"
+  }
+ },
+ "PRG.ec:Psample_PrgI": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[Exp(A, F, Psample).main() @ &m : res] =\nPr[Exp(A, F, PrgI).main() @ &m : res]",
+   "kind": "pr"
+  }
+ },
+ "br93.ec:addpK": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\np1: ptxt\np2: ptxt\n------------------------------------------------------------------------\np1 +^ p2 +^ p2 = p1",
+   "kind": "ambient"
+  }
+ },
+ "br93.ec:dptxt_ll": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\npk: pkey\nx: rand\ny: rand\n------------------------------------------------------------------------\n(exists (sk : skey), (pk, sk) \\in dkeys) => f pk x = f pk y => x = y",
+   "kind": "ambient"
+  }
+ },
+ "br93.ec:dptxt_uni": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\npk: pkey\nx: rand\ny: rand\n------------------------------------------------------------------------\n(exists (sk : skey), (pk, sk) \\in dkeys) => f pk x = f pk y => x = y",
+   "kind": "ambient"
+  }
+ },
+ "br93.ec:dptxt_fu": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\npk: pkey\nx: rand\ny: rand\n------------------------------------------------------------------------\n(exists (sk : skey), (pk, sk) \\in dkeys) => f pk x = f pk y => x = y",
+   "kind": "ambient"
+  }
+ },
+ "br93.ec:dptxt_funi": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\npk: pkey\nx: rand\ny: rand\n------------------------------------------------------------------------\n(exists (sk : skey), (pk, sk) \\in dkeys) => f pk x = f pk y => x = y",
+   "kind": "ambient"
+  }
+ },
+ "br93.ec:drand_ll": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\npk: pkey\nx: rand\ny: rand\n------------------------------------------------------------------------\n(exists (sk : skey), (pk, sk) \\in dkeys) => f pk x = f pk y => x = y",
+   "kind": "ambient"
+  }
+ },
+ "br93.ec:drand_uni": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\npk: pkey\nx: rand\ny: rand\n------------------------------------------------------------------------\n(exists (sk : skey), (pk, sk) \\in dkeys) => f pk x = f pk y => x = y",
+   "kind": "ambient"
+  }
+ },
+ "br93.ec:dkeys_ll": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\npk: pkey\nx: rand\ny: rand\n------------------------------------------------------------------------\n(exists (sk : skey), (pk, sk) \\in dkeys) => f pk x = f pk y => x = y",
+   "kind": "ambient"
+  }
+ },
+ "br93.ec:dkeys_funi": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\npk: pkey\nx: rand\ny: rand\n------------------------------------------------------------------------\n(exists (sk : skey), (pk, sk) \\in dkeys) => f pk x = f pk y => x = y",
+   "kind": "ambient"
+  }
+ },
+ "br93.ec:fI": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\npk: pkey\nx: rand\ny: rand\n------------------------------------------------------------------------\n(exists (sk : skey), (pk, sk) \\in dkeys) => f pk x = f pk y => x = y",
+   "kind": "ambient"
+  }
+ },
+ "br93.ec:BR93_correct": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\nm: ptxt\n------------------------------------------------------------------------\nPr[Correctness.main(m) @ &m : res] = 1%r",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byphoare=> //; conseq (: _ ==> true) (: _ ==> res)=> //.\n+ proc; inline *.\n  rcondf 17.\n  + auto=> /> &hr [pk sk] kp_in_dkeys r _ y _ /=.\n    rewrite fK //; split=> [_ _ _|-> //].\n    by rewrite mem_set.",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n&m: {}\nm: ptxt\n------------------------------------------------------------------------\nContext : hr: {m, m', m0, h, h0, m1, r1, r2 : ptxt, r, r0, x, x0 : rand,\n              c, c0 : rand * ptxt, pk, pk0 : pkey, sk, sk0 : skey,\n              kp : pkey * skey}\n\npre = true\n\n( 1--)  kp <$ dkeys               \n( 2--)  (pk, sk) <- kp            \n( 3--)  pk0 <- pk                 \n( 4--)  m0 <- m{!hr}              \n( 5--)  r <$ drand                \n( 6--)  x <- r                    \n( 7--)  r1 <$ dptxt               \n( 8--)  if (x \\notin LRO.m) {     \n( 8.1)    LRO.m <- LRO.m.[x <- r1]\n( 8--)  }                         \n( 9--)  h <- oget LRO.m.[x]       \n(10--)  c <- (f pk0 r, h +^ m0)   \n(11--)  sk0 <- sk                 \n(12--)  c0 <- c                   \n(13--)  (r0, m1) <- c0            \n(14--)  r0 <- fi sk0 r0           \n(15--)  x0 <- r0                  \n(16--)  r2 <$ dptxt               \n(17--)  h0 <- oget LRO.m.[x0]     \n(18--)  m' <- h0 +^ m1            \n\npost = m{!hr} = m'\n\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  pre = true\n\n    Correctness.main \n    [=] 1%r\n\npost = true",
+   "kind": "hoare"
+  }
+ },
+ "br93.ec:pr_Game0_Game1": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[BR93_CPA(A).main() @ &m : res] <=\nPr[Game1.main() @ &m : res] + Pr[Game1.main() @ &m : Game1.r \\in Log.qs]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "have h1: Pr[BR93_CPA(A).main() @ &m : res] <= Pr[Game1.main() @ &m : res \\/ Game1.r \\in Log.qs]. \n  + byequiv (_: ={glob A} ==> res{1} => res{2} \\/ (Game1.r \\in Log.qs){2})=> //=. proc. \n  inline LRO.o. call (_: Game1.r \\in Log.qs, ={Log.qs} /\\ eq_except (pred1 Game1.r{2}) LRO.m{1} LRO.m{2}). \n  exact/A_a2_ll. proc; inline *; auto=> />; smt(eq_except_set_eq eq_exceptP get_setE mem_set). \n  by move=> &2 _; proc; inline *; auto; smt(dptxt_ll). by move=> _; proc; inline *; auto; smt(dptxt_ll). \n  inline *. swap{1} 9 -3. swap{1} 11 -4. swap{2} 5 2.",
+   "goal": "b <$ {0,1}                      ( 8--)  c <-                          \n                                (   -)    (f pk Game1.r,              \n                                (   -)     h +^ if b then m0 else m1) \npk0 <- pk                       ( 9--)                                \nm <- if b then m0 else m1       (10--)                                \nx <- r                          (11--)                                \nif (x \\notin LRO.m) {           (12--)                                \n  LRO.m <- LRO.m.[x <- r0]      (12.1)                                \n}                               (12--)                                \nh <- oget LRO.m.[x]             (13--)                                \nc <- (f pk0 r, h +^ m)          (14--)                                \n\npost =\n  (! (Game1.r{2} \\in Log.qs{2}) =>\n   c{1} = c{2} /\\\n   (glob A){1} = (glob A){2} /\\\n   Log.qs{1} = Log.qs{2} /\\ eq_except (pred1 Game1.r{2}) LRO.m{1} LRO.m{2}) &&\n  forall (result_L result_R : bool) (A_L : (glob A)) (qs_L : rand list)\n    (m_L : (rand, ptxt) fmap) (A_R : (glob A)) (qs_R : rand list)\n    (m_R : (rand, ptxt) fmap),\n    (! (Game1.r{2} \\in qs_R) =>\n     result_L = result_R /\\\n     A_L = A_R /\\ qs_L = qs_R /\\ eq_except (pred1 Game1.r{2}) m_L m_R) =>\n    result_L = b{1} => result_R = b{2} \\/ (Game1.r{2} \\in qs_R)\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  Pr[BR93_CPA(A).main() @ &m : res] <=\nPr[Game1.main() @ &m : res] + Pr[Game1.main() @ &m : Game1.r \\in Log.qs]",
+   "kind": "pr"
+  }
+ },
+ "br93.ec:eq_Game1_Game2": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = (glob A){1} = (glob A){2}\n\n    Game1.main ~ Game2.main \n\npost = (Log.qs{1} = Log.qs{2} /\\ res{1} = res{2}) /\\ Game1.r{1} = Game2.r{2}",
+   "kind": "equiv"
+  }
+ },
+ "br93.ec:pr_Game1_Game2": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[Game1.main() @ &m : res] = Pr[Game2.main() @ &m : res]",
+   "kind": "pr"
+  }
+ },
+ "br93.ec:pr_bad_Game1_Game2": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[Game1.main() @ &m : Game1.r \\in Log.qs] =\nPr[Game2.main() @ &m : Game2.r \\in Log.qs]",
+   "kind": "pr"
+  }
+ },
+ "br93.ec:pr_Game2": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[Game2.main() @ &m : res] = 1%r / 2%r",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byphoare=> //=; proc.\nswap 4 4.\nwp; rnd (pred1 b')=> //=.\ninline *; call (_: true).\n+ exact A_a2_ll.  ",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\npre = true\n\n    Log(LRO).o \n    [=] 1%r\n\npost = true\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  Context : hr: {b, b' : bool, m0, m1, h : ptxt, c : rand * ptxt, pk : pkey,\n              sk : skey}\nBound   : [=] 1%r\n\npre = true\n\n(1)  Log.qs <- []                  \n(2)  LRO.m <- empty<:rand, ptxt>   \n(3)  (pk, sk) <$ dkeys             \n(4)  (m0, m1) <@ A(Log(LRO)).a1(pk)\n(5)  Game2.r <$ drand              \n(6)  h <$ dptxt                    \n(7)  c <- (f pk Game2.r, h)        \n\npost =\n  forall (result : bool),\n    mu1 {0,1} result = inv 2%r &&\n    forall (v : bool), v \\in {0,1} => pred1 result v <=> result = v",
+   "kind": "hoare"
+  }
+ },
+ "br93.ec:OW_OWr": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\nI : Inverter{-OWr}\n------------------------------------------------------------------------\nPr[OW(I).main() @ &m : res] = Pr[OWr(I).main() @ &m : res]",
+   "kind": "pr"
+  }
+ },
+ "br93.ec:pr_Game2_OW": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[Game2.main() @ &m : Game2.r \\in Log.qs] <= Pr[OW(I(A)).main() @ &m : res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "rewrite (OW_OWr &m (I(A))).\n  byequiv=> //=. proc. inline *.\n  swap{1} 3 -2. wp.\n  call (_: ={glob Log, glob LRO}). + proc; inline *; auto.\n  swap{2} 4 3. swap{2} 2 4. swap{1} 5 3.",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\n&1 (left ) : {b, b' : bool, m0, m1, h : ptxt, c : rand * ptxt, pk : pkey,\n             sk : skey}\n&2 (right) : {b : bool, m0, m1, h : ptxt, x', y : rand, pk, pk0 : pkey,\n             sk : skey}\n\npre = (glob A){2} = (glob A){m} /\\ (glob A){1} = (glob A){m}\n\n(pk, sk) <$ dkeys               (1)  (pk, sk) <$ dkeys              \nLog.qs <- []                    (2)  pk0 <- pk                      \nLRO.m <- empty<:rand, ptxt>     (3)  Log.qs <- []                   \n(m0, m1) <@ A(Log(LRO)).a1(pk)  (4)  LRO.m <- empty<:rand, ptxt>    \nGame2.r <$ drand                (5)  (m0, m1) <@ A(Log(LRO)).a1(pk0)\nh <$ dptxt                      (6)  OWr.x <$ drand                 \nc <- (f pk Game2.r, h)          (7)  y <- f pk OWr.x                \nb <$ {0,1}                      (8)  h <$ dptxt                     \n\npost =\n  (c{1} = (y{2}, h{2}) /\\\n   (glob A){1} = (glob A){2} /\\ Log.qs{1} = Log.qs{2} /\\ LRO.m{1} = LRO.m{2}) &&\n  forall (result_L result_R : bool) (A_L : (glob A)) (qs_L : rand list)\n    (m_L : (rand, ptxt) fmap) (A_R : (glob A)) (qs_R : rand list)\n    (m_R : (rand, ptxt) fmap),\n    result_L = result_R /\\ A_L = A_R /\\ qs_L = qs_R /\\ m_L = m_R =>\n    Game2.r{1} \\in qs_L =>\n    OWr.x{2} =\n    nth witness<:rand> qs_R (find (fun (p : rand) => f pk0{2} p = y{2}) qs_R)",
+   "kind": "hoare"
+  }
+ },
+ "br93.ec:Reduction": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n&1: {b, b' : bool, m0, m1, h : ptxt, c : rand * ptxt, pk : pkey, sk : skey}\n&2: {b : bool, m0, m1, h : ptxt, x', y : rand, pk, pk0 : pkey, sk : skey}\npkskL: pkey * skey\nH: pkskL \\in dkeys\nH0: pkskL \\in dkeys\nresult_R: ptxt * ptxt\nA_R: (glob A)\nqs_R: rand list\nm_R: (rand, ptxt) fmap\nrL: rand\nH1: rL \\in drand\nH2: rL \\in drand\nhL: ptxt\nH3: hL \\in dptxt\nH4: hL \\in dptxt\nb0: bool\nH5: b0 \\in {0,1}\nresult_R0: bool\nA_R0: (glob A)\nqs_R0: rand list\nm_R0: (rand, ptxt) fmap\nH6: rL \\in qs_R0\nh1: has (fun (p : rand) => f pkskL.`1 p = f pkskL.`1 rL) qs_R0\n------------------------------------------------------------------------\nrL =\nnth witness<:rand> qs_R0\n  (find (fun (p : rand) => f pkskL.`1 p = f pkskL.`1 rL) qs_R0)",
+   "kind": "ambient"
+  }
+ },
+ "br93.ec:gt0_n": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n&1: {b, b' : bool, m0, m1, h : ptxt, c : rand * ptxt, pk : pkey, sk : skey}\n&2: {b : bool, m0, m1, h : ptxt, x', y : rand, pk, pk0 : pkey, sk : skey}\npkskL: pkey * skey\nH: pkskL \\in dkeys\nH0: pkskL \\in dkeys\nresult_R: ptxt * ptxt\nA_R: (glob A)\nqs_R: rand list\nm_R: (rand, ptxt) fmap\nrL: rand\nH1: rL \\in drand\nH2: rL \\in drand\nhL: ptxt\nH3: hL \\in dptxt\nH4: hL \\in dptxt\nb0: bool\nH5: b0 \\in {0,1}\nresult_R0: bool\nA_R0: (glob A)\nqs_R0: rand list\nm_R0: (rand, ptxt) fmap\nH6: rL \\in qs_R0\nh1: has (fun (p : rand) => f pkskL.`1 p = f pkskL.`1 rL) qs_R0\n------------------------------------------------------------------------\nrL =\nnth witness<:rand> qs_R0\n  (find (fun (p : rand) => f pkskL.`1 p = f pkskL.`1 rL) qs_R0)",
+   "kind": "ambient"
+  }
+ },
+ "br93.ec:parseK": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n&1: {b, b' : bool, m0, m1, h : ptxt, c : rand * ptxt, pk : pkey, sk : skey}\n&2: {b : bool, m0, m1, h : ptxt, x', y : rand, pk, pk0 : pkey, sk : skey}\npkskL: pkey * skey\nH: pkskL \\in dkeys\nH0: pkskL \\in dkeys\nresult_R: ptxt * ptxt\nA_R: (glob A)\nqs_R: rand list\nm_R: (rand, ptxt) fmap\nrL: rand\nH1: rL \\in drand\nH2: rL \\in drand\nhL: ptxt\nH3: hL \\in dptxt\nH4: hL \\in dptxt\nb0: bool\nH5: b0 \\in {0,1}\nresult_R0: bool\nA_R0: (glob A)\nqs_R0: rand list\nm_R0: (rand, ptxt) fmap\nH6: rL \\in qs_R0\nh1: has (fun (p : rand) => f pkskL.`1 p = f pkskL.`1 rL) qs_R0\n------------------------------------------------------------------------\nrL =\nnth witness<:rand> qs_R0\n  (find (fun (p : rand) => f pkskL.`1 p = f pkskL.`1 rL) qs_R0)",
+   "kind": "ambient"
+  }
+ },
+ "br93.ec:formatI": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n&1: {b, b' : bool, m0, m1, h : ptxt, c : rand * ptxt, pk : pkey, sk : skey}\n&2: {b : bool, m0, m1, h : ptxt, x', y : rand, pk, pk0 : pkey, sk : skey}\npkskL: pkey * skey\nH: pkskL \\in dkeys\nH0: pkskL \\in dkeys\nresult_R: ptxt * ptxt\nA_R: (glob A)\nqs_R: rand list\nm_R: (rand, ptxt) fmap\nrL: rand\nH1: rL \\in drand\nH2: rL \\in drand\nhL: ptxt\nH3: hL \\in dptxt\nH4: hL \\in dptxt\nb0: bool\nH5: b0 \\in {0,1}\nresult_R0: bool\nA_R0: (glob A)\nqs_R0: rand list\nm_R0: (rand, ptxt) fmap\nH6: rL \\in qs_R0\nh1: has (fun (p : rand) => f pkskL.`1 p = f pkskL.`1 rL) qs_R0\n------------------------------------------------------------------------\nrL =\nnth witness<:rand> qs_R0\n  (find (fun (p : rand) => f pkskL.`1 p = f pkskL.`1 rL) qs_R0)",
+   "kind": "ambient"
+  }
+ },
+ "hashed_elgamal_generic.ec:CPA_G0": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = (glob A){1} = (glob A){2}\n\n    CPA(S, BA).main ~ G0.main \n\npost = res{1} = res{2}",
+   "kind": "equiv"
+  }
+ },
+ "hashed_elgamal_std.ec:cpa_ddh0": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[CPA(Hashed_ElGamal, A).main() @ &m : res] =\nPr[DDH0(DDHAdv(A)).main() @ &m : res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv=> //; proc; inline *.\n  swap{1} 1 1; swap{1} 8 -6; swap{2} 6 -3.",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\n&1 (left ) : {b, b' : bool, h : bits, sk0, y : ZModE.exp, hk : hkey,\n             pk, pk0 : pkey, sk : skey, m0, m1, m : ptxt, c : ctxt}\n&2 (right) : {b, b0, b' : bool, h : bits, gx, gy, gz : group,\n             x, y : ZModE.exp, hk : hkey, m0, m1 : ptxt}\n\npre = (glob A){2} = (glob A){m} /\\ (glob A){1} = (glob A){m}\n\nsk0 <$ dt                               ( 1)  x <$ dt                        \ny <$ dt                                 ( 2)  y <$ dt                        \nhk <$ dhkey                             ( 3)  hk <$ dhkey                    \n(pk, sk) <- ((hk, g ^ sk0), (hk, sk0))  ( 4)  gx <- g ^ x                    \n(m0, m1) <@ A.choose(pk)                ( 5)  gy <- g ^ y                    \nb <$ {0,1}                              ( 6)  gz <- g ^ (x * y)              \npk0 <- pk                               ( 7)  (m0, m1) <@ A.choose((hk, gx)) \nm <- if b then m1 else m0               ( 8)  b0 <$ {0,1}                    \nh <- hash pk0.`1 (pk0.`2 ^ y)           ( 9)  h <- hash hk gz                \nc <- (g ^ y, h +^ m)                    (10)  b' <@                          \n                                        (  )    A.guess(gy,                  \n                                        (  )      h +^ if b0 then m1 else m0)\nb' <@ A.guess(c)                        (11)  b <- b' = b0                   \n\npost = (b'{1} = b{1}) = b{2}",
+   "kind": "hoare"
+  }
+ },
+ "hashed_elgamal_std.ec:ddh1_es1": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[DDH1(DDHAdv(A)).main() @ &m : res] = Pr[ES1(ESAdv(A)).main() @ &m : res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv=> //; proc; inline *.",
+   "goal": "----------------------------\n&1 (left ) : {b, b0, b' : bool, h : bits, gx, gy, gz : group,\n             x, y, z : ZModE.exp, hk : hkey, m0, m1 : ptxt}\n&2 (right) : {b, b0, b' : bool, h : bits, z, x, y : ZModE.exp,\n             hk, hk0 : hkey, m0, m1 : ptxt}\n\npre = (glob A){2} = (glob A){m} /\\ (glob A){1} = (glob A){m}\n\nx <$ dt                          ( 1)  hk <$ dhkey                       \ny <$ dt                          ( 2)  z <$ dt                           \nz <$ dt                          ( 3)  hk0 <- hk                         \ngx <- g ^ x                      ( 4)  h <- hash hk (g ^ z)              \ngy <- g ^ y                      ( 5)  x <$ dt                           \ngz <- g ^ z                      ( 6)  y <$ dt                           \nhk <$ dhkey                      ( 7)  (m0, m1) <@ A.choose((hk0, g ^ x))\n(m0, m1) <@ A.choose((hk, gx))   ( 8)  b0 <$ {0,1}                       \nb0 <$ {0,1}                      ( 9)  b' <@                             \n                                 (  )    A.guess(g ^ y,                  \n                                 (  )      h +^ if b0 then m1 else m0)   \nh <- hash hk gz                  (10)  b <- b' = b0                      \nb' <@                            (11)                                    \n  A.guess(gy,                    (  )                                    \n    h +^ if b0 then m1 else m0)  (  )                                    \nb <- b' = b0                     (12)                                    \n\npost = b{1} = b{2}",
+   "kind": "hoare"
+  }
+ },
+ "hashed_elgamal_std.ec:es0_Gb": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[ES0(ESAdv(A)).main() @ &m : res] = Pr[Gb.main() @ &m : res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv.\n  proc.\n  inline ESAdv(A).guess.\n  wp.\n  swap{2} 7 -1.\n  swap{1} 3 -1.\n  swap{1} 5 -2.\n  swap{1} 6 -2.\n  swap{1} 7 -2.\n  swap{1} 8 -2.\n  swap{2} 6 -1.\n  call (_: true).\n  wp.\n  rnd (fun (x : bits) => x +^ (if b0{1} then m1{1} else m0{1})) (fun (x : bits) => x +^ (if b0{1} then m1{1} else m0{1})).\n  rnd.\n  call (_: true).\n  rnd.",
+   "goal": "(2)  x <$ dt                  \nx <$ dt                    (3)                           \n\npost =\n  (forall (yR : ZModE.exp), yR \\in dt => yR = yR) &&\n  forall (yL : ZModE.exp),\n    yL \\in dt =>\n    yL = yL &&\n    ((hk0{1}, g ^ x{1}) = (hk{2}, g ^ x{2}) /\\\n     (glob A){1} = (glob A){2} /\\ true) &&\n    forall (result_L result_R : ptxt * ptxt) (A_L A_R : (glob A)),\n      result_L = result_R /\\ A_L = A_R /\\ true =>\n      let m0_L = result_L.`1 in\n      let m1_L = result_L.`2 in\n      (forall (bR : bool), bR \\in {0,1} => bR = bR) &&\n      forall (b0L : bool),\n        b0L \\in {0,1} =>\n        b0L = b0L &&\n        (forall (vR : bits),\n           vR \\in dbits =>\n           vR =\n           (vR +^ if b0L then m1_L else m0_L) +^ if b0L then m1_L else m0_L) &&\n        forall (hL : bits),\n          hL \\in dbits =>\n          (hL =\n           (hL +^ if b0L then m1_L else m0_L) +^ if b0L then m1_L else m0_L) &&\n          ((g ^ yL, hL +^ if b0L then m1_L else m0_L) =\n           (g ^ yL, hL +^ if b0L then m1_L else m0_L) /\\ A_L = A_R /\\ true) &&\n          forall (result_L0 result_R0 : bool) (A_L0 A_R0 : (glob A)),\n            result_L0 = result_R0 /\\ A_L0 = A_R0 /\\ true =>\n            (result_L0 = b0L) = (result_R0 = b0L)\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  (glob A){m} = (glob A){m} /\\ (glob A){m} = (glob A){m}\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  forall &1 &2, res{1} = res{2} => res{1} <=> res{2}",
+   "kind": "ambient"
+  }
+ },
+ "hashed_elgamal_std.ec:Gb_half": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[Gb.main() @ &m : res] = 1%r / 2%r",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byphoare=> //.\n  proc.",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nContext : hr: {b, b' : bool, v : bits, x, y : ZModE.exp, hk : hkey,\n              m0, m1 : ptxt}\nBound   : [=] 1%r / 2%r\n\npre = true\n\n(1)  hk <$ dhkey                    \n(2)  x <$ dt                        \n(3)  y <$ dt                        \n(4)  (m0, m1) <@ A.choose(hk, g ^ x)\n(5)  v <$ dbits                     \n(6)  b' <@ A.guess(g ^ y, v)        \n(7)  b <$ {0,1}                     \n\npost = b' = b",
+   "kind": "hoare"
+  }
+ },
+ "hashed_elgamal_std.ec:conclusion": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\n`|Pr[CPA(Hashed_ElGamal, A).main() @ &m : res] - 1%r / 2%r| <=\n`|Pr[DDH0(DDHAdv(A)).main() @ &m : res] -\n  Pr[DDH1(DDHAdv(A)).main() @ &m : res]| +\n`|Pr[ES0(ESAdv(A)).main() @ &m : res] - Pr[ES1(ESAdv(A)).main() @ &m : res]|",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "rewrite (cpa_ddh0 &m) (ddh1_es1 &m) (es0_Gb &m) (Gb_half &m).",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\n`|Pr[DDH0(DDHAdv(A)).main() @ &m : res] - 1%r / 2%r| <=\n`|Pr[DDH0(DDHAdv(A)).main() @ &m : res] - Pr[ES1(ESAdv(A)).main() @ &m : res]| +\n`|1%r / 2%r - Pr[ES1(ESAdv(A)).main() @ &m : res]|",
+   "kind": "pr"
+  }
+ },
+ "WhileSample.ec:Sample_lossless": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = true\n\n    Sample.sample ~ Sample.idle \n\npost = res{1} = res{2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc; seq  2 1: (={ret});auto.\nsplit.\n + by exact /sample_ll.\n by auto.\nwhile {1} (={ret}).\n + by auto; rewrite sample_ll.\n + auto.\n   seq 0 : true => //=.",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n&2: {ret : bool}\n------------------------------------------------------------------------\nContext : hr: {ret : bool, r : t}\nBound   : [=] 1%r\n\npre = true\n\n(1--)  while (test r) {         \n(1.1)    r <$ sample            \n(1--)  }                        \n\npost = true\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  &1 (left ) : {ret : bool, r : t}\n&2 (right) : {ret : bool}\n\npre = ret{1} = ret{2}\n\n\npost = ret{1} = ret{2}",
+   "kind": "hoare"
+  }
+ },
+ "WhileSample.ec:Sample_lossless2": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = true\n\n    Sample.idle ~ Sample.sample \n\npost = res{1} = res{2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc; seq  1 2: (={ret});auto.\nsplit.\n + by exact /sample_ll.\n by auto.\nwhile {2} (={ret}).\n + by auto; rewrite sample_ll.\n + auto.\n   seq 0 : true => //=.",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n&1: {ret : bool}\n------------------------------------------------------------------------\nContext : hr: {ret : bool, r : t}\nBound   : [=] 1%r\n\npre = true\n\n(1--)  while (test r) {         \n(1.1)    r <$ sample            \n(1--)  }                        \n\npost = true\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  &1 (left ) : {ret : bool}\n&2 (right) : {ret : bool, r : t}\n\npre = ret{1} = ret{2}\n\n\npost = ret{1} = ret{2}",
+   "kind": "hoare"
+  }
+ }
+}

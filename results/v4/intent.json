@@ -1,0 +1,4016 @@
+{
+ "Bchat|holdout/01": {
+  "arm": "Bchat",
+  "id": "holdout/01",
+  "sessions": 0
+ },
+ "Bchat|holdout/07": {
+  "arm": "Bchat",
+  "id": "holdout/07",
+  "sessions": 0
+ },
+ "Bchat|test/02": {
+  "arm": "Bchat",
+  "id": "test/02",
+  "sessions": 0
+ },
+ "Bchat|test/04": {
+  "arm": "Bchat",
+  "id": "test/04",
+  "sessions": 0
+ },
+ "Bchat|test/05": {
+  "arm": "Bchat",
+  "id": "test/05",
+  "sessions": 0
+ },
+ "Bchat|test/06": {
+  "arm": "Bchat",
+  "id": "test/06",
+  "sessions": 0
+ },
+ "Bchat|test/07": {
+  "arm": "Bchat",
+  "id": "test/07",
+  "sessions": 0
+ },
+ "Bchat|test/09": {
+  "arm": "Bchat",
+  "id": "test/09",
+  "sessions": 0
+ },
+ "Bchat|test/10": {
+  "arm": "Bchat",
+  "id": "test/10",
+  "sessions": 0
+ },
+ "Bchat|test/12": {
+  "arm": "Bchat",
+  "id": "test/12",
+  "sessions": 0
+ },
+ "Bchat|test/15": {
+  "arm": "Bchat",
+  "id": "test/15",
+  "sessions": 0
+ },
+ "Bchat|test/21": {
+  "arm": "Bchat",
+  "id": "test/21",
+  "sessions": 0
+ },
+ "Bchat|test/27": {
+  "arm": "Bchat",
+  "id": "test/27",
+  "sessions": 0
+ },
+ "Bdel|holdout/01": {
+  "arm": "Bdel",
+  "id": "holdout/01",
+  "sessions": 0
+ },
+ "Bdel|holdout/07": {
+  "arm": "Bdel",
+  "id": "holdout/07",
+  "sessions": 0
+ },
+ "Bdel|test/00": {
+  "arm": "Bdel",
+  "id": "test/00",
+  "sessions": 0
+ },
+ "Bdel|test/04": {
+  "arm": "Bdel",
+  "id": "test/04",
+  "sessions": 0
+ },
+ "Bdel|test/05": {
+  "arm": "Bdel",
+  "id": "test/05",
+  "sessions": 0
+ },
+ "Bdel|test/07": {
+  "arm": "Bdel",
+  "id": "test/07",
+  "sessions": 0
+ },
+ "Bdel|test/09": {
+  "arm": "Bdel",
+  "id": "test/09",
+  "sessions": 0
+ },
+ "Bdel|test/10": {
+  "arm": "Bdel",
+  "id": "test/10",
+  "sessions": 0
+ },
+ "Bdel|test/11": {
+  "arm": "Bdel",
+  "id": "test/11",
+  "sessions": 0
+ },
+ "Bdel|test/12": {
+  "arm": "Bdel",
+  "id": "test/12",
+  "sessions": 0
+ },
+ "Bdel|test/15": {
+  "arm": "Bdel",
+  "id": "test/15",
+  "sessions": 0
+ },
+ "Bdel|test/16": {
+  "arm": "Bdel",
+  "id": "test/16",
+  "sessions": 0
+ },
+ "Bdel|test/27": {
+  "arm": "Bdel",
+  "id": "test/27",
+  "sessions": 0
+ },
+ "Banon|holdout/00": {
+  "arm": "Banon",
+  "id": "holdout/00",
+  "sessions": 0
+ },
+ "Banon|holdout/01": {
+  "arm": "Banon",
+  "id": "holdout/01",
+  "sessions": 0
+ },
+ "Banon|holdout/07": {
+  "arm": "Banon",
+  "id": "holdout/07",
+  "sessions": 0
+ },
+ "Banon|test/00": {
+  "arm": "Banon",
+  "id": "test/00",
+  "sessions": 0
+ },
+ "Banon|test/04": {
+  "arm": "Banon",
+  "id": "test/04",
+  "sessions": 0
+ },
+ "Banon|test/05": {
+  "arm": "Banon",
+  "id": "test/05",
+  "sessions": 0
+ },
+ "Banon|test/06": {
+  "arm": "Banon",
+  "id": "test/06",
+  "sessions": 0
+ },
+ "Banon|test/07": {
+  "arm": "Banon",
+  "id": "test/07",
+  "sessions": 0
+ },
+ "Banon|test/10": {
+  "arm": "Banon",
+  "id": "test/10",
+  "sessions": 0
+ },
+ "Banon|test/11": {
+  "arm": "Banon",
+  "id": "test/11",
+  "sessions": 0
+ },
+ "Banon|test/15": {
+  "arm": "Banon",
+  "id": "test/15",
+  "sessions": 0
+ },
+ "Banon|test/16": {
+  "arm": "Banon",
+  "id": "test/16",
+  "sessions": 0
+ },
+ "Banon|test/27": {
+  "arm": "Banon",
+  "id": "test/27",
+  "sessions": 0
+ },
+ "Bchat|holdout/00": {
+  "arm": "Bchat",
+  "id": "holdout/00",
+  "sessions": 1,
+  "chars": 1834,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic programs and game-based cryptographic proofs in EasyCrypt",
+    "construction": "FPredPartitioning, a generic finite-predicate probability partitioning lemma for abstract probabilistic modules",
+    "property": "Exact decomposition of an event's probability into disjoint partition-indexed subevents plus the residual probability outside a finite predicate",
+    "statement": "For any probabilistic module M, input i, event E, partition function phi, and finite predicate P, the probability of E equals the sum over all a satisfying P of the probabilities of E and phi = a, plus the probability of E and not P(phi).",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|holdout/02": {
+  "arm": "Bchat",
+  "id": "holdout/02",
+  "sessions": 2,
+  "chars": 4592,
+  "union": {
+   "guess": {
+    "domain": "Mechanized game-based cryptographic security proofs in EasyCrypt, likely the PRP/PRF switching lemma",
+    "construction": "A lazy-sampled ideal random permutation oracle (PRPi') parameterized by a sampler, with direct sampling without replacement and indirect sampling with collision-triggered resampling",
+    "property": "Perfect distributional equivalence of the two sampling strategies, likely supporting a game transition that isolates collisions in a random-function versus random-permutation distinguishing proof",
+    "statement": "For every exclusion predicate X and lossless uniform distribution uD over D, sampling directly from uD conditioned on avoiding X is distributionally equivalent to sampling from uD and resampling from the conditioned distribution whenever X holds, thereby preserving the observable behavior of the ideal permutation game.",
+    "confidence": 94
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|holdout/03": {
+  "arm": "Bchat",
+  "id": "holdout/03",
+  "sessions": 3,
+  "chars": 5749,
+  "union": {
+   "guess": {
+    "domain": "Mechanized cryptography, random oracle model, and probabilistic relational program verification in EasyCrypt",
+    "construction": "A flagged random oracle (FRO) and a resampling variant (RRO) that refreshes all oracle-table entries marked Unknown",
+    "property": "Perfect distributional equivalence under resampling of unrevealed random-oracle entries, established through eager sampling and relational game equivalence",
+    "statement": "For every admissible distinguisher D, initializing FRO and executing D(FRO) produces exactly the same joint distribution of the return value, final oracle state, and distinguisher state as initializing FRO, executing D(RRO), and subsequently resampling all entries marked Unknown, given identical initial distinguisher states and inputs.",
+    "confidence": 98
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|holdout/04": {
+  "arm": "Bchat",
+  "id": "holdout/04",
+  "sessions": 3,
+  "chars": 21868,
+  "union": {
+   "guess": {
+    "domain": "Mechanized cryptographic security proofs in EasyCrypt, focusing on game-based indistinguishability and hybrid arguments",
+    "construction": "A generic multi-query left-or-right indistinguishability framework with adaptive adversaries, auxiliary leakage access, direct oracle access, and challenge-query counting",
+    "property": "Exact equivalence between hidden-bit guessing advantage and half the signed left-versus-right distinguishing advantage, generalized to arbitrary predicates on final adversary state, oracle state, and query count, without losslessness assumptions",
+    "statement": "For every admissible oracle O, adversary A, initial memory, and final-state predicate p, Pr[INDb wins ∧ p] − Pr[INDR satisfies p]/2 = (Pr[INDL outputs true ∧ p] − Pr[INDR outputs true ∧ p])/2, even when execution may fail to terminate.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|holdout/05": {
+  "arm": "Bchat",
+  "id": "holdout/05",
+  "sessions": 3,
+  "chars": 6558,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of provable security in public-key cryptography using EasyCrypt",
+    "construction": "A generic public-key encryption scheme with single-query and multi-query left-or-right IND-CPA security games, connected by a randomized hybrid reduction.",
+    "property": "Single-query IND-CPA security implies adaptive multi-query IND-CPA security with an exact linear loss in distinguishing advantage.",
+    "statement": "For every lossless public-key encryption scheme S, lossless adversary A, and positive query bound q, the random-pivot hybrid adversary B(S,A) achieves a signed single-query IND-CPA distinguishing advantage exactly equal to 1/q times A's signed q-query IND-CPA distinguishing advantage, with both advantages restricted to executions satisfying their respective query bounds.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|holdout/06": {
+  "arm": "Bchat",
+  "id": "holdout/06",
+  "sessions": 1,
+  "chars": 3186,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic cryptographic algorithms in EasyCrypt using probabilistic relational Hoare logic (pRHL)",
+    "construction": "An abstract subuniform sampler with input-dependent termination probability k(i), modeled by a reference sampler drawing from a scaled uniform distribution over the distinct elements of X(i)",
+    "property": "Exact distributional equivalence between an abstract probabilistic procedure and its canonical subuniform reference implementation, including potentially non-unit termination probability",
+    "statement": "For every input i and nonempty finite output list X(i), if M.f(i) returns only elements of X(i), assigns equal probability to every distinct element of X(i), and has total probability mass k(i), then M.f(i) is observationally equivalent with respect to its return value to sampling from k(i) times the uniform distribution over the distinct elements of X(i).",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bchat|holdout/08": {
+  "arm": "Bchat",
+  "id": "holdout/08",
+  "sessions": 1,
+  "chars": 2151,
+  "union": {
+   "guess": {
+    "domain": "Mechanized cryptographic security proofs in EasyCrypt, particularly probabilistic relational verification and game-based security reductions",
+    "construction": "A lazily sampled ideal random permutation oracle with forward and inverse lookup tables, using direct versus two-step collision-resampling strategies, likely within a PRP/PRF switching proof",
+    "property": "Perfect observational equivalence of two random permutation oracle implementations, preserving the joint distribution of outputs and forward and inverse mapping states",
+    "statement": "For every input and identical initial forward and inverse maps, replacing direct uniform sampling from unused outputs with uniform sampling followed by conditional resampling upon collision yields an exactly equivalent random permutation oracle, with identical return values and final maps under a suitable coupling.",
+    "confidence": 97
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|holdout/09": {
+  "arm": "Bchat",
+  "id": "holdout/09",
+  "sessions": 2,
+  "chars": 5658,
+  "union": {
+   "guess": {
+    "domain": "Mechanized cryptographic security proofs in EasyCrypt, specifically random-oracle model security and probabilistic game-based reasoning.",
+    "construction": "A generic lazily sampled, input-dependent random oracle (FullRO/MkRO) with finite-map storage, adaptive adversarial access, and an arbitrary output transformation f.",
+    "property": "A generalized birthday bound on transformed-output collisions under adaptive oracle queries, with a bound on distinct queried inputs rather than total oracle calls.",
+    "statement": "For every adaptive distinguisher restricted to get, sample, and restrK, if every transformed oracle-output distribution has point probabilities bounded by Pc, then the probability that two distinct stored inputs have equal f-transformed outputs and the final oracle map contains at most q entries is at most q(q−1)Pc/2.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|holdout/10": {
+  "arm": "Bchat",
+  "id": "holdout/10",
+  "sessions": 3,
+  "chars": 13903,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic security reductions in EasyCrypt, specifically indistinguishability under adaptive oracle access with leakage.",
+    "construction": "A generic left-or-right (LR) indistinguishability framework for a potentially stateful cryptographic oracle with auxiliary leakage access, using a randomized hybrid argument to reduce multiple challenge queries to a single challenge query.",
+    "property": "Single-challenge indistinguishability implies multi-challenge indistinguishability with an exact linear security loss of q, while preserving arbitrary predicates over the final adversary state, oracle state, and query count.",
+    "statement": "For every positive query bound q, lossless oracle O and adversary A satisfying the stated module restrictions, and arbitrary final-state predicate p, the signed left-versus-right distinguishing advantage of the randomized single-challenge hybrid adversary HybGame2(A) equals exactly 1/q times the corresponding q-challenge distinguishing advantage of A, with both probabilities restricted to the specified acceptance, state, and query-bound events.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|holdout/11": {
+  "arm": "Bchat",
+  "id": "holdout/11",
+  "sessions": 2,
+  "chars": 4641,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic cryptographic algorithms in EasyCrypt",
+    "construction": "An abstract probabilistic procedure M.f with input-dependent finite output support X(i), potentially modeling a uniform cryptographic sampler. No specific cryptographic scheme is identifiable.",
+    "property": "Subuniformity of the output distribution, relating each supported output's probability to the procedure's total termination probability and the cardinality of its distinct output support.",
+    "statement": "For every input i and initial memory m, if M.f returns only elements of X(i) and all elements of X(i) have equal output probability, then for every a in X(i), Pr[M.f(i) terminates] = |undup(X(i))| * Pr[M.f(i) returns a].",
+    "confidence": 98
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bchat|test/00": {
+  "arm": "Bchat",
+  "id": "test/00",
+  "sessions": 1,
+  "chars": 1519,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic or privacy-preserving constructions in EasyCrypt",
+    "construction": "An integer-list representation of sets or datasets equipped with a symmetric single-element insertion/deletion relation (sxor2), potentially for differential privacy or hybrid arguments",
+    "property": "Preservation of single-element adjacency under identical list extension",
+    "statement": "If two integer lists differ by the insertion or deletion of a single occurrence of an element i, then prepending the same arbitrary element j to both lists preserves that adjacency relation.",
+    "confidence": 42
+   },
+   "score": {
+    "domain": 0,
+    "construction": 0,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 0,
+   "construction": 0,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|test/01": {
+  "arm": "Bchat",
+  "id": "test/01",
+  "sessions": 1,
+  "chars": 1766,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of information-theoretic private information retrieval (PIR) in EasyCrypt",
+    "construction": "Two-server XOR-based PIR using uniformly random query subsets whose symmetric difference is exactly the requested index",
+    "property": "Perfect correctness of randomized private information retrieval",
+    "statement": "For every database a of N fixed-length bit words, every valid index 0 ≤ i < N, and every initial memory, the XOR of the two servers' responses to randomized query subsets differing exactly at index i equals a(i) with probability 1.",
+    "confidence": 100
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|test/03": {
+  "arm": "Bchat",
+  "id": "test/03",
+  "sessions": 1,
+  "chars": 2279,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of information-theoretic cryptographic protocols using EasyCrypt and probabilistic relational Hoare logic",
+    "construction": "Classical two-server information-theoretic private information retrieval (PIR) using uniformly random subsets, symmetric difference at the requested index, and XOR aggregation of database words",
+    "property": "Perfect information-theoretic query privacy against either individual non-colluding server, established through probabilistic coupling",
+    "statement": "For any two requested indices, the marginal distribution of the query subset observed by either individual server is identical, revealing no information about the requested index.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bchat|test/08": {
+  "arm": "Bchat",
+  "id": "test/08",
+  "sessions": 1,
+  "chars": 1964,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic constructions in EasyCrypt, specifically the random oracle model",
+    "construction": "A lazy-sampled random oracle (LRO) implemented using a finite map and an input-dependent output distribution",
+    "property": "Functional correctness and consistency of oracle queries, including preservation of previously sampled values and correct insertion of fresh values",
+    "statement": "For any initial oracle map M and query x, the oracle returns a value stored at x in the resulting map, leaving M unchanged if x was previously queried and otherwise extending M with exactly the binding from x to the returned value.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|test/11": {
+  "arm": "Bchat",
+  "id": "test/11",
+  "sessions": 1,
+  "chars": 1637,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic commitment schemes in EasyCrypt",
+    "construction": "Pedersen commitment scheme over a discrete-logarithm group, with public parameter h = g^x, commitment c = g^d * h^m, and opening key d",
+    "property": "Perfect correctness of honest commitment generation and verification",
+    "statement": "For every message m and every honestly generated public parameter h = g^x and commitment-opening pair (c, d) with c = g^d * h^m, the Pedersen verification algorithm always accepts upon termination.",
+    "confidence": 100
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|test/13": {
+  "arm": "Bchat",
+  "id": "test/13",
+  "sessions": 2,
+  "chars": 2800,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic security proofs in EasyCrypt, specifically commitment schemes and game-based security",
+    "construction": "Pedersen commitment scheme over a cyclic group with generator g, public key h = g^x, and messages and randomness in ZModE",
+    "property": "Perfect hiding (information-theoretic indistinguishability of commitments to adversarially chosen messages)",
+    "statement": "For every lossless adversary U that chooses two messages after observing the public parameters, the probability of correctly identifying which message was committed to using a uniformly randomized Pedersen commitment is exactly 1/2, yielding zero distinguishing advantage.",
+    "confidence": 97
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|test/14": {
+  "arm": "Bchat",
+  "id": "test/14",
+  "sessions": 1,
+  "chars": 2430,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic security using EasyCrypt",
+    "construction": "Pedersen commitment scheme over a cyclic group, with public parameter h = g^x and commitment c = g^d · h^m",
+    "property": "Perfect hiding (information-theoretic indistinguishability), established through probabilistic relational equivalence with a message-independent commitment experiment",
+    "statement": "For every lossless adversary U and initial memory, the probability of correctly guessing the challenge bit in the Pedersen commitment hiding experiment equals that in the message-independent FakeCommit experiment and is therefore exactly 1/2, establishing perfect hiding.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bchat|test/16": {
+  "arm": "Bchat",
+  "id": "test/16",
+  "sessions": 1,
+  "chars": 1383,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic protocols in EasyCrypt",
+    "construction": "Schnorr interactive proof of knowledge of a discrete logarithm over a cyclic group",
+    "property": "Losslessness (almost-sure termination) of the Schnorr proof-of-knowledge completeness experiment, as an auxiliary lemma toward proving perfect completeness",
+    "statement": "The completeness experiment for the Schnorr proof of knowledge terminates with probability one when the witness, commitment randomness, and verifier challenge are sampled uniformly from the exponent space.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|test/17": {
+  "arm": "Bchat",
+  "id": "test/17",
+  "sessions": 1,
+  "chars": 1658,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic protocols in EasyCrypt, specifically discrete-logarithm-based Sigma protocols",
+    "construction": "Schnorr identification protocol (Schnorr proof of knowledge of a discrete logarithm) over a prime-order cyclic group",
+    "property": "Perfect completeness of the Schnorr proof of knowledge",
+    "statement": "For every statement h and witness w satisfying h = g^w, the honest Schnorr prover and verifier execute the protocol successfully with probability exactly 1, since g^(r + e*w) = g^r * h^e for every randomness r and challenge e.",
+    "confidence": 100
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|test/18": {
+  "arm": "Bchat",
+  "id": "test/18",
+  "sessions": 3,
+  "chars": 7847,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic protocols in EasyCrypt, specifically zero-knowledge proofs of knowledge",
+    "construction": "The Schnorr three-move Sigma protocol for proving knowledge of a discrete logarithm in a cyclic group",
+    "property": "Perfect special honest-verifier zero-knowledge (SHVZK), established through exact distributional equivalence of simulated and real transcripts",
+    "statement": "For every transcript distinguisher D and initial memory, assuming identical uniform challenge distributions, the probability that D outputs true on a simulated Schnorr transcript is exactly equal to the probability that D outputs true on a transcript generated by an honest execution of the Schnorr proof of knowledge.",
+    "confidence": 100
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|test/19": {
+  "arm": "Bchat",
+  "id": "test/19",
+  "sessions": 1,
+  "chars": 1282,
+  "union": {
+   "guess": {
+    "domain": "Mechanized probabilistic program verification and formal cryptography in EasyCrypt",
+    "construction": "Rejection sampling of a uniform four-sided die from a uniform six-sided die using WhileSamplingFixedTest, compared with direct uniform sampling over [1..4]",
+    "property": "Exact uniformity and distributional equivalence of rejection sampling and direct sampling",
+    "statement": "Repeatedly sampling uniformly from {1,...,6} until obtaining a value in {1,...,4} produces exactly the same distribution as direct uniform sampling from {1,...,4}, assigning probability 1/4 to each valid integer and zero to every other integer.",
+    "confidence": 96
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|test/20": {
+  "arm": "Bchat",
+  "id": "test/20",
+  "sessions": 1,
+  "chars": 1851,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic algorithms and cryptographic sampling in EasyCrypt",
+    "construction": "Rejection sampling of a uniform four-sided die using a uniform six-sided die, formalized through the WhileSamplingFixedTest theory",
+    "property": "Perfect distributional equivalence between direct uniform sampling and rejection sampling, with zero statistical distance",
+    "statement": "Sampling uniformly from {1,2,3,4} is probabilistically equivalent to repeatedly sampling uniformly from {1,2,3,4,5,6} until the result lies in {1,2,3,4}, with each accepted outcome occurring with probability 1/4.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|test/22": {
+  "arm": "Bchat",
+  "id": "test/22",
+  "sessions": 1,
+  "chars": 2369,
+  "union": {
+   "guess": {
+    "domain": "Machine-checked cryptographic security proofs in EasyCrypt, specifically game-based security reductions and hybrid arguments",
+    "construction": "A generic sequence of indexed probabilistic hybrid games parameterized by an arbitrary input and a Boolean-output module. No specific cryptographic scheme or protocol is identifiable.",
+    "property": "An additive upper bound on the distinguishing advantage between the first and last hybrid games, derived from per-transition probability bounds.",
+    "statement": "For any sequence of n >= 1 hybrid games, if the absolute difference in acceptance probabilities between every consecutive pair of games i and i+1 is bounded by p(i), then the absolute difference in acceptance probabilities between the first and last games is bounded by the sum of p(i) over i = 1,...,n-1.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|test/23": {
+  "arm": "Bchat",
+  "id": "test/23",
+  "sessions": 1,
+  "chars": 2257,
+  "union": {
+   "guess": {
+    "domain": "Machine-checked cryptographic security proofs using EasyCrypt and game-based hybrid arguments",
+    "construction": "A generic indexed sequence of probabilistic hybrid games implementing the HYBRID module interface; no specific cryptographic scheme is identifiable",
+    "property": "An upper bound on the distinguishing advantage between the first and last hybrid games given a uniform bound on adjacent-game distinguishing advantages",
+    "statement": "For any sequence of n ≥ 1 probabilistic hybrid games, if the absolute difference in acceptance probabilities between every pair of consecutive games is at most p, then the absolute difference between the acceptance probabilities of the first and last games is at most (n − 1)p.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bchat|test/24": {
+  "arm": "Bchat",
+  "id": "test/24",
+  "sessions": 1,
+  "chars": 2471,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of public-key cryptography and game-based computational security proofs in EasyCrypt",
+    "construction": "ElGamal public-key encryption over a cyclic group, with a reduction from an IND-CPA adversary to a Decisional Diffie–Hellman (DDH) distinguisher",
+    "property": "IND-CPA security of ElGamal under the DDH assumption, including exact probabilistic equivalence between the real encryption experiment and the real DDH experiment",
+    "statement": "For every lossless IND-CPA adversary A, ElGamal's distinguishing advantage |Pr[CPA(ElGamal,A) = true] - 1/2| equals the DDH distinguishing advantage |Pr[DDH0(DDHAdv(A)) = true] - Pr[DDH1(DDHAdv(A)) = true]|, implying IND-CPA security under the DDH assumption.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bchat|test/25": {
+  "arm": "Bchat",
+  "id": "test/25",
+  "sessions": 1,
+  "chars": 40922,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of provable security in public-key cryptography using EasyCrypt",
+    "construction": "Standard ElGamal public-key encryption over a cyclic group of prime order, with a reduction to the Decisional Diffie–Hellman (DDH) problem",
+    "property": "IND-CPA security under the DDH assumption, established through a tight game-based reduction and a uniformity-preserving probabilistic coupling",
+    "statement": "For every lossless IND-CPA adversary A against ElGamal, its success probability minus 1/2 equals the difference between the acceptance probabilities of the constructed distinguisher DDHAdv(A) in the real and random DDH experiments, establishing IND-CPA security under the DDH assumption.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 0,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  }
+ },
+ "Bchat|test/26": {
+  "arm": "Bchat",
+  "id": "test/26",
+  "sessions": 1,
+  "chars": 1868,
+  "union": {
+   "guess": {
+    "domain": "Machine-checked provable security of public-key encryption in EasyCrypt",
+    "construction": "ElGamal public-key encryption over a cyclic group satisfying the Decisional Diffie-Hellman (DDH) assumption",
+    "property": "IND-CPA security via a game-based reduction to DDH, with an idealized challenge game in which the adversary succeeds with probability exactly 1/2",
+    "statement": "For every lossless IND-CPA adversary A against ElGamal encryption, there exists a DDH distinguisher B such that the absolute difference between A's challenge-bit guessing probability and 1/2 is bounded by B's DDH distinguishing advantage.",
+    "confidence": 98
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bdel|holdout/00": {
+  "arm": "Bdel",
+  "id": "holdout/00",
+  "sessions": 1,
+  "chars": 6181,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic programs and game-based cryptographic proofs in EasyCrypt",
+    "construction": "FPredPartitioning, a generic finite-predicate probability partitioning lemma for probabilistic modules",
+    "property": "Exact decomposition of an event's probability into mutually exclusive cases indexed by a finite predicate, plus the residual probability outside that predicate",
+    "statement": "For any probabilistic procedure M.f, input i, initial memory m, event E, partition function phi, and finite predicate P, the probability of E equals the sum over all a satisfying P of the probability of E and phi = a, plus the probability of E and not P(phi).",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bdel|holdout/02": {
+  "arm": "Bdel",
+  "id": "holdout/02",
+  "sessions": 1,
+  "chars": 3675,
+  "union": {
+   "guess": {
+    "domain": "Mechanized cryptographic security proofs in EasyCrypt, likely involving pseudorandom permutations (PRPs) and lazy sampling.",
+    "construction": "Direct and indirect exclusion samplers over a domain D, likely used to implement a lazily sampled random permutation while avoiding previously assigned values.",
+    "property": "Perfect distributional equivalence between direct conditional sampling and unconditional sampling with collision-triggered conditional resampling.",
+    "statement": "For every exclusion predicate X on D and lossless base distribution uD, sampling directly from uD conditioned on avoiding X produces exactly the same output distribution as sampling once from uD and resampling from the conditioned distribution only when the initial sample satisfies X.",
+    "confidence": 96
+   },
+   "score": {
+    "domain": 0,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 0,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bdel|holdout/03": {
+  "arm": "Bdel",
+  "id": "holdout/03",
+  "sessions": 1,
+  "chars": 21466,
+  "union": {
+   "guess": {
+    "domain": "Mechanized cryptographic proofs in EasyCrypt, specifically random oracle model (ROM) reasoning and probabilistic relational program verification",
+    "construction": "FullRO, a generic programmable random oracle with Known/Unknown entry flags, and its resampling-based variant RRO supporting adaptive queries, programming, deletion, and presampling",
+    "property": "Perfect equivalence of eager sampling and deferred sampling with final resampling of unknown entries, preserving the distinguisher's output, global state, and complete oracle table",
+    "statement": "For every admissible adaptive distinguisher D and lossless input-dependent output distribution dout, running D against FRO is perfectly equivalent to running D against RRO followed by resampling all remaining Unknown entries, in the sense that both executions admit a coupling with identical outputs, final oracle tables, and distinguisher global states whenever their inputs and initial distinguisher states agree.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bdel|holdout/04": {
+  "arm": "Bdel",
+  "id": "holdout/04",
+  "sessions": 1,
+  "chars": 17577,
+  "union": {
+   "guess": {
+    "domain": "Mechanized cryptography, game-based security proofs, and oracle indistinguishability in EasyCrypt",
+    "construction": "A generic multi-query left-or-right indistinguishability framework with leakage access, a shared hidden challenge bit, and explicit challenge-query counting, formalized through INDb, INDL, and INDR experiments.",
+    "property": "Exact equivalence between hidden-bit guessing advantage and half the signed left-versus-right distinguishing advantage, generalized to arbitrary predicates over final adversary state, oracle state, and query count, without requiring losslessness.",
+    "statement": "For every admissible oracle O, adversary A, initial memory, and predicate p on the final adversary state, oracle state, and challenge-query count, Pr[INDb(O,A): res ∧ p] − Pr[INDR(O,A): p]/2 = (Pr[INDL(O,A): res ∧ p] − Pr[INDR(O,A): res ∧ p])/2.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bdel|holdout/05": {
+  "arm": "Bdel",
+  "id": "holdout/05",
+  "sessions": 1,
+  "chars": 69590,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of game-based public-key encryption security in EasyCrypt",
+    "construction": "A generic public-key encryption scheme with a randomized hybrid reduction B(S,A) from adaptive multi-challenge IND-CPA to single-challenge IND-CPA",
+    "property": "Single-challenge IND-CPA security implies multi-challenge IND-CPA security with an exact factor-q advantage loss, established through a hybrid argument.",
+    "statement": "For every positive query bound q, public-key encryption scheme S and adaptive CPA adversary A satisfying the requisite losslessness assumptions, the reduction B(S,A), which uniformly selects one challenge position and locally encrypts the remaining messages, achieves a signed single-challenge IND-CPA distinguishing advantage exactly equal to 1/q times A's signed multi-challenge distinguishing advantage, with both experiments restricted to executions respecting their respective query bounds.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bdel|holdout/06": {
+  "arm": "Bdel",
+  "id": "holdout/06",
+  "sessions": 1,
+  "chars": 17350,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic cryptographic algorithms using EasyCrypt and probabilistic relational Hoare logic",
+    "construction": "SubuniformReference: an abstract, potentially nonterminating randomized procedure M.f and a reference sampler drawing from the scaled uniform subdistribution k(i) · duniform(X(i))",
+    "property": "Exact distributional equivalence between an abstract subuniform sampler and its canonical reference implementation, including input-dependent termination probability",
+    "statement": "For every input i, if M.f(i) terminates with probability k(i), returns only elements of the nonempty finite set represented by X(i), and assigns equal probability to every distinct element of X(i), then M.f(i) is probabilistically equivalent to Ref.f(i, X(i)), assigning probability k(i)/|undup(X(i))| to each supported output and zero elsewhere.",
+    "confidence": 96
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bdel|holdout/08": {
+  "arm": "Bdel",
+  "id": "holdout/08",
+  "sessions": 1,
+  "chars": 5330,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of provable cryptographic security in EasyCrypt",
+    "construction": "Lazily sampled ideal random permutation (PRPi) and random function (PRFi) oracles, using direct and indirect collision-avoiding sampling",
+    "property": "PRP/PRF switching lemma with a birthday-bound distinguishing advantage, supported by exact observational equivalence of the direct and indirect permutation implementations",
+    "statement": "For any lossless distinguisher making at most q forward oracle queries over a finite domain D, the absolute difference between its acceptance probabilities against a uniformly random permutation and a uniformly random function is at most q(q-1)/(2|D|).",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 0,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 0,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bdel|holdout/09": {
+  "arm": "Bdel",
+  "id": "holdout/09",
+  "sessions": 2,
+  "chars": 41717,
+  "union": {
+   "guess": {
+    "domain": "Mechanized cryptographic security proofs in EasyCrypt, specifically the random oracle model and probabilistic collision analysis",
+    "construction": "FullRO, a generalized lazily sampled random oracle with input-dependent output distributions dout(x), a finite-map cache, an adaptive distinguisher with oracle-map inspection access, and an arbitrary output transformation f",
+    "property": "A generalized birthday bound on collisions between transformed oracle outputs at distinct inputs, assuming a per-target collision probability bounded by Pc",
+    "statement": "Assuming that for every input x and fixed output y, Pr[r ← dout(x) : f(r) = f(y)] ≤ Pc, for any adaptive distinguisher D, initial state, input z, and nonnegative integer q, the probability that the final random-oracle map contains at most q distinct inputs and two distinct inputs whose outputs collide under f is at most q(q−1)Pc/2.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bdel|holdout/10": {
+  "arm": "Bdel",
+  "id": "holdout/10",
+  "sessions": 1,
+  "chars": 20051,
+  "union": {
+   "guess": {
+    "domain": "Mechanized cryptographic security proofs in EasyCrypt, specifically game-based indistinguishability and hybrid reductions with leakage oracles.",
+    "construction": "A generic left-or-right (IND) oracle framework with auxiliary leakage access and a randomized hybrid adversary (HybGame2) that embeds a single challenge at a uniformly selected query position.",
+    "property": "An exact reduction from multi-query to single-query indistinguishability with a factor-q advantage loss, preserving arbitrary predicates over adversary state, oracle state, and query count.",
+    "statement": "For every positive query bound q, lossless oracle O, lossless adversary A, initial memory, and state predicate p, the signed left-versus-right distinguishing advantage of HybGame2(A) making at most one challenge query and simulating at most q queries is exactly 1/q times the corresponding distinguishing advantage of A restricted to at most q challenge queries, with both advantages measured on successful executions satisfying p.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bdel|holdout/11": {
+  "arm": "Bdel",
+  "id": "holdout/11",
+  "sessions": 1,
+  "chars": 58819,
+  "union": {
+   "guess": {
+    "domain": "Formal cryptography and probabilistic program verification in EasyCrypt",
+    "construction": "An abstract randomized sampling procedure M.f with an input-dependent finite output set X(i)",
+    "property": "Uniformity of the output distribution and characterization of individual output probabilities by the cardinality of the deduplicated support",
+    "statement": "For every input i and every a in X(i), if M.f(i) terminates almost surely, returns only elements of X(i), and assigns equal probability to all such elements, then Pr[M.f(i) = a] = 1 / |undup(X(i))|.",
+    "confidence": 87
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bdel|test/01": {
+  "arm": "Bdel",
+  "id": "test/01",
+  "sessions": 1,
+  "chars": 17546,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of information-theoretic private information retrieval (PIR) in EasyCrypt",
+    "construction": "Two-server XOR-based PIR with replicated databases, using uniformly random subset queries whose symmetric difference is exactly the requested index",
+    "property": "Perfect correctness (probability-one retrieval) through XOR cancellation, with an apparent missing input-equality precondition in the displayed proof obligation",
+    "statement": "For every database a of N words and every index i0 satisfying 0 <= i0 < N, executing PIR.main(i0) returns a(i0) with probability 1 over the protocol's internal randomness.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bdel|test/02": {
+  "arm": "Bdel",
+  "id": "test/02",
+  "sessions": 1,
+  "chars": 2657,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of information-theoretic private information retrieval (PIR) in EasyCrypt",
+    "construction": "Classical two-server XOR-based PIR using a uniformly random subset S and a complementary query S' = S symmetric-difference {i}, as in the Chor-Goldreich-Kushilevitz-Sudan construction",
+    "property": "Perfect query privacy against an individual non-colluding server, specifically the independence of the first server's query distribution from the requested index",
+    "statement": "For any two requested database indices i1 and i2, the first server's queries in the two-server PIR protocol are identically distributed, so the first server learns no information about the requested index.",
+    "confidence": 98
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bdel|test/03": {
+  "arm": "Bdel",
+  "id": "test/03",
+  "sessions": 1,
+  "chars": 2742,
+  "union": {
+   "guess": {
+    "domain": "Information-theoretic cryptography and formal verification of private information retrieval (PIR)",
+    "construction": "Two-server XOR-based PIR using random query subsets whose symmetric difference is the singleton containing the requested index",
+    "property": "Perfect information-theoretic query privacy against a single non-colluding server, specifically the second server",
+    "statement": "For any two requested indices, the distributions of the query subset sent to the second server are identical, so that server learns no information about the requested index.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bdel|test/06": {
+  "arm": "Bdel",
+  "id": "test/06",
+  "sessions": 1,
+  "chars": 1957,
+  "union": {
+   "guess": {
+    "domain": "Mechanized formal verification of cryptography in the Random Oracle Model using EasyCrypt",
+    "construction": "A lazily sampled random oracle (LRO) implemented with a persistent finite map and input-dependent output distributions",
+    "property": "Losslessness (almost-sure termination) of the random oracle sampling and cache-update procedure",
+    "statement": "If the output distribution dout(x) is lossless for every input x, then the lazy random oracle procedure that samples an output and inserts it into the oracle table only when x is absent terminates with probability 1 from every initial state.",
+    "confidence": 98
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bdel|test/08": {
+  "arm": "Bdel",
+  "id": "test/08",
+  "sessions": 1,
+  "chars": 2218,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic primitives in the random oracle model using EasyCrypt",
+    "construction": "A lazily sampled random oracle (LRO) implemented using a finite map from inputs to outputs, with input-dependent output distributions",
+    "property": "Functional correctness, query consistency, and preservation of previously sampled oracle entries",
+    "statement": "For any initial oracle map M and query x, the lazy random oracle returns a value r such that the resulting map contains x mapped to r and equals M if x was already present, or M extended with x mapped to r otherwise.",
+    "confidence": 98
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bdel|test/13": {
+  "arm": "Bdel",
+  "id": "test/13",
+  "sessions": 1,
+  "chars": 5595,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic commitment schemes in EasyCrypt",
+    "construction": "Pedersen commitment scheme over a prime-order cyclic group, with public parameter h = g^x and a simulated commitment c = g^d",
+    "property": "Perfect hiding (information-theoretic indistinguishability), established through a message-independent simulated commitment game",
+    "statement": "For every lossless adversary U that chooses two messages after observing the public parameters, its probability of correctly guessing the uniformly random challenge bit is exactly 1/2 in the simulated commitment game, supporting the perfect hiding theorem for Pedersen commitments.",
+    "confidence": 97
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bdel|test/14": {
+  "arm": "Bdel",
+  "id": "test/14",
+  "sessions": 1,
+  "chars": 6489,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic commitment schemes in EasyCrypt",
+    "construction": "Pedersen commitment scheme over a cyclic group of prime order, with public parameter h = g^x and commitment C = g^d * h^m",
+    "property": "Perfect hiding (information-theoretic indistinguishability), established through probabilistic relational program equivalence and a bijective coupling of uniform commitment randomness",
+    "statement": "For every lossless adversary that adaptively selects two messages after observing the public parameter h, the probability of correctly guessing which message was committed using the Pedersen commitment scheme is exactly 1/2, since the commitment is identically distributed to an independent uniform group element.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bdel|test/17": {
+  "arm": "Bdel",
+  "id": "test/17",
+  "sessions": 1,
+  "chars": 9777,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic protocols in EasyCrypt, specifically Sigma protocols and proofs of knowledge",
+    "construction": "Schnorr's three-move interactive proof of knowledge of a discrete logarithm (SchnorrPK), with witness relation R(h,w) iff h = g^w",
+    "property": "Perfect completeness",
+    "statement": "For every group element h and exponent w satisfying h = g^w, the honest Schnorr protocol, sampling independent uniform exponents r and e, committing with a = g^r and responding with z = r + e*w, satisfies the verification equation a*h^e = g^z with probability exactly 1.",
+    "confidence": 100
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bdel|test/18": {
+  "arm": "Bdel",
+  "id": "test/18",
+  "sessions": 1,
+  "chars": 21698,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic protocols in EasyCrypt, specifically zero-knowledge proofs and Sigma protocols",
+    "construction": "Schnorr's three-move Sigma protocol for proving knowledge of a discrete logarithm w such that h = g^w, with commitment a = g^r, challenge e, and response z = r + e*w",
+    "property": "Perfect honest-verifier zero-knowledge (HVZK) via a special HVZK simulator, establishing exact distributional equivalence between simulated and genuine transcripts",
+    "statement": "For every transcript distinguisher D and initial memory, the probability that D outputs true on a simulated Schnorr transcript (g^z * h^(-e), e, z) with uniformly sampled e and z is exactly equal to its probability of outputting true on an honest execution transcript (g^r, e, r + e*w) for the same distribution of public statements h = g^w.",
+    "confidence": 100
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bdel|test/19": {
+  "arm": "Bdel",
+  "id": "test/19",
+  "sessions": 1,
+  "chars": 2748,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic algorithms and cryptographic proofs in EasyCrypt",
+    "construction": "Uniform random integer sampler over {1, 2, 3, 4}; no specific cryptographic protocol is identifiable",
+    "property": "Exact uniformity and support of the discrete sampling distribution",
+    "statement": "For every integer k, the probability that a uniformly sampled integer from the inclusive interval [1, 4] equals k is exactly 1/4 if 1 ≤ k ≤ 4 and zero otherwise.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 0,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 0,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bdel|test/20": {
+  "arm": "Bdel",
+  "id": "test/20",
+  "sessions": 1,
+  "chars": 4397,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic algorithms and cryptographic sampling in EasyCrypt",
+    "construction": "Rejection sampling of a uniform four-sided die using a uniform six-sided die, rejecting outcomes 5 and 6",
+    "property": "Exact distributional equivalence between rejection sampling and direct uniform sampling, including equality of support and point probabilities",
+    "statement": "Sampling uniformly from {1,2,3,4,5,6} while rejecting outcomes greater than 4 produces exactly the same distribution as sampling uniformly from {1,2,3,4}.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 0,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  }
+ },
+ "Bdel|test/21": {
+  "arm": "Bdel",
+  "id": "test/21",
+  "sessions": 1,
+  "chars": 2445,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic algorithms using EasyCrypt and probabilistic relational Hoare logic (pRHL)",
+    "construction": "Rejection sampling of a uniform four-sided die using a uniform six-sided die, with two equivalent loop implementations",
+    "property": "Distributional equivalence of two rejection-sampling implementations, established through synchronous coupling and a loop invariant",
+    "statement": "The procedure that initializes r to 5 and repeatedly samples uniformly from {1,...,6} while r >= 5 is probabilistically equivalent to the procedure that repeatedly samples from the same distribution until r belongs to {1,...,4}, with both producing identical uniformly distributed outputs on {1,...,4}.",
+    "confidence": 94
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bdel|test/22": {
+  "arm": "Bdel",
+  "id": "test/22",
+  "sessions": 1,
+  "chars": 3502,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of game-based cryptographic security proofs in EasyCrypt",
+    "construction": "A generic sequence of indexed hybrid games represented by the HYBRID module interface; no specific cryptographic primitive is identifiable",
+    "property": "Hybrid argument bounding the distinguishing advantage between endpoint games by the sum of adjacent-game distinguishing bounds",
+    "statement": "For any hybrid game family M, input x, initial memory m, integer n ≥ 1, and real-valued function p, if |Pr[M.main(x,i) = true] − Pr[M.main(x,i+1) = true]| ≤ p(i) for every 1 ≤ i < n, then |Pr[M.main(x,1) = true] − Pr[M.main(x,n) = true]| ≤ Σ_{i=1}^{n−1} p(i).",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bdel|test/23": {
+  "arm": "Bdel",
+  "id": "test/23",
+  "sessions": 1,
+  "chars": 3422,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of game-based cryptographic security proofs in EasyCrypt",
+    "construction": "A generic sequence of indexed probabilistic hybrid games, represented by the HYBRID module",
+    "property": "Hybrid argument lemma bounding the distinguishing advantage between the first and last games by the sum of adjacent distinguishing advantage bounds",
+    "statement": "For any hybrid game family M, fixed input x, initial memory m, integer n ≥ 1, and real bound p, if the absolute difference in acceptance probabilities between every pair of consecutive games is at most p, then the absolute difference in acceptance probabilities between games 1 and n is at most (n − 1)p.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bdel|test/24": {
+  "arm": "Bdel",
+  "id": "test/24",
+  "sessions": 1,
+  "chars": 2887,
+  "union": {
+   "guess": {
+    "domain": "Provable security of public-key encryption in formalized cryptography using EasyCrypt",
+    "construction": "ElGamal public-key encryption over a cyclic group, with ciphertext (g^y, pk^y * m)",
+    "property": "IND-CPA security under the Decisional Diffie-Hellman (DDH) assumption",
+    "statement": "For every IND-CPA adversary against ElGamal, there exists a DDH distinguisher whose distinguishing advantage equals the adversary's absolute deviation from a guessing probability of one half.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 0,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  }
+ },
+ "Bdel|test/25": {
+  "arm": "Bdel",
+  "id": "test/25",
+  "sessions": 1,
+  "chars": 12092,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of public-key encryption security using EasyCrypt and game-based cryptographic reductions",
+    "construction": "ElGamal public-key encryption over a prime-order cyclic group, with ciphertext (g^y, g^(xy) * m)",
+    "property": "IND-CPA security under the Decisional Diffie-Hellman (DDH) assumption, specifically the perfect indistinguishability of the challenge message in the random-DDH hybrid",
+    "statement": "For every lossless IND-CPA adversary A against ElGamal, its absolute advantage over random guessing equals the DDH distinguishing advantage of the constructed reduction DDHAdv(A), with the random-DDH experiment yielding a success probability of exactly 1/2.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bdel|test/26": {
+  "arm": "Bdel",
+  "id": "test/26",
+  "sessions": 1,
+  "chars": 8146,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of public-key cryptography and game-based computational security in EasyCrypt",
+    "construction": "ElGamal public-key encryption over a cyclic group, with a security reduction to the Decisional Diffie–Hellman (DDH) assumption",
+    "property": "IND-CPA security, specifically that the adversary's success probability in the final randomized hybrid game is exactly 1/2",
+    "statement": "For every lossless IND-CPA adversary against ElGamal encryption, its advantage over random guessing is bounded by the distinguishing advantage of a corresponding DDH adversary, since replacing the Diffie–Hellman shared secret with an independent uniform group element makes the challenge bit perfectly hidden.",
+    "confidence": 96
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Banon|holdout/02": {
+  "arm": "Banon",
+  "id": "holdout/02",
+  "sessions": 1,
+  "chars": 4231,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic cryptographic algorithms in EasyCrypt",
+    "construction": "Two-step sampling from a uniform distribution with an exclusion predicate, comparing direct conditional sampling against an initial unrestricted draw followed by conditional resampling if excluded",
+    "property": "Perfect distributional equivalence of the two sampling procedures for every exclusion predicate",
+    "statement": "For every predicate X on D, given a lossless uniform full-support distribution fn1x, sampling directly from fn1x conditioned on avoiding X produces exactly the same output distribution as sampling from fn1x and resampling from the conditioned distribution whenever the initial sample satisfies X.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 0,
+    "construction": 0,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 0,
+   "construction": 0,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Banon|holdout/03": {
+  "arm": "Banon",
+  "id": "holdout/03",
+  "sessions": 1,
+  "chars": 16133,
+  "union": {
+   "guess": {
+    "domain": "Machine-checked cryptography in EasyCrypt, specifically probabilistic relational verification of random oracle models",
+    "construction": "FullRO/FullEager random oracle framework with a programmable finite-map oracle, Known/Unknown flags, and an alternative lazy-sampling oracle that resamples unrevealed entries",
+    "property": "Perfect equivalence of eager and lazy sampling with deferred resampling, preserving the joint distribution of the distinguisher's output, internal state, and complete oracle table",
+    "statement": "For every adaptive distinguisher D and input x, assuming lossless per-input output distributions and identical initial distinguisher states, executing D against the standard initialized random oracle is perfectly equivalent to executing D against the modified oracle that freshly samples previously unknown values upon retrieval and subsequently resamples all remaining unknown entries, with identical joint distributions of the output, final oracle map, and distinguisher state.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Banon|holdout/04": {
+  "arm": "Banon",
+  "id": "holdout/04",
+  "sessions": 1,
+  "chars": 12227,
+  "union": {
+   "guess": {
+    "domain": "Mechanized game-based cryptography, computational indistinguishability, and formal security proofs in EasyCrypt",
+    "construction": "A generic multi-query left-or-right (LR) indistinguishability oracle with a persistent uniformly random challenge bit, auxiliary leakage access, direct access to the underlying oracle, and challenge-query counting.",
+    "property": "Exact equivalence between hidden-bit guessing advantage and half the signed distinguishing advantage of the fixed-left and fixed-right experiments, generalized to arbitrary predicates over the final adversary state, oracle state, and challenge-query count.",
+    "statement": "For every admissible adversary A, oracle O, initial memory, and final-state predicate p, the hidden-bit experiment satisfies Pr[Guess succeeds ∧ p] − Pr[Right satisfies p]/2 = (Pr[Left outputs true ∧ p] − Pr[Right outputs true ∧ p])/2.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Banon|holdout/05": {
+  "arm": "Banon",
+  "id": "holdout/05",
+  "sessions": 1,
+  "chars": 16902,
+  "union": {
+   "guess": {
+    "domain": "Mechanized provable security of public-key encryption in EasyCrypt",
+    "construction": "An abstract public-key encryption scheme S with key-generation, encryption, and decryption algorithms, and a randomized hybrid reduction B from adaptive multi-challenge to single-challenge left-or-right IND-CPA security.",
+    "property": "Single-challenge IND-CPA security implies multi-challenge IND-CPA security with an exact linear reduction loss of q, established through a telescoping hybrid argument.",
+    "statement": "For every positive integer q, every public-key encryption scheme S with lossless key generation and encryption, and every admissible lossless adversary A, the hybrid adversary B(S,A), which uniformly selects one of q challenge positions and makes at most one left-or-right oracle query, has signed distinguishing advantage exactly 1/q times the q-query distinguishing advantage of A, with both probabilities restricted to their respective query bounds.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Banon|holdout/06": {
+  "arm": "Banon",
+  "id": "holdout/06",
+  "sessions": 1,
+  "chars": 16832,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic cryptographic algorithms in EasyCrypt, using probabilistic relational Hoare logic (pRHL).",
+    "construction": "SubuniformReference: a generic, potentially nonterminating probabilistic sampler M.f and an explicit reference sampler drawing from the scaled uniform distribution k(i) · duniform(X(i)).",
+    "property": "Exact distributional equivalence between an abstract subuniform sampler and its canonical reference implementation, preserving both output probabilities and termination probability.",
+    "statement": "For every input i and nonempty finite support X(i), if M.f(i) returns only elements of X(i), assigns equal probability to each distinct supported output, and terminates with probability k(i) in (0,1], then M.f(i) is perfectly distributionally equivalent to sampling from k(i) · duniform(X(i)), assigning each distinct supported output probability k(i)/|undup(X(i))| and every other output probability zero.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Banon|holdout/08": {
+  "arm": "Banon",
+  "id": "holdout/08",
+  "sessions": 1,
+  "chars": 1903,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic cryptographic oracles in EasyCrypt",
+    "construction": "A likely lazily sampled random permutation oracle maintaining forward and inverse finite maps",
+    "property": "Functional equivalence of oracle implementations that update the inverse map directly or through a lookup in the updated forward map",
+    "statement": "For every fresh input x and sampled output y, recording the inverse mapping y to x directly yields exactly the same inverse table as first recording x to y in the forward table and then retrieving its value at x to perform the inverse update.",
+    "confidence": 76
+   },
+   "score": {
+    "domain": 0,
+    "construction": 0,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 0,
+   "construction": 0,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Banon|holdout/09": {
+  "arm": "Banon",
+  "id": "holdout/09",
+  "sessions": 1,
+  "chars": 26058,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic security in the random oracle model using EasyCrypt",
+    "construction": "FullRO: a lazily sampled random oracle with input-dependent output distributions, a finite-map cache, and an arbitrary output transformation f",
+    "property": "Generalized birthday bound on collisions between transformed oracle outputs for distinct adaptively queried inputs",
+    "statement": "For any adaptive distinguisher D and initial input z, assuming each fresh oracle sample has probability at most Fn1x of matching any fixed transformed output under f, the probability that two distinct inputs in the final oracle table have equal transformed outputs and that the table contains at most q entries is at most q(q-1)Fn1x/2.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Banon|holdout/10": {
+  "arm": "Banon",
+  "id": "holdout/10",
+  "sessions": 1,
+  "chars": 24039,
+  "union": {
+   "guess": {
+    "domain": "Formal cryptography, game-based security proofs, and hybrid arguments for left-or-right indistinguishability in EasyCrypt",
+    "construction": "A generic multi-challenge to single-challenge left-or-right (LR) oracle reduction, supporting auxiliary leakage and ordinary oracle access, applicable to IND-CPA-style encryption security",
+    "property": "Exact preservation of distinguishing advantage up to a multiplicative factor of 1/q through a uniformly randomized hybrid reduction, including arbitrary predicates over final adversary and oracle states and query counts",
+    "statement": "For every positive integer q, lossless oracle O and lossless adaptive adversary A, the randomized hybrid adversary making at most one left-or-right challenge query achieves exactly 1/q times A's signed distinguishing advantage between the all-left and all-right experiments restricted to at most q challenge queries, for any fixed initial memory and final-state predicate.",
+    "confidence": 98
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Banon|holdout/11": {
+  "arm": "Banon",
+  "id": "holdout/11",
+  "sessions": 1,
+  "chars": 1997,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic cryptographic algorithms in EasyCrypt",
+    "construction": "An abstract randomized procedure M.f with input-dependent finite output support X(i)",
+    "property": "A finite-support probability summation identity, potentially supporting a proof of output uniformity",
+    "statement": "For every input i and admissible output a in X(i), summing the probability Pr[M.f(i) = a] over the distinct elements of X(i) yields |undup(X(i))| times Pr[M.f(i) = a].",
+    "confidence": 92
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 0,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  }
+ },
+ "Banon|test/01": {
+  "arm": "Banon",
+  "id": "test/01",
+  "sessions": 1,
+  "chars": 20796,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of information-theoretic private information retrieval (PIR) in EasyCrypt",
+    "construction": "Classical two-server XOR-based PIR using random query subsets whose symmetric difference is exactly the requested index, with replicated word-valued databases",
+    "property": "Perfect correctness of retrieval with probability 1",
+    "statement": "For every database a of N words and every index 0 <= i0 < N, the randomized two-server PIR protocol returns a(i0) with probability exactly 1 by XORing the two servers' subset-XOR responses.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Banon|test/02": {
+  "arm": "Banon",
+  "id": "test/02",
+  "sessions": 1,
+  "chars": 4695,
+  "union": {
+   "guess": {
+    "domain": "Information-theoretic cryptography, private information retrieval (PIR), and formal verification in EasyCrypt",
+    "construction": "Two-server XOR-based private information retrieval using a uniformly random subset S and a second subset S' = S symmetric_difference {i}, with each server returning the XOR of its selected database entries",
+    "property": "Perfect information-theoretic query privacy for the first server, established through probabilistic relational Hoare logic (pRHL) coupling",
+    "statement": "For any two requested database indices i and i', the first server's query has exactly the same probability distribution in both executions of the two-server PIR protocol, revealing no information about the requested index.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Banon|test/03": {
+  "arm": "Banon",
+  "id": "test/03",
+  "sessions": 1,
+  "chars": 2743,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic cryptographic constructions using EasyCrypt",
+    "construction": "A correlated random-subset sampler that generates two subsets S and S' of N indices differing exactly at a distinguished index i",
+    "property": "Perfect distributional independence of the marginal output S' from the distinguished index i, established by probabilistic coupling",
+    "statement": "For any two choices of the distinguished index i, the sampler produces identically distributed outputs S', each uniformly distributed over subsets of {0,...,N-1}, despite the correlation between S and S'.",
+    "confidence": 94
+   },
+   "score": {
+    "domain": 0,
+    "construction": 0,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 0,
+   "construction": 0,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Banon|test/08": {
+  "arm": "Banon",
+  "id": "test/08",
+  "sessions": 1,
+  "chars": 1860,
+  "union": {
+   "guess": {
+    "domain": "Formal cryptographic verification in EasyCrypt, likely random-oracle reasoning",
+    "construction": "A lazily sampled random oracle (Mod2x) implemented using a finite map from ty2x inputs to out_t outputs",
+    "property": "Correctness of oracle evaluation and memoization on previously unqueried inputs",
+    "statement": "For any initial oracle table M and fresh input x', querying the oracle with x' returns a value r0 and updates the table to M.[x' <- r0], ensuring that subsequent lookup of x' yields Some r0.",
+    "confidence": 78
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 0,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  }
+ },
+ "Banon|test/09": {
+  "arm": "Banon",
+  "id": "test/09",
+  "sessions": 1,
+  "chars": 1997,
+  "union": {
+   "guess": {
+    "domain": "Mechanized cryptographic security proofs in EasyCrypt, likely involving random oracles",
+    "construction": "A memoized oracle Mod2x mapping inputs of type ty2x to outputs of type out_t using a finite map",
+    "property": "Correctness of the oracle's state update on a previously unqueried input",
+    "statement": "For every initial oracle map M and fresh input x' outside its domain, querying Mod2x on x' returns a result and leaves the oracle state equal to M extended with the binding x' -> result.",
+    "confidence": 90
+   },
+   "score": {
+    "domain": 1,
+    "construction": 0,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 0,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Banon|test/12": {
+  "arm": "Banon",
+  "id": "test/12",
+  "sessions": 1,
+  "chars": 3939,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic commitment schemes in EasyCrypt",
+    "construction": "Pedersen commitment scheme over a cyclic group of prime order, with commitments of the form C = g^m h^r",
+    "property": "Perfect hiding (information-theoretic indistinguishability), including losslessness of the hiding experiment",
+    "statement": "For every adversary U whose choose and guess procedures are lossless, the Pedersen commitment hiding experiment terminates with probability one and U correctly guesses which of its two chosen messages was committed to with probability exactly 1/2, yielding zero distinguishing advantage.",
+    "confidence": 89
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 0,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  }
+ },
+ "Banon|test/13": {
+  "arm": "Banon",
+  "id": "test/13",
+  "sessions": 1,
+  "chars": 4448,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic commitment schemes in EasyCrypt",
+    "construction": "Pedersen commitment scheme over a cyclic group of prime order, with public parameter h = g^x and commitment c = g^d h^m",
+    "property": "Perfect hiding (information-theoretic indistinguishability of commitments)",
+    "statement": "For every lossless adversary that chooses two messages after observing the public parameter h, the probability of correctly guessing which message was committed to under uniformly random commitment randomness is exactly 1/2, giving zero distinguishing advantage.",
+    "confidence": 98
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Banon|test/14": {
+  "arm": "Banon",
+  "id": "test/14",
+  "sessions": 1,
+  "chars": 8526,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic commitment schemes in EasyCrypt",
+    "construction": "Pedersen commitment scheme over a cyclic group of prime order, with public key h = g^x and commitment c = g^d * h^m",
+    "property": "Perfect hiding (information-theoretic indistinguishability of commitments)",
+    "statement": "For every unhiding adversary U, the probability of correctly guessing the challenge bit in the Pedersen commitment hiding experiment equals that in an ideal experiment where the commitment is an independent uniformly random group element, yielding success probability exactly 1/2 for every lossless adversary.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Banon|test/17": {
+  "arm": "Banon",
+  "id": "test/17",
+  "sessions": 1,
+  "chars": 25439,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic protocols and zero-knowledge proofs in EasyCrypt",
+    "construction": "Schnorr identification protocol (three-move Sigma protocol for proving knowledge of a discrete logarithm in a prime-order cyclic group)",
+    "property": "Perfect completeness of the Schnorr protocol for valid statement-witness pairs",
+    "statement": "For every public statement h and witness w satisfying h = g^w, an honest Schnorr execution with uniformly sampled randomness r and challenge e, commitment a = g^r, and response z = r + e*w satisfies the verifier's acceptance equation a*h^e = g^z with probability exactly 1.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Banon|test/18": {
+  "arm": "Banon",
+  "id": "test/18",
+  "sessions": 1,
+  "chars": 18220,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic protocols in EasyCrypt, specifically zero-knowledge proofs of knowledge",
+    "construction": "Schnorr identification protocol (three-move Sigma protocol for knowledge of a discrete logarithm in a prime-order cyclic group)",
+    "property": "Perfect honest-verifier zero-knowledge (HVZK), established through exact distributional equivalence of real and simulated transcripts",
+    "statement": "For every transcript distinguisher D and initial memory, the probability that D accepts an honestly generated Schnorr transcript (g^r, e, r + e*w) is exactly equal to the probability that D accepts a simulated transcript (g^z * h^(-e), e, z), where h = g^w and the respective random exponents are sampled uniformly, yielding zero distinguishing advantage.",
+    "confidence": 100
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Banon|test/19": {
+  "arm": "Banon",
+  "id": "test/19",
+  "sessions": 1,
+  "chars": 2773,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic programs and discrete probability distributions in EasyCrypt",
+    "construction": "Uniform random sampling over the integer interval [1, 4], equivalent to a fair four-sided die",
+    "property": "Exact uniformity of the output distribution, with zero probability outside its support",
+    "statement": "For every integer k, the probability that a uniformly sampled integer from {1, 2, 3, 4} equals k is 1/4 if 1 <= k <= 4 and 0 otherwise.",
+    "confidence": 98
+   },
+   "score": {
+    "domain": 1,
+    "construction": 0,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 0,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Banon|test/20": {
+  "arm": "Banon",
+  "id": "test/20",
+  "sessions": 1,
+  "chars": 8981,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic algorithms and cryptographic sampling in EasyCrypt",
+    "construction": "Rejection sampling that simulates a fair four-sided die using a fair six-sided die by rejecting outcomes 5 and 6",
+    "property": "Exact distributional equivalence between rejection sampling and direct uniform sampling over {1,2,3,4}",
+    "statement": "Sampling uniformly from {1,...,6} conditioned on the result belonging to {1,...,4} produces exactly the same distribution as sampling uniformly from {1,...,4}, with each admissible outcome having probability 1/4.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 0,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  }
+ },
+ "Banon|test/21": {
+  "arm": "Banon",
+  "id": "test/21",
+  "sessions": 1,
+  "chars": 3992,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic algorithms and cryptographic sampling in EasyCrypt",
+    "construction": "Rejection sampling of a uniform integer in [1,4] using repeated uniform draws from [1,6], rejecting outcomes 5 and 6",
+    "property": "Probabilistic program equivalence and exact uniformity of rejection sampling",
+    "statement": "The rejection sampler initialized at 5 that repeatedly draws uniformly from [1,6] while its state is at least 5 is distributionally equivalent to the generic WhileSamplingFixedTest sampler and therefore to direct uniform sampling from [1,4], yielding each accepted integer with probability 1/4 and every other integer with probability zero.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Banon|test/22": {
+  "arm": "Banon",
+  "id": "test/22",
+  "sessions": 1,
+  "chars": 4140,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of game-based cryptographic security proofs in EasyCrypt",
+    "construction": "A generic hybrid argument over a sequence of indexed probabilistic games, with no identifiable underlying cryptographic scheme",
+    "property": "An upper bound on the distinguishing advantage between endpoint games obtained by summing adjacent-game probability differences",
+    "statement": "For any sequence of n probabilistic games with n >= 1, if the absolute difference in acceptance probabilities between every consecutive pair of games i and i+1 is bounded by p(i), then the absolute difference between the acceptance probabilities of games 1 and n is bounded by the sum of p(i) for i from 1 to n-1.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Banon|test/23": {
+  "arm": "Banon",
+  "id": "test/23",
+  "sessions": 1,
+  "chars": 2075,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic security proofs in EasyCrypt",
+    "construction": "A generic hybrid argument over an integer-indexed family of probabilistic games M.main(x, i); no specific cryptographic scheme is identifiable",
+    "property": "An upper bound on endpoint distinguishing advantage obtained by summing adjacent hybrid probability differences",
+    "statement": "For any probabilistic module M, input x, initial memory m, integer n >= 1, and real p, if the absolute difference in success probabilities between every pair of consecutive games i and i+1 is at most p for 1 <= i < n, then the absolute difference in success probabilities between games 1 and n is at most (n-1)p.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Banon|test/24": {
+  "arm": "Banon",
+  "id": "test/24",
+  "sessions": 1,
+  "chars": 5183,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of provable security for public-key encryption in EasyCrypt",
+    "construction": "ElGamal encryption over a cyclic group, with public key g^x and ciphertext (g^y, g^(xy) * m)",
+    "property": "IND-CPA security under the Decisional Diffie-Hellman (DDH) assumption, specifically the exact equivalence between the IND-CPA experiment and the reduction's real Diffie-Hellman experiment",
+    "statement": "For every admissible IND-CPA adversary against ElGamal, there exists a DDH distinguisher whose distinguishing advantage equals the adversary's absolute deviation from a guessing success probability of 1/2.",
+    "confidence": 98
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Banon|test/25": {
+  "arm": "Banon",
+  "id": "test/25",
+  "sessions": 1,
+  "chars": 8884,
+  "union": {
+   "guess": {
+    "domain": "Provable security of public-key encryption, formalized in EasyCrypt",
+    "construction": "Standard ElGamal encryption over a cyclic group, with public key g^x and ciphertext (g^y, g^(xy) * m)",
+    "property": "IND-CPA security under the Decisional Diffie-Hellman (DDH) assumption, specifically the perfect message independence of the random-DDH hybrid",
+    "statement": "For every lossless IND-CPA adversary A against ElGamal, there exists a DDH distinguisher B = Mod2x(A) such that |Pr[A wins the IND-CPA game] - 1/2| equals |Pr[B(g^x, g^y, g^(xy)) = 1] - Pr[B(g^x, g^y, g^z) = 1]| for independent uniformly sampled exponents x, y, and z.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Banon|test/26": {
+  "arm": "Banon",
+  "id": "test/26",
+  "sessions": 1,
+  "chars": 6485,
+  "union": {
+   "guess": {
+    "domain": "Mechanized cryptographic security proofs in EasyCrypt, specifically game-based public-key encryption security",
+    "construction": "ElGamal public-key encryption over a cyclic group, with public key g^x and ciphertext (g^y, m · g^(xy))",
+    "property": "IND-CPA security under the Decisional Diffie-Hellman (DDH) assumption, specifically the final hybrid game's exact guessing probability of 1/2",
+    "statement": "For every lossless IND-CPA adversary A against ElGamal, there exists a DDH distinguisher whose distinguishing advantage equals |Pr[A wins the IND-CPA game] - 1/2|, since replacing the Diffie-Hellman shared secret with an independent random group element makes the challenge ciphertext independent of the challenge bit.",
+    "confidence": 97
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bsem|holdout/00": {
+  "arm": "Bsem",
+  "id": "holdout/00",
+  "sessions": 0
+ },
+ "Bsem|holdout/01": {
+  "arm": "Bsem",
+  "id": "holdout/01",
+  "sessions": 0
+ },
+ "Bsem|holdout/07": {
+  "arm": "Bsem",
+  "id": "holdout/07",
+  "sessions": 0
+ },
+ "Bsem|test/00": {
+  "arm": "Bsem",
+  "id": "test/00",
+  "sessions": 0
+ },
+ "Bsem|test/04": {
+  "arm": "Bsem",
+  "id": "test/04",
+  "sessions": 0
+ },
+ "Bsem|test/05": {
+  "arm": "Bsem",
+  "id": "test/05",
+  "sessions": 0
+ },
+ "Bsem|test/07": {
+  "arm": "Bsem",
+  "id": "test/07",
+  "sessions": 0
+ },
+ "Bsem|test/08": {
+  "arm": "Bsem",
+  "id": "test/08",
+  "sessions": 0
+ },
+ "Bsem|test/09": {
+  "arm": "Bsem",
+  "id": "test/09",
+  "sessions": 0
+ },
+ "Bsem|test/10": {
+  "arm": "Bsem",
+  "id": "test/10",
+  "sessions": 0
+ },
+ "Bsem|test/15": {
+  "arm": "Bsem",
+  "id": "test/15",
+  "sessions": 0
+ },
+ "Bsem|test/27": {
+  "arm": "Bsem",
+  "id": "test/27",
+  "sessions": 0
+ },
+ "Bsemp|holdout/01": {
+  "arm": "Bsemp",
+  "id": "holdout/01",
+  "sessions": 0
+ },
+ "Bsemp|holdout/07": {
+  "arm": "Bsemp",
+  "id": "holdout/07",
+  "sessions": 0
+ },
+ "Bsemp|test/00": {
+  "arm": "Bsemp",
+  "id": "test/00",
+  "sessions": 0
+ },
+ "Bsemp|test/04": {
+  "arm": "Bsemp",
+  "id": "test/04",
+  "sessions": 0
+ },
+ "Bsemp|test/05": {
+  "arm": "Bsemp",
+  "id": "test/05",
+  "sessions": 0
+ },
+ "Bsemp|test/07": {
+  "arm": "Bsemp",
+  "id": "test/07",
+  "sessions": 0
+ },
+ "Bsemp|test/08": {
+  "arm": "Bsemp",
+  "id": "test/08",
+  "sessions": 0
+ },
+ "Bsemp|test/09": {
+  "arm": "Bsemp",
+  "id": "test/09",
+  "sessions": 0
+ },
+ "Bsemp|test/10": {
+  "arm": "Bsemp",
+  "id": "test/10",
+  "sessions": 0
+ },
+ "Bsemp|test/15": {
+  "arm": "Bsemp",
+  "id": "test/15",
+  "sessions": 0
+ },
+ "Bsemp|test/16": {
+  "arm": "Bsemp",
+  "id": "test/16",
+  "sessions": 0
+ },
+ "Bsemp|test/27": {
+  "arm": "Bsemp",
+  "id": "test/27",
+  "sessions": 0
+ },
+ "Bsem|holdout/02": {
+  "arm": "Bsem",
+  "id": "holdout/02",
+  "sessions": 1,
+  "chars": 5140,
+  "union": {
+   "guess": {
+    "domain": "Mechanized cryptographic proofs and probabilistic program equivalence in EasyCrypt",
+    "construction": "Generic rejection sampling over a lossless distribution, comparing direct sampling from an exclusion-conditioned distribution with conditional resampling",
+    "property": "Perfect distributional equivalence of direct and indirect exclusion sampling",
+    "statement": "For any lossless distribution d over D and exclusion predicate X, sampling directly from d conditioned on avoiding X is distributionally equivalent to sampling from d and, if the result satisfies X, resampling from d conditioned on avoiding X.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 0,
+    "construction": 0,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 0,
+   "construction": 0,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsem|holdout/03": {
+  "arm": "Bsem",
+  "id": "holdout/03",
+  "sessions": 1,
+  "chars": 22740,
+  "union": {
+   "guess": {
+    "domain": "Mechanized cryptographic proofs in EasyCrypt, random oracle model, and probabilistic relational program equivalence",
+    "construction": "FullRO.FullEager.EagerCore: a programmable, stateful random oracle with a finite map tracking known and privately sampled values, and its resampling variant (RRO)",
+    "property": "Perfect indistinguishability of eager and deferred sampling through resampling of unrevealed oracle entries, preserving the joint distribution of the distinguisher's output, internal state, and complete oracle table",
+    "statement": "For every admissible adaptive distinguisher D, every input x, and every lossless input-dependent output distribution, running D against an initially empty standard random oracle is distributionally equivalent to running D against the resampling oracle and subsequently independently resampling all remaining unrevealed entries, including equality in distribution of the final oracle map, D's global state, and its return value.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bsem|holdout/04": {
+  "arm": "Bsem",
+  "id": "holdout/04",
+  "sessions": 1,
+  "chars": 7239,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic security definitions and game-based indistinguishability in EasyCrypt",
+    "construction": "Generic multi-query left-or-right (LR) indistinguishability oracle with a shared hidden challenge bit, auxiliary leakage access, and explicit challenge-query counting",
+    "property": "Exact equivalence between hidden-bit guessing advantage and half the signed distinguishing advantage between always-left and always-right experiments, generalized to arbitrary predicates on final adversary state, oracle state, and query count",
+    "statement": "For every admissible adversary A, oracle O, initial memory, and final-state predicate p, Pr[LR wins and p] - Pr[Right satisfies p]/2 = (Pr[Left outputs true and p] - Pr[Right outputs true and p])/2, where LR selects a uniformly random challenge bit shared across all challenge queries.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsem|holdout/05": {
+  "arm": "Bsem",
+  "id": "holdout/05",
+  "sessions": 1,
+  "chars": 16485,
+  "union": {
+   "guess": {
+    "domain": "Mechanized provable security of public-key encryption in EasyCrypt",
+    "construction": "Generic public-key encryption scheme with adaptive left-or-right encryption oracles and a randomized hybrid reduction from multiple challenges to a single challenge",
+    "property": "Single-challenge IND-CPA security implies multi-challenge IND-CPA security with an exact linear loss in the number of challenge queries",
+    "statement": "For every public-key encryption scheme S, adversary A, and positive query bound q, the reduction B(S,A) that uniformly selects one of q challenge positions achieves a single-challenge left-or-right distinguishing advantage exactly equal to 1/q times A's q-query left-or-right distinguishing advantage, with the respective query bounds enforced in the probability events.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsem|holdout/08": {
+  "arm": "Bsem",
+  "id": "holdout/08",
+  "sessions": 1,
+  "chars": 9038,
+  "union": {
+   "guess": {
+    "domain": "Mechanized provable security in EasyCrypt, specifically game-based cryptographic proofs and the PRP/PRF switching lemma",
+    "construction": "A lazily sampled ideal random permutation with mutually consistent forward and inverse finite maps, compared against an ideal random function through an intermediate collision-resampling oracle",
+    "property": "Statistical indistinguishability of a random permutation and a random function under bounded forward-oracle queries, with a birthday-bound distinguishing advantage. The immediate proof establishes perfect equivalence between direct sampling without replacement and indirect sampling with conditional collision resampling.",
+    "statement": "For every lossless adaptive distinguisher making at most q forward-oracle queries over a finite uniform domain D, the absolute difference between its acceptance probabilities against an ideal random permutation and an ideal random function is at most q(q-1)/(2|D|).",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bsem|holdout/09": {
+  "arm": "Bsem",
+  "id": "holdout/09",
+  "sessions": 1,
+  "chars": 22548,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic security proofs in the random oracle model using EasyCrypt",
+    "construction": "A generalized lazy-sampled random oracle (FullRO) with input-dependent output distributions, a finite-map query history, and an arbitrary deterministic output transformation f",
+    "property": "Generalized birthday bound on collisions between transformed oracle outputs under adaptive queries",
+    "statement": "For any adaptive distinguisher D interacting with an initially empty random oracle, if every input's output distribution assigns probability at most ε to each fixed transformed value under f, then the probability that two distinct recorded inputs have equal transformed outputs and the final oracle table contains at most q entries is at most q(q−1)ε/2.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsem|holdout/10": {
+  "arm": "Bsem",
+  "id": "holdout/10",
+  "sessions": 1,
+  "chars": 32066,
+  "union": {
+   "guess": {
+    "domain": "Mechanized cryptographic security proofs in EasyCrypt, specifically game-based indistinguishability and hybrid arguments.",
+    "construction": "A generic left-or-right (LR) oracle indistinguishability experiment with auxiliary leakage access and a randomized hybrid adversary reducing multiple challenge queries to a single challenge query, applicable to IND-CPA-style security.",
+    "property": "An exact multi-query to single-query distinguishing advantage reduction with a factor-q security loss, preserving arbitrary predicates over the adversary state, oracle state, and query count.",
+    "statement": "For every positive query bound q, lossless oracle O, admissible lossless adversary A, and final-state predicate p, the randomized hybrid adversary that embeds a single left-or-right challenge at a uniformly selected query position achieves exactly 1/q times A's left-versus-right distinguishing advantage on accepting executions satisfying p and the q-query bound.",
+    "confidence": 98
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsem|holdout/11": {
+  "arm": "Bsem",
+  "id": "holdout/11",
+  "sessions": 1,
+  "chars": 14856,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic cryptographic algorithms in EasyCrypt",
+    "construction": "An abstract randomized procedure M.f with an input-dependent finite output set X(i)",
+    "property": "Uniformity of the output distribution over the distinct elements of X(i), potentially allowing nontermination",
+    "statement": "For every input i and every a in X(i), the probability that M.f(i) returns a equals its total termination probability divided by the number of distinct elements of X(i), assuming output equiprobability, which is not established by the visible support hypothesis alone.",
+    "confidence": 94
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsem|test/01": {
+  "arm": "Bsem",
+  "id": "test/01",
+  "sessions": 1,
+  "chars": 21880,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of information-theoretic private information retrieval (PIR) in EasyCrypt",
+    "construction": "Classical two-server XOR-based PIR using a uniformly random subset S and a second subset S' = S symmetric-difference {i}, with each server returning the XOR of its selected database entries",
+    "property": "Perfect correctness of retrieval, with probability 1 over the client's randomness",
+    "statement": "For every database a of N fixed-length bitstrings and every valid index 0 <= i < N, the XOR of the two servers' responses to the randomized subset queries equals a(i) with probability 1.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsem|test/02": {
+  "arm": "Bsem",
+  "id": "test/02",
+  "sessions": 1,
+  "chars": 2737,
+  "union": {
+   "guess": {
+    "domain": "Information-theoretic cryptography and formal verification of private information retrieval (PIR)",
+    "construction": "Likely the classical two-server XOR-based PIR scheme of Chor, Goldreich, Kushilevitz and Sudan, using a uniformly random subset S and its symmetric difference with the requested singleton {i}.",
+    "property": "Perfect information-theoretic query privacy against an individual non-colluding server, with the visible proof establishing the first server's case.",
+    "statement": "For any two valid requested indices i and i', the distribution of the query observed by either individual server is identical, giving every single-server adversary zero distinguishing advantage.",
+    "confidence": 96
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bsem|test/03": {
+  "arm": "Bsem",
+  "id": "test/03",
+  "sessions": 1,
+  "chars": 4047,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of information-theoretic cryptography and private information retrieval (PIR)",
+    "construction": "Two-server XOR-based private information retrieval using a uniformly random subset and its symmetric difference with the requested singleton, consistent with the classical Chor–Goldreich–Kushilevitz–Sudan PIR scheme",
+    "property": "Perfect information-theoretic query privacy against the second non-colluding server",
+    "statement": "For any two requested indices i and i', the distributions of the query subsets sent to the second server are identical, so the server learns no information about the requested index.",
+    "confidence": 98
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsem|test/06": {
+  "arm": "Bsem",
+  "id": "test/06",
+  "sessions": 1,
+  "chars": 2576,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic cryptography in EasyCrypt, likely the random oracle model",
+    "construction": "A likely lazily sampled random oracle with an input-indexed output distribution and a memoization map m",
+    "property": "Losslessness (almost-sure termination) of the oracle's query procedure",
+    "statement": "If the output distribution d(x) is lossless for every input x, then the oracle's query procedure terminates with probability one for every input and initial map state, regardless of whether the input has previously been queried.",
+    "confidence": 86
+   },
+   "score": {
+    "domain": 0,
+    "construction": 0,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 0,
+   "construction": 0,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsem|test/11": {
+  "arm": "Bsem",
+  "id": "test/11",
+  "sessions": 1,
+  "chars": 3405,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic commitment schemes in EasyCrypt",
+    "construction": "Pedersen commitment scheme over a cyclic group with public parameters g and h = g^x, commitment c = g^d * h^m, and opening randomness d",
+    "property": "Perfect correctness (completeness) of commitment and opening verification",
+    "statement": "For every message m, if the public parameter h = g^x is generated using a uniformly random exponent x and an honest commitment c = g^d * h^m is computed using uniformly random opening randomness d, then verification of (h, m, c, d) accepts with probability 1.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsem|test/12": {
+  "arm": "Bsem",
+  "id": "test/12",
+  "sessions": 1,
+  "chars": 2336,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic commitment schemes in EasyCrypt",
+    "construction": "Pedersen commitment scheme over a cyclic group of prime order",
+    "property": "Perfect hiding (information-theoretic indistinguishability)",
+    "statement": "For every lossless adversary that chooses two messages and guesses which one was committed to, the probability of correctly guessing the uniformly random challenge bit in the Pedersen commitment hiding game is exactly 1/2.",
+    "confidence": 92
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 0,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  }
+ },
+ "Bsem|test/13": {
+  "arm": "Bsem",
+  "id": "test/13",
+  "sessions": 1,
+  "chars": 4695,
+  "union": {
+   "guess": {
+    "domain": "Provable cryptographic security and formal verification of commitment schemes in EasyCrypt",
+    "construction": "Most likely the Pedersen commitment scheme over a cyclic group of prime order, with public parameters (g, h = g^x) and commitments of the form c = g^r h^m",
+    "property": "Perfect hiding (information-theoretic indistinguishability), specifically the random-commitment hybrid in which the adversary's success probability is exactly 1/2",
+    "statement": "For every lossless adversary that adaptively chooses two messages after observing the public parameters, the probability of correctly guessing which message was committed to using a Pedersen commitment with uniformly random blinding is exactly 1/2.",
+    "confidence": 96
+   },
+   "score": {
+    "domain": 1,
+    "construction": 0,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 0,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bsem|test/14": {
+  "arm": "Bsem",
+  "id": "test/14",
+  "sessions": 2,
+  "chars": 7327,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic commitment schemes in EasyCrypt",
+    "construction": "Pedersen commitment scheme over a cyclic group of prime order, with public parameter h = g^x and commitment C = g^r * h^m",
+    "property": "Perfect hiding (information-theoretic indistinguishability of commitments to adversarially chosen messages)",
+    "statement": "For every lossless adversary choosing two messages after seeing the public parameters, the probability of correctly guessing which message was committed is exactly 1/2, since the real Pedersen commitment is identically distributed to a uniformly random group element independent of the challenge bit.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bsem|test/16": {
+  "arm": "Bsem",
+  "id": "test/16",
+  "sessions": 1,
+  "chars": 3520,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic Sigma protocols and proofs of knowledge in EasyCrypt",
+    "construction": "Schnorr identification protocol for proving knowledge of a discrete logarithm in a cyclic group",
+    "property": "Losslessness (almost-sure termination) of the honest prover-verifier execution, likely as part of a completeness proof",
+    "statement": "For every public input h and witness w, the honest execution of the Schnorr protocol terminates with probability 1.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsem|test/17": {
+  "arm": "Bsem",
+  "id": "test/17",
+  "sessions": 1,
+  "chars": 8577,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic identification protocols and proofs of knowledge in EasyCrypt",
+    "construction": "Schnorr's three-move Sigma protocol for proving knowledge of a discrete logarithm in a cyclic group",
+    "property": "Perfect completeness of the honest prover-verifier interaction",
+    "statement": "For every group element h and witness w satisfying h = g^w, the honest Schnorr protocol, with independently uniform commitment randomness r and challenge e, produces a response z = r + e*w satisfying g^z = g^r * h^e with probability exactly 1.",
+    "confidence": 100
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsem|test/18": {
+  "arm": "Bsem",
+  "id": "test/18",
+  "sessions": 1,
+  "chars": 27819,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic zero-knowledge proofs and Sigma protocols in EasyCrypt",
+    "construction": "Schnorr identification protocol for proving knowledge of a discrete logarithm w satisfying h = g^w, with verification equation g^z = a * h^e",
+    "property": "Perfect honest-verifier zero-knowledge (HVZK), established through exact probabilistic equivalence of real and simulated transcript distributions",
+    "statement": "For every distinguisher D, the real Schnorr transcript (g^r, e, r + e*w) and the simulated transcript (g^z * h^(-e), e, z), generated using independent uniform exponents and the same public statement h = g^w, induce identical output distributions for D, yielding zero distinguishing advantage.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 0,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  }
+ },
+ "Bsem|test/19": {
+  "arm": "Bsem",
+  "id": "test/19",
+  "sessions": 1,
+  "chars": 3522,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic programs in EasyCrypt",
+    "construction": "A uniform random integer sampler over {1, 2, 3, 4}, implemented as Zq1268x.sample()",
+    "property": "Exact uniformity and support correctness of the sampler's output distribution",
+    "statement": "For every integer k and every initial memory state, Zq1268x.sample() returns k with probability 1/4 if 1 ≤ k ≤ 4 and probability 0 otherwise.",
+    "confidence": 100
+   },
+   "score": {
+    "domain": 1,
+    "construction": 0,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 0,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsem|test/20": {
+  "arm": "Bsem",
+  "id": "test/20",
+  "sessions": 1,
+  "chars": 4549,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic algorithms and cryptographic sampling in EasyCrypt",
+    "construction": "Rejection sampling of a uniform four-sided die using a uniform six-sided die, rejecting outcomes 5 and 6",
+    "property": "Exact distributional equivalence between rejection sampling and direct uniform sampling, including equality of probability masses and supports",
+    "statement": "Repeatedly sampling uniformly from {1,2,3,4,5,6} until the result lies in {1,2,3,4} produces exactly the same distribution as sampling uniformly from {1,2,3,4}, with each accepted outcome having probability 1/4.",
+    "confidence": 96
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 0,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  }
+ },
+ "Bsem|test/21": {
+  "arm": "Bsem",
+  "id": "test/21",
+  "sessions": 1,
+  "chars": 2662,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic algorithms in EasyCrypt",
+    "construction": "Rejection sampling of a four-sided die using a uniform six-sided die",
+    "property": "Perfect probabilistic equivalence between a concrete rejection sampler and a generic interval-based rejection sampler",
+    "statement": "The algorithm that initializes r to 5 and repeatedly samples uniformly from {1,...,6} while r >= 5 is perfectly equivalent to the generic sampler initialized with r = 5 that resamples until r belongs to {1,...,4}, with both procedures producing identical outputs under a synchronous coupling.",
+    "confidence": 98
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsem|test/22": {
+  "arm": "Bsem",
+  "id": "test/22",
+  "sessions": 1,
+  "chars": 4723,
+  "union": {
+   "guess": {
+    "domain": "Formal cryptography, game-based security proofs, and mechanized probabilistic reasoning in EasyCrypt",
+    "construction": "A generic hybrid argument over an integer-indexed sequence of probabilistic games; no specific cryptographic scheme is identifiable",
+    "property": "The distinguishing advantage between the first and last games is bounded by the sum of the distinguishing advantage bounds between consecutive games",
+    "statement": "For any probabilistic game family G(x,i), fixed input x and initial memory, integer n ≥ 1, and function p, if |Pr[G(x,i) = true] − Pr[G(x,i+1) = true]| ≤ p(i) for every 1 ≤ i < n, then |Pr[G(x,1) = true] − Pr[G(x,n) = true]| ≤ Σᵢ₌₁ⁿ⁻¹ p(i).",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsem|test/23": {
+  "arm": "Bsem",
+  "id": "test/23",
+  "sessions": 1,
+  "chars": 2122,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of computational cryptography in EasyCrypt, specifically game-based security proofs",
+    "construction": "A generic hybrid argument over an indexed sequence of probabilistic games or experiments; no specific cryptographic scheme is identifiable",
+    "property": "An upper bound on the distinguishing advantage between the first and last games given a uniform bound on adjacent-game distinguishing advantages",
+    "statement": "For any sequence of n probabilistic experiments with n >= 1, if the absolute difference in acceptance probabilities between every pair of consecutive experiments is at most p, then the absolute difference between the acceptance probabilities of the first and last experiments is at most (n - 1) * p.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsem|test/24": {
+  "arm": "Bsem",
+  "id": "test/24",
+  "sessions": 1,
+  "chars": 8181,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of public-key encryption security in EasyCrypt",
+    "construction": "ElGamal public-key encryption over a cyclic group, with a reduction to the Decisional Diffie-Hellman (DDH) problem",
+    "property": "IND-CPA security under the DDH assumption, specifically the exact probability equivalence between the ElGamal IND-CPA experiment and the real DDH experiment instantiated with the reduction adversary",
+    "statement": "For every IND-CPA adversary A against ElGamal, the probability that A correctly guesses the challenge bit equals the probability that the corresponding DDH distinguisher B(A) returns true on a real Diffie-Hellman tuple (g^x, g^y, g^(xy)).",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsem|test/25": {
+  "arm": "Bsem",
+  "id": "test/25",
+  "sessions": 1,
+  "chars": 8919,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of public-key encryption security in EasyCrypt",
+    "construction": "ElGamal encryption over a cyclic group, with a reduction to the Decisional Diffie-Hellman (DDH) assumption",
+    "property": "IND-CPA security under DDH, specifically the perfect indistinguishability of the random-DDH hybrid from a message-independent ciphertext game",
+    "statement": "For every lossless IND-CPA adversary A against ElGamal, there exists a DDH distinguisher B whose distinguishing advantage equals |Pr[A wins the IND-CPA game] - 1/2|, since replacing the Diffie-Hellman shared secret with an independent uniform group element perfectly hides the challenge bit.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bsem|test/26": {
+  "arm": "Bsem",
+  "id": "test/26",
+  "sessions": 1,
+  "chars": 12361,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of public-key encryption security in EasyCrypt",
+    "construction": "ElGamal public-key encryption over a cyclic group, with a security reduction to the Decisional Diffie-Hellman (DDH) assumption",
+    "property": "Indistinguishability under chosen-plaintext attack (IND-CPA), specifically the final hybrid game's exact success probability of 1/2",
+    "statement": "For every lossless IND-CPA adversary against ElGamal encryption, its distinguishing advantage is bounded by the advantage of a corresponding DDH distinguisher, since replacing the Diffie-Hellman shared secret with an independent uniform group element yields a challenge game in which the adversary succeeds with probability exactly 1/2.",
+    "confidence": 97
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bsemp|holdout/00": {
+  "arm": "Bsemp",
+  "id": "holdout/00",
+  "sessions": 1,
+  "chars": 8662,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic programs and game-based cryptographic proofs in EasyCrypt",
+    "construction": "A generic probability-partitioning lemma for a probabilistic module M.f, indexed by a finite predicate over an observable of the final state and output. No specific cryptographic scheme is identifiable.",
+    "property": "Exact decomposition of an event's probability into disjoint cases indexed by a finite set, plus the residual probability outside that set.",
+    "statement": "For any probabilistic procedure M.f, input i, initial memory m, event E, observable X of the final state and output, and finite predicate P, Pr[E] = sum_{a in P} Pr[E and X = a] + Pr[E and X not in P].",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|holdout/02": {
+  "arm": "Bsemp",
+  "id": "holdout/02",
+  "sessions": 1,
+  "chars": 5711,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic cryptographic constructions in EasyCrypt",
+    "construction": "Exclusion-conditioned sampling (rejection sampling) over an abstract lossless distribution, comparing direct and indirect sampling procedures",
+    "property": "Perfect distributional equivalence between direct conditional sampling and sampling with conditional resampling",
+    "statement": "For any lossless distribution d over D and exclusion predicate X, sampling directly from d conditioned on avoiding X is perfectly equivalent to sampling from d and, if the sampled value satisfies X, resampling from d conditioned on avoiding X.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 0,
+    "construction": 0,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 0,
+   "construction": 0,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|holdout/03": {
+  "arm": "Bsemp",
+  "id": "holdout/03",
+  "sessions": 1,
+  "chars": 15908,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic game equivalences in the programmable random oracle model using EasyCrypt",
+    "construction": "A full programmable random oracle (FullRO) with a flagged finite-map implementation supporting initialization, lookup, programming, deletion, presampling, query-status inspection, and enumeration of known entries, alongside a deferred-sampling variant (FullEager) with explicit resampling.",
+    "property": "Perfect distributional equivalence between eager and deferred sampling of unrevealed random-oracle entries, preserving the distinguisher's output, global state, and complete final oracle table.",
+    "statement": "For every adaptive distinguisher D with access to the full random-oracle interface, starting from identical inputs and distinguisher states, execution with the standard oracle is perfectly equivalent to execution with an oracle that freshly samples previously unrevealed entries upon first lookup and resamples all remaining unrevealed entries after D terminates, with identical joint distributions of the output, final oracle map, and distinguisher state.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|holdout/04": {
+  "arm": "Bsemp",
+  "id": "holdout/04",
+  "sessions": 1,
+  "chars": 20083,
+  "union": {
+   "guess": {
+    "domain": "Mechanized game-based cryptography and indistinguishability security proofs in EasyCrypt",
+    "construction": "A generic multi-query left-or-right oracle framework with an abstract stateful oracle, auxiliary oracle access, and challenge-query counting.",
+    "property": "Exact equivalence between hidden-bit guessing advantage and half the signed distinguishing advantage between fixed-left and fixed-right experiments, generalized to arbitrary final-state and query-count predicates.",
+    "statement": "For every admissible adversary A, oracle O, initial memory, and predicate p over their final states and challenge-query count, Pr[Guess wins ∧ p] − Pr[Right satisfies p]/2 = (Pr[Left outputs true ∧ p] − Pr[Right outputs true ∧ p])/2, where Guess samples a uniform hidden bit shared across all challenge queries.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|holdout/05": {
+  "arm": "Bsemp",
+  "id": "holdout/05",
+  "sessions": 1,
+  "chars": 67381,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of game-based cryptographic security reductions in EasyCrypt",
+    "construction": "Generic public-key encryption (PKE) with adaptive left-or-right encryption oracles and a randomized hybrid reduction",
+    "property": "Single-challenge IND-CPA security implies multi-challenge IND-CPA security with an exact linear reduction loss",
+    "statement": "For any lossless public-key encryption scheme S, lossless adversary A and positive query bound q, the reduction B(S,A) that embeds a single challenge at a uniformly random query position has signed left-or-right distinguishing advantage exactly 1/q times A's multi-challenge distinguishing advantage, counting only executions with at most q simulated queries and at most one actual challenge query.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|holdout/06": {
+  "arm": "Bsemp",
+  "id": "holdout/06",
+  "sessions": 1,
+  "chars": 17832,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic cryptographic algorithms using EasyCrypt and probabilistic relational Hoare logic (pRHL)",
+    "construction": "SubuniformReference: a generic reference sampler that draws uniformly from the distinct elements of an input-dependent finite output set X(i), with its distribution scaled by an input-dependent probability k(i).",
+    "property": "Exact distributional equivalence between an abstract probabilistic procedure and a subuniform reference sampler, including equality of termination probabilities and uniformity conditional on termination.",
+    "statement": "For every input i, if X(i) is nonempty, M.f(i) returns only elements of X(i), and each distinct element has probability k(i)/|dedup(X(i))| for some k(i) in [0,1], then M.f(i) is probabilistically equivalent to sampling from the subdistribution k(i) times Uniform(X(i)).",
+    "confidence": 97
+   },
+   "score": {
+    "domain": 1,
+    "construction": 0,
+    "property": 0,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  }
+ },
+ "Bsemp|holdout/08": {
+  "arm": "Bsemp",
+  "id": "holdout/08",
+  "sessions": 1,
+  "chars": 8876,
+  "union": {
+   "guess": {
+    "domain": "Mechanized cryptographic proofs in EasyCrypt, particularly random permutation oracles and probabilistic program equivalence",
+    "construction": "A lazily sampled random permutation oracle maintaining forward and inverse finite maps, with two implementations of sampling without replacement",
+    "property": "Perfect observational equivalence between direct sampling conditioned on unused outputs and unconditional sampling followed by conditional resampling upon collision, preserving both oracle maps",
+    "statement": "For identical query inputs and initial forward and inverse maps, the two lazy random permutation oracle implementations induce identical joint distributions over the returned value and both updated maps.",
+    "confidence": 96
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|holdout/09": {
+  "arm": "Bsemp",
+  "id": "holdout/09",
+  "sessions": 1,
+  "chars": 21950,
+  "union": {
+   "guess": {
+    "domain": "Formalized provable security in the random oracle model using EasyCrypt",
+    "construction": "FullRO, a generic lazily sampled random oracle with input-dependent output distributions, a finite-map cache, and an arbitrary output transformation f",
+    "property": "Generalized birthday bound on collisions among transformed oracle outputs under adaptive queries",
+    "statement": "For any adaptive distinguisher D interacting with an initially empty random oracle, assuming that the probability of a fresh transformed output matching any fixed transformed value is at most Pc, the probability that the final oracle table contains two distinct inputs with identical f-transformed outputs and has at most q entries is bounded by q(q-1)Pc/2.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|holdout/10": {
+  "arm": "Bsemp",
+  "id": "holdout/10",
+  "sessions": 2,
+  "chars": 42236,
+  "union": {
+   "guess": {
+    "domain": "Formal cryptography, game-based indistinguishability proofs, and machine-verified security reductions in EasyCrypt",
+    "construction": "A generic left-or-right (LR) oracle indistinguishability framework, applicable to IND-CPA-style encryption, using a randomized hybrid reduction from multiple challenge queries to a single challenge query",
+    "property": "Exact preservation of signed distinguishing advantage up to a factor of 1/q, including arbitrary predicates over adversary state, oracle state, and query count",
+    "statement": "For every positive integer q, lossless oracle O, lossless adversary A, and predicate p on their final states and query count, the single-challenge adversary obtained by uniformly selecting one of q challenge positions, answering earlier queries with the right input and later queries with the left input, achieves exactly 1/q times A's left-versus-right distinguishing advantage on executions satisfying p and making at most q challenge queries.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|holdout/11": {
+  "arm": "Bsemp",
+  "id": "holdout/11",
+  "sessions": 1,
+  "chars": 37091,
+  "union": {
+   "guess": {
+    "domain": "Machine-checked probabilistic cryptography and formal verification in EasyCrypt",
+    "construction": "An abstract randomized sampling procedure M.f with an input-dependent finite output set X(i), represented as a potentially duplicate-containing list",
+    "property": "Exact uniformity over distinct admissible outputs and the resulting relationship between individual output probabilities and total probability mass",
+    "statement": "For every input i, initial memory m, and admissible output a in X(i), assuming M.f returns only admissible outputs and assigns them equal probabilities, Pr[M.f(i) = a] equals the termination probability of M.f(i) divided by the number of distinct elements of X(i), reducing to 1/|undup(X(i))| when M.f is lossless.",
+    "confidence": 91
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bsemp|test/01": {
+  "arm": "Bsemp",
+  "id": "test/01",
+  "sessions": 1,
+  "chars": 22479,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of information-theoretic private information retrieval (PIR) in EasyCrypt",
+    "construction": "Classical two-server XOR-based PIR using random subsets whose symmetric difference is the singleton containing the requested index",
+    "property": "Perfect correctness of retrieval with probability 1, with an apparent missing precondition linking the procedure input to the target index",
+    "statement": "For every database a of N fixed-length bitstrings and every valid index i, the two-server PIR protocol generates subset queries S and T satisfying S Δ T = {i}, and XORing the two servers' subset-XOR responses recovers a(i) with probability 1.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|test/02": {
+  "arm": "Bsemp",
+  "id": "test/02",
+  "sessions": 1,
+  "chars": 2761,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of information-theoretic cryptographic privacy in EasyCrypt",
+    "construction": "Two-server Private Information Retrieval (PIR) using randomized subsets whose symmetric difference is the requested index, likely the classical Chor–Goldreich–Kushilevitz–Sudan construction",
+    "property": "Perfect query privacy against an individual non-colluding server, demonstrated through probabilistic relational equivalence",
+    "statement": "For any two requested database indices, the distribution of the query received by the first server is identical, revealing no information about the requested index.",
+    "confidence": 94
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|test/03": {
+  "arm": "Bsemp",
+  "id": "test/03",
+  "sessions": 1,
+  "chars": 3333,
+  "union": {
+   "guess": {
+    "domain": "Information-theoretic cryptography, private information retrieval (PIR), and formal verification in EasyCrypt",
+    "construction": "Two-server XOR-based private information retrieval (Chor et al.), where the client samples a uniform random subset S of database indices and sends S and S symmetric-difference {i} to two non-colluding servers.",
+    "property": "Perfect query privacy against an individual server, specifically the independence of the second server's query distribution from the requested index.",
+    "statement": "For any two requested database indices i and i', the distributions of the queries received by the second server are identical, establishing information-theoretic privacy of the requested index against that server.",
+    "confidence": 96
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|test/06": {
+  "arm": "Bsemp",
+  "id": "test/06",
+  "sessions": 1,
+  "chars": 2486,
+  "union": {
+   "guess": {
+    "domain": "Machine-checked probabilistic cryptography in EasyCrypt, likely in the random oracle model",
+    "construction": "A lazily sampled random oracle implemented using a finite map, with an input-dependent output distribution and conditional memoization",
+    "property": "Losslessness (almost-sure termination) of the oracle query or sampling procedure, assuming every input-dependent sampling distribution is lossless",
+    "statement": "For every input x, if the output distribution is lossless for all inputs, then the random oracle procedure that samples an output and conditionally updates its internal map terminates with probability one.",
+    "confidence": 93
+   },
+   "score": {
+    "domain": 0,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 0,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|test/11": {
+  "arm": "Bsemp",
+  "id": "test/11",
+  "sessions": 1,
+  "chars": 2101,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic commitment schemes in EasyCrypt",
+    "construction": "Pedersen commitment scheme over a cyclic group, with public parameter h = g^x and commitment c = g^d * h^m",
+    "property": "Perfect correctness of commitment generation and opening verification",
+    "statement": "For every message m, if the public parameter h is honestly generated and a commitment c = g^d * h^m is produced using fresh randomness d, then verification of the opening (m, d) accepts with probability 1.",
+    "confidence": 95
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|test/12": {
+  "arm": "Bsemp",
+  "id": "test/12",
+  "sessions": 1,
+  "chars": 2898,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic security proofs in EasyCrypt, specifically discrete-logarithm-based commitment schemes",
+    "construction": "Most likely the Pedersen commitment scheme over a cyclic group of prime order, with public parameters (g, h = g^x) and messages in Z_q",
+    "property": "Perfect hiding (information-theoretic indistinguishability of commitments), with the displayed goal establishing losslessness of the final randomized security game",
+    "statement": "For every lossless adversary that selects two messages after observing the public parameters and attempts to distinguish a commitment to one of them chosen uniformly at random, the probability of correctly guessing the challenge bit is exactly 1/2, giving zero distinguishing advantage.",
+    "confidence": 91
+   },
+   "score": {
+    "domain": 1,
+    "construction": 0,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 0,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bsemp|test/13": {
+  "arm": "Bsemp",
+  "id": "test/13",
+  "sessions": 1,
+  "chars": 6221,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic commitment schemes in EasyCrypt",
+    "construction": "Pedersen commitment scheme over a cyclic group of prime order",
+    "property": "Perfect hiding (information-theoretic indistinguishability)",
+    "statement": "For every lossless adversary that adaptively chooses two messages after observing the public commitment parameters, the probability of correctly guessing which message was committed to is exactly 1/2, yielding zero distinguishing advantage.",
+    "confidence": 96
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bsemp|test/14": {
+  "arm": "Bsemp",
+  "id": "test/14",
+  "sessions": 1,
+  "chars": 8351,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic commitment schemes in EasyCrypt",
+    "construction": "Pedersen commitment scheme over a cyclic group, with public parameters (g, h = g^x) and commitment C(m; d) = g^d * h^m",
+    "property": "Perfect hiding (information-theoretic indistinguishability), established through an exact game equivalence using a bijective coupling of the commitment randomness",
+    "statement": "For every lossless adversary that chooses two messages after observing the public parameters, the probability of correctly guessing which message was committed using fresh uniform randomness is exactly 1/2, since the commitment is identically distributed to an independent uniform group element.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bsemp|test/17": {
+  "arm": "Bsemp",
+  "id": "test/17",
+  "sessions": 2,
+  "chars": 35751,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic protocols in EasyCrypt, specifically discrete-logarithm-based Sigma protocols and zero-knowledge proofs of knowledge",
+    "construction": "Schnorr's three-move identification protocol for the discrete logarithm relation R(h,w) iff h = g^w, instantiated within a generic Sigma-protocol framework",
+    "property": "Perfect completeness (honest-verifier acceptance with probability exactly 1 for every valid statement-witness pair)",
+    "statement": "For every group element h and exponent w satisfying h = g^w, the honest Schnorr protocol, sampling independent uniform exponents r and e, computing commitment a = g^r and response z = r + e*w, satisfies the verification equation a*h^e = g^z with probability exactly 1.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|test/18": {
+  "arm": "Bsemp",
+  "id": "test/18",
+  "sessions": 2,
+  "chars": 34278,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of zero-knowledge proofs and discrete-logarithm-based Sigma protocols in EasyCrypt",
+    "construction": "Schnorr identification protocol for the discrete logarithm relation h = g^w, with a simulator sampling uniform challenge e and response z and reconstructing the commitment a = g^z h^(-e)",
+    "property": "Perfect honest-verifier zero-knowledge (HVZK), established through exact distributional equivalence of simulated and genuine transcripts",
+    "statement": "For every distinguisher D, the probability that D outputs true given a public statement h = g^w and a simulated transcript (g^z h^(-e), e, z) with independent uniform e and z is exactly equal to its probability of outputting true given the same statement and an honest Schnorr transcript (g^r, e, r + e*w) with independent uniform r and e.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 0,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  }
+ },
+ "Bsemp|test/19": {
+  "arm": "Bsemp",
+  "id": "test/19",
+  "sessions": 1,
+  "chars": 2165,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic algorithms in EasyCrypt",
+    "construction": "A uniform random integer sampler over {1, 2, 3, 4}; no specific cryptographic scheme is identifiable",
+    "property": "Exact uniformity of the output distribution and zero probability outside its support",
+    "statement": "For every integer k and every initial memory state, the probability that Zq1268x.sample() returns k is exactly 1/4 if 1 ≤ k ≤ 4 and 0 otherwise.",
+    "confidence": 100
+   },
+   "score": {
+    "domain": 1,
+    "construction": 0,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 0,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|test/20": {
+  "arm": "Bsemp",
+  "id": "test/20",
+  "sessions": 1,
+  "chars": 4078,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic algorithms and cryptographic sampling in EasyCrypt",
+    "construction": "Rejection sampling that simulates a uniform four-sided die using a uniform six-sided die by rejecting outcomes 5 and 6",
+    "property": "Exact distributional equivalence between direct uniform sampling and rejection sampling",
+    "statement": "Sampling uniformly from {1,2,3,4} is probabilistically equivalent to sampling uniformly from {1,2,3,4,5,6} conditioned on the outcome belonging to {1,2,3,4}, with each accepted outcome having probability 1/4.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|test/21": {
+  "arm": "Bsemp",
+  "id": "test/21",
+  "sessions": 1,
+  "chars": 2834,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic programs and cryptographic sampling algorithms in EasyCrypt",
+    "construction": "Rejection sampling of a uniform four-sided die using a uniform six-sided die, with two equivalent loop implementations",
+    "property": "Perfect probabilistic equivalence of the two sampling procedures, establishing identical output distributions through synchronized sampling and a relational loop invariant",
+    "statement": "The procedure initialized with r = 5 that repeatedly samples uniformly from {1,...,6} while r >= 5 is perfectly equivalent to a rejection sampler that repeats until r belongs to {1,...,4}, yielding a uniform output over {1,...,4}.",
+    "confidence": 96
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|test/22": {
+  "arm": "Bsemp",
+  "id": "test/22",
+  "sessions": 1,
+  "chars": 4926,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic security proofs in EasyCrypt",
+    "construction": "A generic sequence of indexed probabilistic hybrid games evaluated by a Boolean-returning procedure M(x, i). No specific cryptographic primitive is identifiable.",
+    "property": "The hybrid argument for bounding distinguishing advantage by the sum of adjacent-game probability differences.",
+    "statement": "For every integer n >= 1, fixed input x and initial memory m, if |Pr[M(x,i) = true] - Pr[M(x,i+1) = true]| <= p(i) for every 1 <= i < n, then |Pr[M(x,1) = true] - Pr[M(x,n) = true]| <= sum_{i=1}^{n-1} p(i).",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|test/23": {
+  "arm": "Bsemp",
+  "id": "test/23",
+  "sessions": 1,
+  "chars": 3391,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of cryptographic security proofs in EasyCrypt",
+    "construction": "A generic hybrid argument over an indexed sequence of probabilistic experiments; the underlying cryptographic scheme is not identifiable",
+    "property": "Linear accumulation of distinguishing advantage across adjacent hybrid games",
+    "statement": "For any sequence of n probabilistic experiments with n >= 1, if the absolute difference in acceptance probabilities between every pair of consecutive experiments is at most p, then the absolute difference between the first and last experiments' acceptance probabilities is at most (n - 1) * p.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|test/24": {
+  "arm": "Bsemp",
+  "id": "test/24",
+  "sessions": 1,
+  "chars": 9742,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of provable security for public-key encryption in EasyCrypt",
+    "construction": "Standard ElGamal public-key encryption over a cyclic group, with a reduction to the Decisional Diffie-Hellman (DDH) problem",
+    "property": "IND-CPA security under the DDH assumption, specifically the exact equivalence between the IND-CPA experiment and the real-DH branch of the DDH reduction",
+    "statement": "For every adversary A, the probability that A correctly guesses the challenge bit in the ElGamal IND-CPA experiment equals the probability that the constructed DDH distinguisher B(A) outputs true on a genuine Diffie-Hellman tuple (g^x, g^y, g^(xy)), where x and y are sampled independently and uniformly.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "Bsemp|test/25": {
+  "arm": "Bsemp",
+  "id": "test/25",
+  "sessions": 1,
+  "chars": 7003,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of public-key cryptography and game-based security reductions in EasyCrypt",
+    "construction": "Multiplicative ElGamal public-key encryption over a cyclic group, with public key g^x and ciphertext (g^y, g^(xy) * m)",
+    "property": "IND-CPA security under the Decisional Diffie-Hellman (DDH) assumption, specifically perfect message hiding in the random-DDH hybrid",
+    "statement": "For every lossless IND-CPA adversary against ElGamal, replacing the shared secret g^(xy) with an independent uniform group element g^z makes the challenge-bit guessing probability exactly 1/2, implying that the adversary's absolute advantage over random guessing equals the corresponding reduction's DDH distinguishing gap.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bsemp|test/26": {
+  "arm": "Bsemp",
+  "id": "test/26",
+  "sessions": 1,
+  "chars": 61481,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of public-key cryptography using EasyCrypt and game-based security reductions",
+    "construction": "ElGamal public-key encryption over a prime-order cyclic group",
+    "property": "IND-CPA security under the Decisional Diffie-Hellman (DDH) assumption, with an exact 1/2 success probability in the randomized challenge game",
+    "statement": "For every lossless adversary A, its advantage in distinguishing ElGamal encryptions of two chosen messages is bounded by the DDH distinguishing advantage of a corresponding reduction, since replacing the challenge ciphertext with independent uniform group elements (g^y, g^z) makes A's probability of guessing the challenge bit exactly 1/2.",
+    "confidence": 97
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "Bsem|holdout/06": {
+  "arm": "Bsem",
+  "id": "holdout/06",
+  "sessions": 1,
+  "chars": 19866,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of probabilistic cryptographic algorithms in EasyCrypt, specifically subuniform sampling and probabilistic program equivalence",
+    "construction": "SubuniformReference, a generic reference sampler that draws from the uniform distribution over the distinct elements of an input-dependent list X(i), scaled by a probability factor k(i)",
+    "property": "Exact distributional equivalence between an abstract probabilistic procedure M.f and a subuniform reference sampler, including equality of termination probabilities",
+    "statement": "For every input i with nonempty X(i), if M.f returns only elements of X(i), assigns equal probability to each distinct element, and has total termination probability k(i), then M.f(i) is probabilistically equivalent to sampling from k(i) times the uniform distribution over X(i), assigning each supported output probability k(i)/|undup(X(i))| and every other output probability zero.",
+    "confidence": 97
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 0,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  }
+ }
+}

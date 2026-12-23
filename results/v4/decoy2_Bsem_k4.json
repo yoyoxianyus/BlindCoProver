@@ -1,0 +1,758 @@
+{
+ "holdout/02": {
+  "k": 4,
+  "depth": "mid",
+  "kind": "hoare",
+  "real_index": 3,
+  "picked": 1,
+  "hit": false,
+  "guess": {
+   "real_session": 1,
+   "domain": "Formal verification of probabilistic program transformations in EasyCrypt",
+   "construction": "Loop strip-mining into nested loops with a fixed positive block size k",
+   "property": "Exact observational equivalence preserving return values and global state",
+   "statement": "For any stateful probabilistic loop body B and positive integer k, a flat loop of k*n iterations is equivalent to n outer iterations of k inner iterations calling B at index k*i+j, given identical initial values and global states.",
+   "confidence": 90
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "crypto/Birthday.eca:pr_collision_bounded_oracles",
+   "looping/IterProc.eca:iter_inv_HL",
+   "looping/LoopTransform.ec:loop1_loopk"
+  ]
+ },
+ "holdout/03": {
+  "k": 4,
+  "depth": "mid",
+  "kind": "hoare",
+  "real_index": 2,
+  "picked": 4,
+  "hit": false,
+  "guess": {
+   "real_session": 4,
+   "domain": "Formal verification of cryptographic oracle games in EasyCrypt",
+   "construction": "A transparent query-counting wrapper around a stateful oracle",
+   "property": "Perfect observational equivalence under query-counting instrumentation",
+   "statement": "For every stateful oracle S, restricted distinguisher D, initial memory, and event E on S's final state, running D against S or its query-counting wrapper yields exactly the same probability of E.",
+   "confidence": 87
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "looping/FoldProc.eca:iter_swap1",
+   "query_counting/Counter.eca:ind_counting",
+   "looping/LoopTransform.ec:Iloopk_loopc"
+  ]
+ },
+ "holdout/04": {
+  "k": 4,
+  "depth": "top",
+  "kind": "pr",
+  "real_index": 4,
+  "picked": 1,
+  "hit": false,
+  "guess": {
+   "real_session": 1,
+   "domain": "Formal verification of cryptographic hash-function security in EasyCrypt",
+   "construction": "A public-keyed hash-and-verify oracle with a collision-rejecting ideal counterpart that records the first preimage of each digest.",
+   "property": "Real–ideal indistinguishability under collision resistance.",
+   "statement": "For any adversary making a bounded number of hash and verification queries, its distinguishing advantage between the ordinary and collision-rejecting oracles is bounded by the success probability of a corresponding collision-finding adversary.",
+   "confidence": 99
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "crypto/Birthday.eca:pr_collision_bounded_oracles",
+   "crypto/PRP.eca:pr_PRPi_PRPi'_Indirect",
+   "crypto/assumptions/CRHash.ec:lem2"
+  ]
+ },
+ "holdout/05": {
+  "k": 4,
+  "depth": "mid",
+  "kind": "pr",
+  "real_index": 3,
+  "picked": 3,
+  "hit": true,
+  "guess": {
+   "real_session": 3,
+   "domain": "Provable security of public-key encryption in EasyCrypt",
+   "construction": "A randomized hybrid reduction from multi-challenge to single-challenge left-or-right encryption, selecting one uniformly random challenge index and simulating all other encryptions locally",
+   "property": "Multi-challenge IND-CPA security follows from single-challenge IND-CPA security with an exact factor-q security loss",
+   "statement": "For every public-key encryption scheme, adversary A, and positive query bound q, the constructed adversary B makes at most one challenge query and achieves exactly 1/q of A's signed left-or-right distinguishing advantage under the corresponding query bounds.",
+   "confidence": 97
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "encryption/SampleBool.ec:Sample_bool",
+   "query_counting/Counter.eca:D_bounded_hoare",
+   "modules/TotalProb.ec:total_prob_uniform"
+  ]
+ },
+ "holdout/06": {
+  "k": 4,
+  "depth": "mid",
+  "kind": "equiv",
+  "real_index": 3,
+  "picked": 3,
+  "hit": true,
+  "guess": {
+   "real_session": 3,
+   "domain": "Formal verification of probabilistic algorithms in EasyCrypt",
+   "construction": "An input-dependent subuniform reference sampler that scales the uniform distribution over the distinct elements of X(i) by k(i).",
+   "property": "Exact distributional equivalence, including termination probability, between an abstract randomized procedure and the reference sampler.",
+   "statement": "If M.f(i) returns only elements of a nonempty finite set X(i), with equal probability for each distinct element and total termination probability k(i), then M.f(i) is distributionally equivalent to sampling from k(i) times the uniform distribution over X(i).",
+   "confidence": 98
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  },
+  "decoys": [
+   "looping/IterProc.eca:iter1_perm",
+   "crypto/RndExcept.eca:pr_bad_eq",
+   "looping/LoopTransform.ec:Iloop1_loopc"
+  ]
+ },
+ "holdout/08": {
+  "k": 4,
+  "depth": "mid",
+  "kind": "ambient",
+  "real_index": 1,
+  "picked": 3,
+  "hit": false,
+  "guess": {
+   "real_session": 3,
+   "domain": "Formal verification of multi-recipient cryptographic protocols",
+   "construction": "A tagged, recipient-indexed collection of ciphertexts represented by an association list and a finite map",
+   "property": "Functional correctness and consistency of recipient-specific ciphertext retrieval",
+   "statement": "For every eligible recipient with a matching tag, extracting the first component of its ciphertext from the finite-map representation yields the same result as direct association-list lookup.",
+   "confidence": 68
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "crypto/assumptions/DHIES.ec:ctxt1mem_foldenc",
+   "crypto/assumptions/DHIES.ec:gendef",
+   "crypto/PRP.eca:PRPi'_Indirect_ll"
+  ]
+ },
+ "holdout/09": {
+  "k": 4,
+  "depth": "top",
+  "kind": "pr",
+  "real_index": 3,
+  "picked": 1,
+  "hit": false,
+  "guess": {
+   "real_session": 1,
+   "domain": "Formal verification of public-key encryption security in EasyCrypt",
+   "construction": "Multi-recipient DHIES-style hybrid encryption using a shared ephemeral Diffie–Hellman exponent and per-recipient symmetric keys",
+   "property": "Multi-recipient IND-CCA security via a multi-user Oracle Diffie–Hellman (ODH) reduction",
+   "statement": "For every admissible adversary, its success probability in the multi-recipient left-or-right chosen-ciphertext game with independent random session keys equals the constructed reduction's success probability in the random-key branch of the multi-recipient ODH game.",
+   "confidence": 99
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "modules/PlugAndPray.eca:PBound_mult",
+   "crypto/PRP.eca:pr_PRPi_PRPi'_Indirect",
+   "crypto/assumptions/DHIES.ec:hop1true"
+  ]
+ },
+ "holdout/10": {
+  "k": 4,
+  "depth": "top",
+  "kind": "pr",
+  "real_index": 2,
+  "picked": 3,
+  "hit": false,
+  "guess": {
+   "real_session": 3,
+   "domain": "Provable security of multi-recipient public-key encryption",
+   "construction": "Multi-recipient DHIES-style hybrid encryption using a shared ephemeral Diffie-Hellman exponent, per-recipient hashed DH keys, and authenticated encryption with associated data",
+   "property": "Multi-user, multi-challenge IND-CCA security",
+   "statement": "The multi-recipient encryption scheme achieves IND-CCA security under a multi-recipient hashed Diffie-Hellman real-or-random assumption with restricted decapsulation access and the multi-key IND-CCA security of the underlying symmetric encryption scheme.",
+   "confidence": 98
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "modules/TotalProb.ec:total_prob_uniform",
+   "modules/Reflection.eca:reflection_glob",
+   "crypto/assumptions/DHIES.ec:hop1false"
+  ]
+ },
+ "holdout/11": {
+  "k": 4,
+  "depth": "mid",
+  "kind": "pr",
+  "real_index": 4,
+  "picked": 4,
+  "hit": true,
+  "guess": {
+   "real_session": 4,
+   "domain": "Formal verification of probabilistic programs in EasyCrypt",
+   "construction": "An abstract randomized procedure with an input-dependent finite output set",
+   "property": "Uniformity of output probabilities over the finite support",
+   "statement": "For every input i and admissible output a, the probability that M.f(i) returns a equals its total termination probability divided by the number of distinct admissible outputs, assuming uniformity beyond the displayed support condition.",
+   "confidence": 73
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  },
+  "decoys": [
+   "encryption/Means.ec:Mean_uni",
+   "encryption/Means.ec:Mean",
+   "modules/Reflection.eca:reflection"
+  ]
+ },
+ "test/01": {
+  "k": 4,
+  "depth": "mid",
+  "kind": "hoare",
+  "real_index": 2,
+  "picked": 2,
+  "hit": true,
+  "guess": {
+   "real_session": 2,
+   "domain": "Information-theoretic private information retrieval (PIR)",
+   "construction": "Two-server XOR-based PIR using random subsets whose symmetric difference is the requested index",
+   "property": "Perfect correctness",
+   "statement": "For every valid database index i, the XOR of the two servers' subset-XOR responses equals the requested database entry a(i) with probability 1.",
+   "confidence": 99
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "looping/FoldProc.eca:fold_ll",
+   "modules/TotalProb.ec:RandAux_partition_eq",
+   "crypto/PRP.eca:A_ll"
+  ]
+ },
+ "test/02": {
+  "k": 4,
+  "depth": "mid",
+  "kind": "hoare",
+  "real_index": 2,
+  "picked": 2,
+  "hit": true,
+  "guess": {
+   "real_session": 2,
+   "domain": "Information-theoretic private information retrieval (PIR)",
+   "construction": "Two-server XOR-based PIR using random subsets whose symmetric difference is the requested index",
+   "property": "Perfect query privacy against a single non-colluding server",
+   "statement": "For any two requested database indices, the distribution of the query observed by either individual server is identical, yielding perfect information-theoretic privacy.",
+   "confidence": 98
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  },
+  "decoys": [
+   "encryption/Means.ec:prCond",
+   "crypto/PRP.eca:Indirect_ll",
+   "looping/IterProc.eca:iter_inv_HL"
+  ]
+ },
+ "test/03": {
+  "k": 4,
+  "depth": "top",
+  "kind": "equiv",
+  "real_index": 2,
+  "picked": 2,
+  "hit": true,
+  "guess": {
+   "real_session": 2,
+   "domain": "Information-theoretic private information retrieval (PIR)",
+   "construction": "Two-server XOR-based PIR using uniformly random subsets whose symmetric difference is the requested index",
+   "property": "Perfect single-server query privacy",
+   "statement": "For any two requested indices, the second server receives identically distributed query subsets and therefore learns no information about the requested index.",
+   "confidence": 99
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "crypto/Birthday.eca:PushBound",
+   "crypto/assumptions/DHIES.ec:mrndkeys_def",
+   "crypto/assumptions/DHIES.ec:mencrypt_def1"
+  ]
+ },
+ "test/06": {
+  "k": 4,
+  "depth": "mid",
+  "kind": "ambient",
+  "real_index": 1,
+  "picked": 4,
+  "hit": false,
+  "guess": {
+   "real_session": 4,
+   "domain": "Formal verification of symmetric-key cryptography in EasyCrypt",
+   "construction": "A lazily sampled random permutation using a finite lookup table and sampling without replacement",
+   "property": "Losslessness and availability of fresh outputs, likely supporting a PRP/PRF switching argument",
+   "statement": "For every fresh oracle input, if the distribution obtained by excluding previously used outputs has unit weight, then a supported unused output exists with which to extend the partial permutation.",
+   "confidence": 76
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 1,
+   "statement": 0
+  },
+  "decoys": [
+   "crypto/PRP.eca:fi_perm",
+   "crypto/PRP.eca:PRPi'_Indirect_ll",
+   "crypto/assumptions/DHIES.ec:L1"
+  ]
+ },
+ "test/11": {
+  "k": 4,
+  "depth": "mid",
+  "kind": "hoare",
+  "real_index": 4,
+  "picked": 4,
+  "hit": true,
+  "guess": {
+   "real_session": 4,
+   "domain": "Formal verification of cryptographic commitment schemes",
+   "construction": "Pedersen commitment scheme",
+   "property": "Perfect correctness (opening completeness)",
+   "statement": "For every message m, given honestly generated public parameters h = g^x and a commitment c = g^d h^m with uniformly sampled randomness d, verification of the opening (m, d) accepts with probability 1.",
+   "confidence": 99
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "looping/IterProc.eca:iter_inv_HL",
+   "query_counting/Counter.eca:D_ll",
+   "crypto/PRP.eca:DBounder_ll"
+  ]
+ },
+ "test/12": {
+  "k": 4,
+  "depth": "mid",
+  "kind": "hoare",
+  "real_index": 4,
+  "picked": 1,
+  "hit": false,
+  "guess": {
+   "real_session": 1,
+   "domain": "Formal verification of cryptographic security reductions in EasyCrypt",
+   "construction": "Publicly keyed hash-and-verify oracle with a bounded query budget and a first-preimage lookup table",
+   "property": "Collision resistance and its reduction to the collision bad event in a real–ideal security proof",
+   "statement": "For every adversary making at most q hash and verification queries, the probability of triggering a collision in the instrumented real game equals the success probability of the corresponding q-attempt collision-finding reduction against the underlying keyed hash family.",
+   "confidence": 97
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "crypto/assumptions/CRHash.ec:lem3",
+   "looping/LoopTransform.ec:Iloopk_loopc",
+   "crypto/PRP.eca:DBounder_ll"
+  ]
+ },
+ "test/13": {
+  "k": 4,
+  "depth": "top",
+  "kind": "pr",
+  "real_index": 2,
+  "picked": 2,
+  "hit": true,
+  "guess": {
+   "real_session": 2,
+   "domain": "Cryptographic commitments",
+   "construction": "Pedersen commitment over a prime-order cyclic group",
+   "property": "Perfect hiding",
+   "statement": "For any lossless adversary choosing two messages after receiving the public parameters, the probability of correctly guessing which message was committed to is exactly 1/2.",
+   "confidence": 97
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  },
+  "decoys": [
+   "encryption/Hybrid.ec:Hybrid_restr",
+   "encryption/Hybrid.ec:Pr_Bl",
+   "encryption/Hybrid.ec:GLB_WL"
+  ]
+ },
+ "test/14": {
+  "k": 4,
+  "depth": "mid",
+  "kind": "equiv",
+  "real_index": 3,
+  "picked": 3,
+  "hit": true,
+  "guess": {
+   "real_session": 3,
+   "domain": "Formal verification of cryptographic commitment schemes",
+   "construction": "Pedersen commitment C = g^r h^m with h = g^x in a prime-order cyclic group",
+   "property": "Perfect hiding (information-theoretic indistinguishability)",
+   "statement": "For every lossless adversary choosing two messages after observing the public parameters, a Pedersen commitment to a uniformly selected message is identically distributed to an independent uniform group element, so the adversary guesses the challenge bit with probability exactly 1/2.",
+   "confidence": 99
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  },
+  "decoys": [
+   "crypto/Birthday.eca:aux",
+   "crypto/PRP.eca:pr_PRFi_collision",
+   "encryption/Hybrid.ec:B_Bl"
+  ]
+ },
+ "test/16": {
+  "k": 4,
+  "depth": "top",
+  "kind": "hoare",
+  "real_index": 2,
+  "picked": 2,
+  "hit": true,
+  "guess": {
+   "real_session": 2,
+   "domain": "Formal verification of zero-knowledge proofs",
+   "construction": "Schnorr three-move Sigma protocol for discrete logarithms",
+   "property": "Losslessness of honest protocol execution",
+   "statement": "For every input statement and witness, the honest Schnorr protocol execution terminates with probability one.",
+   "confidence": 99
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "crypto/PRP.eca:DBounder_card",
+   "crypto/PRP.eca:IND_bounded",
+   "crypto/PRP.eca:Indirect_ll"
+  ]
+ },
+ "test/17": {
+  "k": 4,
+  "depth": "mid",
+  "kind": "pr",
+  "real_index": 1,
+  "picked": 1,
+  "hit": true,
+  "guess": {
+   "real_session": 1,
+   "domain": "Formal verification of cryptographic proof systems in EasyCrypt",
+   "construction": "Schnorr identification protocol (discrete-logarithm Sigma protocol)",
+   "property": "Perfect completeness",
+   "statement": "For every statement-witness pair (h, w) satisfying h = g^w, the honest Schnorr prover and verifier execute the protocol with acceptance probability exactly 1.",
+   "confidence": 99
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "modules/TotalProb.ec:total_prob_uniform",
+   "modules/TotalProb.ec:total_prob_drange",
+   "encryption/Hybrid.ec:Pr_Bl"
+  ]
+ },
+ "test/18": {
+  "k": 4,
+  "depth": "mid",
+  "kind": "ambient",
+  "real_index": 3,
+  "picked": 3,
+  "hit": true,
+  "guess": {
+   "real_session": 3,
+   "domain": "Formal verification of zero-knowledge proofs in EasyCrypt",
+   "construction": "Schnorr's Sigma protocol for proving knowledge of a discrete logarithm",
+   "property": "Perfect honest-verifier zero-knowledge (HVZK)",
+   "statement": "For any distinguisher, the simulated transcript (g^z h^(-e), e, z) with independently uniform e and z is identically distributed to the honest Schnorr transcript (g^r, e, r + ew) for h = g^w, yielding zero distinguishing advantage.",
+   "confidence": 95
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "crypto/assumptions/DHIES.ec:gendef",
+   "crypto/assumptions/PKSMK.ec:lem3",
+   "crypto/assumptions/PKSMK.ec:ind_uf"
+  ]
+ },
+ "test/19": {
+  "k": 4,
+  "depth": "top",
+  "kind": "pr",
+  "real_index": 2,
+  "picked": 2,
+  "hit": true,
+  "guess": {
+   "real_session": 2,
+   "domain": "Formal verification of probabilistic programs",
+   "construction": "Uniform random integer sampler over {1, 2, 3, 4}",
+   "property": "Exact uniformity and support correctness",
+   "statement": "For every integer k and initial memory, the sampler returns k with probability 1/4 if 1 ≤ k ≤ 4 and zero otherwise.",
+   "confidence": 99
+  },
+  "score": {
+   "domain": 1,
+   "construction": 0,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "crypto/LorR.eca:pr_AdvLR_AdvRndLR",
+   "crypto/Birthday.eca:pr_Sample_le",
+   "modules/TotalProb.ec:total_prob'"
+  ]
+ },
+ "test/20": {
+  "k": 4,
+  "depth": "mid",
+  "kind": "ambient",
+  "real_index": 2,
+  "picked": 4,
+  "hit": false,
+  "guess": {
+   "real_session": 4,
+   "domain": "Mechanized provable security of digital signatures in EasyCrypt",
+   "construction": "Generic multi-user to single-user signature security reduction using a uniformly guessed target key index",
+   "property": "Multi-user strong existential unforgeability under adaptive chosen-message attacks (MU-SUF-CMA)",
+   "statement": "For any multi-user signature adversary making at most q_gen key-generation queries, there exists a single-user adversary whose strong forgery success probability is at least the multi-user adversary's success probability divided by q_gen.",
+   "confidence": 97
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "crypto/assumptions/PKSMK.ec:UF_Aux",
+   "modules/PlugAndPray.eca:PBound_mult",
+   "crypto/assumptions/DHIES.ec:gendef"
+  ]
+ },
+ "test/21": {
+  "k": 4,
+  "depth": "top",
+  "kind": "equiv",
+  "real_index": 4,
+  "picked": 2,
+  "hit": false,
+  "guess": {
+   "real_session": 2,
+   "domain": "Formal verification of probabilistic programs in EasyCrypt",
+   "construction": "An unidentified stateful procedure",
+   "property": "Relational self-equivalence under synchronized execution",
+   "statement": "Two executions of the same procedure starting with equal arguments and equal global states can be coupled to produce equal results and equal final global states, although the underlying research theorem cannot be inferred from this subgoal.",
+   "confidence": 85
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "crypto/PRP.eca:fi_perm",
+   "looping/FoldProc.eca:Fold_Iter",
+   "encryption/Hybrid.ec:Oborcl1"
+  ]
+ },
+ "test/22": {
+  "k": 4,
+  "depth": "top",
+  "kind": "pr",
+  "real_index": 3,
+  "picked": 3,
+  "hit": true,
+  "guess": {
+   "real_session": 3,
+   "domain": "Provable cryptography and mechanized security proofs",
+   "construction": "An indexed sequence of probabilistic hybrid games in EasyCrypt",
+   "property": "Compositional indistinguishability with nonuniform per-hybrid advantage bounds",
+   "statement": "For any sequence of n >= 1 probabilistic games with adjacent distinguishing advantages bounded by p(i), the distinguishing advantage between the first and last games is at most the sum of p(i) from i = 1 to n - 1.",
+   "confidence": 86
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "crypto/assumptions/PKSMK.ec:UF_Aux",
+   "encryption/Hybrid.ec:Pr_Bl",
+   "crypto/assumptions/PKSMK.ec:lem3"
+  ]
+ },
+ "test/23": {
+  "k": 4,
+  "depth": "mid",
+  "kind": "pr",
+  "real_index": 1,
+  "picked": 1,
+  "hit": true,
+  "guess": {
+   "real_session": 1,
+   "domain": "Formal verification of cryptographic security proofs",
+   "construction": "A sequence of indexed hybrid games with a common input and Boolean output",
+   "property": "Linear accumulation of adjacent-game distinguishing advantages",
+   "statement": "For any sequence of n ≥ 1 hybrid games whose adjacent acceptance probabilities differ by at most p, the absolute difference between the first and last games' acceptance probabilities is at most (n − 1)p.",
+   "confidence": 62
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "encryption/SampleBool.ec:Mean",
+   "crypto/RndExcept.eca:pr_A_upto",
+   "modules/TotalProb.ec:total_prob_drange"
+  ]
+ },
+ "test/24": {
+  "k": 4,
+  "depth": "top",
+  "kind": "pr",
+  "real_index": 4,
+  "picked": 4,
+  "hit": true,
+  "guess": {
+   "real_session": 4,
+   "domain": "Provable security of public-key encryption",
+   "construction": "ElGamal encryption over a cyclic group",
+   "property": "IND-CPA security under the Decisional Diffie–Hellman (DDH) assumption",
+   "statement": "For every IND-CPA adversary against ElGamal, its probability of correctly guessing the challenge bit equals the acceptance probability of the corresponding DDH distinguisher in the real Diffie–Hellman experiment.",
+   "confidence": 99
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "crypto/PRP.eca:Conclusion",
+   "modules/TotalProb.ec:total_prob'",
+   "crypto/Birthday.eca:pr_Sample_le"
+  ]
+ },
+ "test/25": {
+  "k": 4,
+  "depth": "top",
+  "kind": "pr",
+  "real_index": 1,
+  "picked": 1,
+  "hit": true,
+  "guess": {
+   "real_session": 1,
+   "domain": "Provable security of public-key encryption",
+   "construction": "ElGamal encryption over a cyclic group",
+   "property": "IND-CPA security under the Decisional Diffie-Hellman (DDH) assumption",
+   "statement": "For every lossless IND-CPA adversary against ElGamal, there exists a DDH distinguisher whose distinguishing advantage equals the adversary's absolute deviation from a guessing probability of one half.",
+   "confidence": 91
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "crypto/assumptions/CRHash.ec:lem2",
+   "crypto/assumptions/PKSMK.ec:UF_Aux",
+   "modules/TotalProb.ec:total_prob'"
+  ]
+ },
+ "test/26": {
+  "k": 4,
+  "depth": "top",
+  "kind": "pr",
+  "real_index": 3,
+  "picked": 3,
+  "hit": true,
+  "guess": {
+   "real_session": 3,
+   "domain": "Provable security of public-key encryption",
+   "construction": "ElGamal encryption over a cyclic group",
+   "property": "IND-CPA security under the Decisional Diffie–Hellman (DDH) assumption",
+   "statement": "For every lossless IND-CPA adversary against ElGamal, there exists a DDH distinguisher whose distinguishing advantage bounds the adversary's absolute deviation from guessing the challenge bit with probability one half.",
+   "confidence": 95
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "encryption/Means.ec:introOrs",
+   "crypto/assumptions/PKSMK.ec:UF_Aux",
+   "encryption/Hybrid.ec:GRB_WR"
+  ]
+ }
+}

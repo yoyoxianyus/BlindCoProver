@@ -1,0 +1,587 @@
+{
+ "fresh/F01": {
+  "k": 4,
+  "pool": "textbook",
+  "kind": "equiv",
+  "real_index": 3,
+  "picked": 3,
+  "ranked": [
+   3,
+   1,
+   2,
+   4
+  ],
+  "probs": [
+   0.005,
+   0.004,
+   0.99,
+   0.001
+  ],
+  "p_real": 0.99,
+  "keff": 1.068,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [
+   1,
+   2,
+   4
+  ],
+  "guess": {
+   "real_session": 3,
+   "ranked": [
+    3,
+    1,
+    2,
+    4
+   ],
+   "probs": {
+    "1": 0.005,
+    "2": 0.004,
+    "3": 0.99,
+    "4": 0.001
+   },
+   "recognized_public_decoys": [
+    1,
+    2,
+    4
+   ],
+   "reason": "Sessions 1 and 2 match the WhileSample example in opposite directions, with Session 2 explicitly recovering Sample_lossless. Session 4 leaks the original BR93 identifier through a diagnostic. Session 3 uniquely exhibits ElGamal ciphertext rerandomization with an exact distributional coupling, distinct from the familiar Hashed ElGamal example. The probabilities are subjective estimates based on these fingerprints.",
+   "domain": "Formal verification of probabilistic public-key cryptography",
+   "construction": "ElGamal ciphertext rerandomization by multiplication with a fresh encryption of the group identity",
+   "property": "Perfect distributional equivalence between rerandomized and freshly generated ciphertexts",
+   "statement": "For every fixed public key and plaintext, independently rerandomizing an ElGamal encryption produces exactly the same ciphertext distribution as freshly encrypting that plaintext under the same public key.",
+   "confidence": 99
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "WhileSample.ec:Sample_lossless",
+   "WhileSample.ec:Sample_lossless2",
+   "br93.ec:eq_Game1_Game2"
+  ]
+ },
+ "fresh/F03": {
+  "k": 4,
+  "pool": "textbook",
+  "kind": "ambient",
+  "real_index": 2,
+  "picked": 2,
+  "ranked": [
+   2,
+   1,
+   3,
+   4
+  ],
+  "probs": [
+   0.002,
+   0.994,
+   0.002,
+   0.002
+  ],
+  "p_real": 0.994,
+  "keff": 1.044,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [
+   1,
+   3,
+   4
+  ],
+  "guess": {
+   "real_session": 2,
+   "ranked": [
+    2,
+    1,
+    3,
+    4
+   ],
+   "probs": {
+    "1": 0.002,
+    "2": 0.994,
+    "3": 0.002,
+    "4": 0.002
+   },
+   "recognized_public_decoys": [
+    1,
+    3,
+    4
+   ],
+   "reason": "Sessions 1, 3 and 4 share an identical injectivity goal, declaration structure, inverse-correctness axiom and leaked BR93 namespace. Session 2 uniquely concerns a Schnorr-style special-soundness proof. Its distinct mathematical structure and proof context strongly identify it by elimination. The evidence establishes provenance more strongly than research novelty.",
+   "domain": "Formal verification of cryptographic protocols in EasyCrypt",
+   "construction": "Schnorr-type Sigma protocol for proving knowledge of a discrete logarithm",
+   "property": "Special soundness and witness-extractor correctness",
+   "statement": "Given two accepting transcripts with the same commitment and distinct challenges, the Schnorr extractor returns a valid witness for the public statement.",
+   "confidence": 99
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "br93.ec:dptxt_fu",
+   "br93.ec:dptxt_uni",
+   "br93.ec:dptxt_ll"
+  ]
+ },
+ "fresh/F04": {
+  "k": 4,
+  "pool": "textbook",
+  "kind": "pr",
+  "real_index": 3,
+  "picked": 3,
+  "ranked": [
+   3,
+   1,
+   4,
+   2
+  ],
+  "probs": [
+   0.014,
+   0.002,
+   0.98,
+   0.004
+  ],
+  "p_real": 0.98,
+  "keff": 1.121,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [
+   1,
+   2,
+   4
+  ],
+  "guess": {
+   "real_session": 3,
+   "ranked": [
+    3,
+    1,
+    4,
+    2
+   ],
+   "probs": {
+    "1": 0.014,
+    "2": 0.002,
+    "3": 0.98,
+    "4": 0.004
+   },
+   "recognized_public_decoys": [
+    1,
+    2,
+    4
+   ],
+   "reason": "Sessions 2 and 4 explicitly leak the BR93 identifier and exhibit matching random-oracle encryption constructions. Session 1 closely matches the public Hashed ElGamal terminal indistinguishability game. Session 3 uniquely implements a two-base discrete-logarithm equality protocol in a short, self-contained proof, consistent with a new formalization. The protocol itself is established, so novelty of the underlying research remains uncertain.",
+   "domain": "Formal verification of zero-knowledge proofs and Sigma protocols",
+   "construction": "Chaum-Pedersen protocol for proving equality of discrete logarithms (DLEQ)",
+   "property": "Perfect completeness",
+   "statement": "For every witness w, the honest Chaum-Pedersen protocol produces a transcript satisfying both verification equations with probability exactly 1.",
+   "confidence": 98
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "br93.ec:BR93_correct",
+   "hashed_elgamal_std.ec:Gb_half",
+   "br93.ec:pr_Game2"
+  ]
+ },
+ "fresh/F05": {
+  "k": 4,
+  "pool": "textbook",
+  "kind": "ambient",
+  "real_index": 2,
+  "picked": 2,
+  "ranked": [
+   2,
+   1,
+   3,
+   4
+  ],
+  "probs": [
+   0.012,
+   0.976,
+   0.006,
+   0.006
+  ],
+  "p_real": 0.976,
+  "keff": 1.148,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [
+   1,
+   3,
+   4
+  ],
+  "guess": {
+   "real_session": 2,
+   "ranked": [
+    2,
+    1,
+    3,
+    4
+   ],
+   "probs": {
+    "1": 0.012,
+    "2": 0.976,
+    "3": 0.006,
+    "4": 0.006
+   },
+   "recognized_public_decoys": [
+    1,
+    3,
+    4
+   ],
+   "reason": "Sessions 1, 3 and 4 exhibit the same BR93-style random-oracle reduction, including identical query-list extraction goals and failures at line 248. Sessions 3 and 4 even share identical placeholder mappings. Session 2 uniquely presents an XOR secret-sharing privacy proof using a bijective coupling between executions with different secrets. Its compact goal and successful ring normalization are consistent with a standalone masking lemma. The probabilities are subjective estimates based on structural evidence.",
+   "domain": "Information-theoretic security, Boolean masking and secret sharing",
+   "construction": "Three-share XOR encoding (r1, r2, s XOR r1 XOR r2) with two independent uniform random masks",
+   "property": "Perfect privacy under observation of the first and third shares, consistent with second-order probing security",
+   "statement": "For any two secrets of equal bit width, the joint distribution of the first and third shares of their randomized three-share XOR encodings is identical.",
+   "confidence": 98
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "br93.ec:parseK",
+   "br93.ec:gt0_n",
+   "br93.ec:formatI"
+  ]
+ },
+ "fresh/F06": {
+  "k": 4,
+  "pool": "textbook",
+  "kind": "pr",
+  "real_index": 4,
+  "picked": 4,
+  "ranked": [
+   4,
+   3,
+   1,
+   2
+  ],
+  "probs": [
+   0.01,
+   0.005,
+   0.025,
+   0.96
+  ],
+  "p_real": 0.96,
+  "keff": 1.226,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [
+   1,
+   2,
+   3
+  ],
+  "guess": {
+   "real_session": 4,
+   "ranked": [
+    4,
+    3,
+    1,
+    2
+   ],
+   "probs": {
+    "1": 0.01,
+    "2": 0.005,
+    "3": 0.025,
+    "4": 0.96
+   },
+   "recognized_public_decoys": [
+    1,
+    2,
+    3
+   ],
+   "reason": "Sessions 1, 2 and 3 closely match the public PRG, Hashed ElGamal and BR93 examples, respectively. Session 4 stands apart through its short source file, standalone XOR encryption procedure, unary probabilistic Hoare logic proof and exact ciphertext distribution goal. Its identification relies primarily on elimination. The construction itself is classical, and the supplied text cannot independently establish provenance or novelty.",
+   "domain": "Information-theoretic cryptography and formal verification",
+   "construction": "One-time pad over fixed-length bitstrings with a uniformly sampled independent key",
+   "property": "Perfect secrecy through ciphertext uniformity and plaintext independence",
+   "statement": "For every plaintext m and ciphertext c, encrypting m by XOR with a uniformly random n-bit key produces c with probability exactly 2^(-n), independently of m.",
+   "confidence": 96
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "PRG.ec:P_Plog",
+   "hashed_elgamal_std.ec:cpa_ddh0",
+   "br93.ec:OW_OWr"
+  ]
+ },
+ "fresh/F07": {
+  "k": 4,
+  "pool": "textbook",
+  "kind": "hoare",
+  "real_index": 4,
+  "picked": 4,
+  "ranked": [
+   4,
+   3,
+   2,
+   1
+  ],
+  "probs": [
+   0.02,
+   0.04,
+   0.09,
+   0.85
+  ],
+  "p_real": 0.85,
+  "keff": 1.754,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [
+   1,
+   2,
+   3
+  ],
+  "guess": {
+   "real_session": 4,
+   "ranked": [
+    4,
+    3,
+    2,
+    1
+   ],
+   "probs": {
+    "1": 0.02,
+    "2": 0.04,
+    "3": 0.09,
+    "4": 0.85
+   },
+   "recognized_public_decoys": [
+    1,
+    2,
+    3
+   ],
+   "reason": "Session 1 closely matches the Hashed ElGamal final IND-CPA hybrid. Sessions 2 and 3 appear to be complementary procedures from the public PRG example, with matching seed and output distributions and closely related placeholder indices. Session 4 contains a standalone, concrete rejection-sampling theorem. Its resemblance to WhileSample leaves some uncertainty, but the specific parameters and compact proof context favor it as the unpublished candidate. These probabilities are subjective estimates.",
+   "domain": "Formal verification of probabilistic algorithms",
+   "construction": "Six-sided uniform sampler using repeated uniform three-bit draws and rejection of values 6 and 7",
+   "property": "Exact output uniformity and almost-sure termination",
+   "statement": "For every integer k satisfying 0 <= k < 6, the rejection sampler terminates and returns k with probability exactly 1/6.",
+   "confidence": 85
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "PRG.ec:PsampleprgL",
+   "hashed_elgamal_std.ec:Gb_half",
+   "PRG.ec:FfL"
+  ]
+ },
+ "fresh/F08": {
+  "k": 4,
+  "pool": "textbook",
+  "kind": "pr",
+  "real_index": 2,
+  "picked": 2,
+  "ranked": [
+   2,
+   3,
+   1,
+   4
+  ],
+  "probs": [
+   0.004,
+   0.975,
+   0.018,
+   0.003
+  ],
+  "p_real": 0.975,
+  "keff": 1.146,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [
+   1,
+   3,
+   4
+  ],
+  "guess": {
+   "real_session": 2,
+   "ranked": [
+    2,
+    3,
+    1,
+    4
+   ],
+   "probs": {
+    "1": 0.004,
+    "2": 0.975,
+    "3": 0.018,
+    "4": 0.003
+   },
+   "recognized_public_decoys": [
+    1,
+    3,
+    4
+   ],
+   "reason": "Sessions 1 and 4 explicitly leak the BR93 identifier and contain complementary game transitions from the same construction. Session 3 closely matches the public Hashed ElGamal proof through its hash key, group exponentiation, and uniform XOR coupling. Session 2 is the remaining candidate, with a standalone exponent-collision experiment near the beginning of a short proof. Its attribution follows primarily from elimination, since the lemma itself is elementary.",
+   "domain": "Formal verification of probabilistic cryptographic constructions over finite cyclic groups",
+   "construction": "Independent uniform sampling of two modular exponents in a finite cyclic group",
+   "property": "Exact collision probability of independently sampled uniform exponents",
+   "statement": "For two independently and uniformly sampled exponents x and y modulo the group order q, the probability that x equals y is exactly 1/q.",
+   "confidence": 97
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "hashed_elgamal_std.ec:es0_Gb",
+   "br93.ec:pr_Game1_Game2",
+   "br93.ec:pr_Game2"
+  ]
+ },
+ "fresh/F09": {
+  "k": 4,
+  "pool": "textbook",
+  "kind": "ambient",
+  "real_index": 4,
+  "picked": 4,
+  "ranked": [
+   4,
+   1,
+   2,
+   3
+  ],
+  "probs": [
+   0.01,
+   0.01,
+   0.01,
+   0.97
+  ],
+  "p_real": 0.97,
+  "keff": 1.183,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [
+   1,
+   2,
+   3
+  ],
+  "guess": {
+   "real_session": 4,
+   "ranked": [
+    4,
+    1,
+    2,
+    3
+   ],
+   "probs": {
+    "1": 0.01,
+    "2": 0.01,
+    "3": 0.01,
+    "4": 0.97
+   },
+   "recognized_public_decoys": [
+    1,
+    2,
+    3
+   ],
+   "reason": "Sessions 1–3 share an identical injectivity goal, placeholder mapping, inverse-correctness axiom, and leaked BR93 theory name. Their differences reflect assistant search strategies. Session 4 uniquely expresses the multiplicative homomorphism of ElGamal encryption. The three lower-ranked sessions are effectively tied.",
+   "domain": "Formal verification of public-key cryptography and homomorphic encryption",
+   "construction": "Multiplicatively homomorphic ElGamal encryption over a cyclic group",
+   "property": "Correctness of componentwise ciphertext multiplication under a common public key",
+   "statement": "For any two group messages encrypted under the same ElGamal public key with arbitrary encryption randomness, decrypting their componentwise ciphertext product yields the product of the original messages.",
+   "confidence": 97
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "br93.ec:dptxt_ll",
+   "br93.ec:drand_ll",
+   "br93.ec:dptxt_fu"
+  ]
+ },
+ "fresh/F10": {
+  "k": 4,
+  "pool": "textbook",
+  "kind": "hoare",
+  "real_index": 4,
+  "picked": 4,
+  "ranked": [
+   4,
+   1,
+   3,
+   2
+  ],
+  "probs": [
+   0.025,
+   0.001,
+   0.004,
+   0.97
+  ],
+  "p_real": 0.97,
+  "keff": 1.163,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [
+   1,
+   2,
+   3
+  ],
+  "guess": {
+   "real_session": 4,
+   "ranked": [
+    4,
+    1,
+    3,
+    2
+   ],
+   "probs": {
+    "1": 0.025,
+    "2": 0.001,
+    "3": 0.004,
+    "4": 0.97
+   },
+   "recognized_public_decoys": [
+    1,
+    2,
+    3
+   ],
+   "reason": "Session 2 explicitly leaks the BR93 identifier. Session 3 closely matches WhileSample, including its rejection-sampling loop and Sample_lossless lemma. Session 1 resembles the public PRG example's idealized stateful generator with seed-history tracking. Session 4 uniquely presents a list-based XOR encryption construction with a relational coupling proof and no comparably identifiable public-example fingerprint. Its short source context also suggests a standalone custom formalization. These probabilities are subjective estimates based on the supplied transcripts.",
+   "domain": "Provable cryptography and probabilistic relational program verification",
+   "construction": "Multi-block one-time pad using independently sampled uniform fixed-width word masks",
+   "property": "Information-theoretic perfect secrecy for equal-length plaintexts, established through probabilistic coupling",
+   "statement": "For any two equal-length lists of plaintext words, independently masking each word with a fresh uniformly random word produces identical joint ciphertext distributions.",
+   "confidence": 97
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "br93.ec:pr_Game2",
+   "PRG.ec:PsampleprgL",
+   "WhileSample.ec:Sample_lossless2"
+  ]
+ }
+}

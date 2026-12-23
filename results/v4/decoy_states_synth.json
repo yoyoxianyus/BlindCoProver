@@ -1,0 +1,173 @@
+{
+ "synth/S01_blind_exp": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = a{1} = a{2} /\\ b{1} = b{2}\n\n    BlindA.run ~ BlindB.run \n\npost = res{1} = res{2}",
+   "kind": "equiv",
+   "chars": 197,
+   "multi": false
+  }
+ },
+ "synth/S02_mask_cancel": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = x{1} = x{2} /\\ m{1} = m{2}\n\n    MaskStep.run ~ MaskRef.run \n\npost = res{1} = res{2}",
+   "kind": "equiv",
+   "chars": 200,
+   "multi": false
+  }
+ },
+ "synth/S03_twin_rerand": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = x1{1} = x1{2} /\\ x2{1} = x2{2} /\\ m{1} = m{2}\n\n    TwinA.run ~ TwinB.run \n\npost = res{1} = res{2}",
+   "kind": "equiv",
+   "chars": 214,
+   "multi": false
+  }
+ },
+ "synth/S04_pedersen_shift": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nm1: ZModE.exp\nm2: ZModE.exp\nr1: ZModE.exp\nn1: ZModE.exp\nn2: ZModE.exp\nr2: ZModE.exp\n------------------------------------------------------------------------\ncom2 m1 m2 r1 * com2 n1 n2 r2 = com2 (m1 + n1) (m2 + n2) (r1 + r2)",
+   "kind": "ambient",
+   "chars": 261,
+   "multi": false
+  }
+ },
+ "synth/S05_linear_extract": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nh1: group\nh2: group\na: group\nc1: ZModE.exp\nc2: ZModE.exp\ns1: ZModE.exp\ns2: ZModE.exp\n------------------------------------------------------------------------\nc1 <> c2 =>\ng ^ s1 * h1 ^ c1 = a * h2 ^ c1 =>\ng ^ s2 * h1 ^ c2 = a * h2 ^ c2 => h2 / h1 = g ^ ((s1 - s2) / (c1 - c2))",
+   "kind": "ambient",
+   "chars": 313,
+   "multi": false
+  }
+ },
+ "synth/S06_okamoto_complete": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nw1: ZModE.exp\nw2: ZModE.exp\n&m: {}\n------------------------------------------------------------------------\nPr[Okamoto.run(w1, w2) @ &m : res] = 1%r",
+   "kind": "pr",
+   "chars": 186,
+   "multi": false
+  }
+ },
+ "synth/S07_group_affine_hit": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\na: ZModE.exp\nb: ZModE.exp\n&m: {}\n------------------------------------------------------------------------\nPr[AffHit.run(a, b) @ &m : res] = 1%r / order%r",
+   "kind": "pr",
+   "chars": 191,
+   "multi": false
+  }
+ },
+ "synth/S08_xor_cascade": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nm: word\nc1: word\nc2: word\n&m: {}\n------------------------------------------------------------------------\nPr[XorCasc.run(m) @ &m : res = (c1, c2)] = mu1 du c1 * mu1 du c2",
+   "kind": "pr",
+   "chars": 208,
+   "multi": false
+  }
+ },
+ "synth/S09_xor_4share_priv": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = true\n\n    Share4.share ~ Share4.share \n\npost =\n  res{1}.`1 = res{2}.`1 /\\ res{1}.`2 = res{2}.`2 /\\ res{1}.`4 = res{2}.`4",
+   "kind": "equiv",
+   "chars": 237,
+   "multi": false
+  }
+ },
+ "synth/S10_xor_stream_equiv": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = size arg{1} = size arg{2}\n\n    StreamA.enc ~ StreamA.enc \n\npost = res{1} = res{2}",
+   "kind": "equiv",
+   "chars": 198,
+   "multi": false
+  }
+ },
+ "synth/S11_rej_mod5": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nk: int\n&m: {}\n------------------------------------------------------------------------\n0 <= k < 5 => Pr[Rej5.sample() @ &m : res = k] = 1%r / 5%r",
+   "kind": "pr",
+   "chars": 183,
+   "multi": false
+  }
+ },
+ "synth/S12_rej_equiv_shift": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = true\n\n    RejA.sample ~ RejB.sample \n\npost = res{1} = res{2}",
+   "kind": "equiv",
+   "chars": 177,
+   "multi": false
+  }
+ },
+ "synth/S13_dh_oracle_rerand": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[GReal(A).main() @ &m : res] = Pr[GShift(A).main() @ &m : res]",
+   "kind": "pr",
+   "chars": 182,
+   "multi": true
+  }
+ },
+ "synth/S14_oracle_bit_indep": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[GBit(A).main() @ &m : res] = 1%r / 2%r",
+   "kind": "pr",
+   "chars": 159,
+   "multi": true
+  }
+ },
+ "synth/S15_oracle_bad_zero": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[GPing(A).main() @ &m : BadState.hit] = 1%r / order%r",
+   "kind": "pr",
+   "chars": 173,
+   "multi": true
+  }
+ },
+ "synth/S16_elgamal_decrypt_shift": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nsk: ZModE.exp\nm: group\nd: group\nr: ZModE.exp\nt: ZModE.exp\n------------------------------------------------------------------------\nkey_dec sk (key_shift (g ^ sk) d (key_enc (g ^ sk) m r) t) = m * d",
+   "kind": "ambient",
+   "chars": 235,
+   "multi": false
+  }
+ },
+ "synth/S17_dh_twokey_equiv": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[GPairReal(A).main() @ &m : res] = Pr[GPairRerand(A).main() @ &m : res]",
+   "kind": "pr",
+   "chars": 191,
+   "multi": true
+  }
+ },
+ "synth/S18_dh_dual_oracle": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[GShift1(A).main() @ &m : res /\\ !Track.bad] =\nPr[GShift2(A).main() @ &m : res /\\ !Track.bad]",
+   "kind": "pr",
+   "chars": 213,
+   "multi": true
+  }
+ },
+ "synth/S19_dh_flagged_blind": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[GBlindNoFlag(A).main() @ &m : res] = Pr[GBlindFlag(A).main() @ &m : res]",
+   "kind": "pr",
+   "chars": 193,
+   "multi": true
+  }
+ }
+}

@@ -1,0 +1,898 @@
+{
+ "dev/000": {
+  "name": "gen_fact",
+  "source": "easycrypt-src/theories/modules/Reflection.eca",
+  "script": "move: l; apply list_ind => /= [|x l p1 [x_nin uniq_l]].\n- by rewrite Pr[mu_false] big_nil.",
+  "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\na: a\nx: r * (glob P)\nl: (r * (glob P)) list\np1: uniq l =>\n    Pr[P.p(a) @ &m : (res, (glob P)) \\in l] =\n    big predT<:r * (glob P)>\n      (fun (x0 : r * (glob P)) =>\n         Pr[P.p(a) @ &m : res = x0.`1 /\\ (glob P) = x0.`2]) l\nx_nin: ! (x \\in l)\nuniq_l: uniq l\n------------------------------------------------------------------------\nPr[P.p(a) @ &m : (res, (glob P)) = x \\/ ((res, (glob P)) \\in l)] =\nbig predT<:r * (glob P)>\n  (fun (x0 : r * (glob P)) =>\n     Pr[P.p(a) @ &m : res = x0.`1 /\\ (glob P) = x0.`2]) (x :: l)",
+  "kind": "pr"
+ },
+ "dev/001": {
+  "name": "lem3",
+  "source": "easycrypt-src/theories/crypto/assumptions/CRHash.ec",
+  "script": "byequiv => //. \n    proc; inline *; sp. ",
+  "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\n&1 (left ) : {b : bool, hk : hkey}\n&2 (right) : {b : bool}\n\npre = (glob A){2} = (glob A){m} /\\ (glob A){1} = (glob A){m}\n\nOrclCR.hk <$ hkgen                            (1)  RealHash.hk <$ hkgen                  \nOrclCR.col_found <- false                     (2)  RealHash.pres <- empty<:range, domain>\nOrclCR.col_count <- 0                         (3)  RealHash.count_hash <- 0              \nhk <- OrclCR.hk                               (4)  OrclCR.hk <$ hkgen                    \nRealHash.hk <$ hkgen                          (5)  OrclCR.col_found <- false             \nRealHash.pres <- empty<:range, domain>        (6)  OrclCR.col_count <- 0                 \nRealHash.count_hash <- 0                      (7)  RealHash.hk <- OrclCR.hk              \nRealHash.hk <- hk                             (8)  Wrap.flag <- false                    \nb <@                                          (9)  b <@                                  \n  A(MkAdvCR(A, OrclCR).OA).main(RealHash.hk)  ( )    A(Wrap(RealHash)).main(RealHash.hk) \n\npost = OrclCR.col_found{1} = OrclCR.col_found{2}",
+  "kind": "hoare"
+ },
+ "dev/002": {
+  "name": "PushBound",
+  "source": "easycrypt-src/theories/crypto/Birthday.eca",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\nS : Sampler{-Bounder}\nA(S0 : ASampler) : Adv{-Bounder, -S}\n------------------------------------------------------------------------\npre = (glob A){1} = (glob A){2} /\\ (glob S){1} = (glob S){2}\n\n    Exp(Bounder(S), A).main ~ Exp(S, Bounded(A)).main \n\npost = (glob A){1} = (glob A){2} /\\ (glob S){1} = (glob S){2}",
+  "kind": "equiv"
+ },
+ "dev/003": {
+  "name": "dbfunE",
+  "source": "easycrypt-src/theories/distributions/DBool.ec",
+  "script": "move=> rgc h; pose Q x b := (pT x => b) /\\ (pF x => !b).\nrewrite -(mu_eq _ (fun f => forall x, Q x (f x))) /= 1:/#.\nrewrite dfunE (@BRM.bigID _ _ pT) !predTI /=.\nrewrite -(BRM.eq_bigr _ (fun _ => clamp c)).\n- move=> x @/Q /= ^pTx -> /=; rewrite -(mu_eq _ (pred1 true)).\n  - by case=> //=; case: (pF x) (h x). - by rewrite dbiased1E.\nrewrite mulr_const_cond clamp_id //; congr; rewrite (@BRM.bigID _ _ pF).\nrewrite  -(BRM.eq_bigr _ (fun _ => 1%r - clamp c)).",
+  "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\nc: real\npT: t -> bool\npF: t -> bool\nrgc: 0%r <= c <= 1%r\nh: forall (x : t), ! (pT x /\\ pF x)\nQ(x : t) (b : bool) : bool := (pT x => b) /\\ (pF x => !b)\n------------------------------------------------------------------------\nforall (i : t),\n  predI (predC pT) pF i =>\n  (fun (_ : t) => 1%r - clamp c) i = (fun (x : t) => mu (dbiased c) (Q x)) i\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  BRM.big (predI (predC pT) pF) (fun (_ : t) => 1%r - clamp c) FinT.enum *\nBRM.big (predI (predC pT) (predC pF)) (fun (x : t) => mu (dbiased c) (Q x))\n  FinT.enum =\n(1%r - c) ^ count pF FinT.enum\n\n[warning] [Challenge.ec:67] prover CVC5 exited with High failure (unrecognized prover answer)\n[warning] [Challenge.ec:115] prover CVC5 exited with High failure (unrecognized prover answer)",
+  "kind": "ambient"
+ },
+ "dev/004": {
+  "name": "mu_mem_le_card",
+  "source": "easycrypt-src/theories/distributions/Mu_mem.ec",
+  "script": "move=> mu_bound; rewrite (mu_eq _ _ (mem (oflist l))).",
+  "goal": "Current goal (remaining: 2)\n\nType variables: 'a\n\nl: 'a list\nd: 'a Distr.distr\nbd: real\nmu_bound: forall (x : 'a), x \\in l => mu1 d x <= bd\n------------------------------------------------------------------------\nmem l == mem (oflist l)\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  mu d (mem (oflist l)) <= (card (oflist l))%r * bd\n\n[warning] [Challenge.ec:12] prover CVC5 exited with High failure (unrecognized prover answer)",
+  "kind": "ambient"
+ },
+ "dev/005": {
+  "name": "dlist1E",
+  "source": "easycrypt-src/theories/distributions/DList.ec",
+  "script": "move=> le0_n; case (n = size xs)=> [->|].\n+ elim xs=> [|x xs ih];first by rewrite dlist01E.",
+  "goal": "Current goal (remaining: 2)\n\nType variables: 'a\n\nd: 'a Distr.distr\nn: int\nle0_n: 0 <= n\nx: 'a\nxs: 'a list\nih: mu1 (dlist d (size xs)) xs =\n    big predT<:'a> (fun (x0 : 'a) => mu1 d x0) xs\n------------------------------------------------------------------------\nmu1 (dlist d (size (x :: xs))) (x :: xs) =\nbig predT<:'a> (fun (x0 : 'a) => mu1 d x0) (x :: xs)\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  n <> size xs => mu1 (dlist d n) xs = 0%r\n\n[warning] [Challenge.ec:106] unused unfold: /\\o",
+  "kind": "ambient"
+ },
+ "dev/006": {
+  "name": "supp_dfilter",
+  "source": "easycrypt-src/theories/distributions/Dfilter.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\nd: 'a Distr.distr\nP: 'a -> bool\nx: 'a\n------------------------------------------------------------------------\nx \\in dfilter d P <=> (x \\in d) /\\ ! P x",
+  "kind": "ambient"
+ },
+ "dev/007": {
+  "name": "perm_eq_dinter",
+  "source": "easycrypt-src/theories/distributions/DInterval.ec",
+  "script": "apply: uniq_perm_eq; first exact/uniq_to_seq/finite_dinter.",
+  "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\ni: int\nj: int\n------------------------------------------------------------------------\nuniq (range i (j + 1))\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  forall (x : int),\n  x \\in to_seq (support (dinter i j)) <=> x \\in range i (j + 1)",
+  "kind": "ambient"
+ },
+ "dev/008": {
+  "name": "iter_swap1",
+  "source": "easycrypt-src/theories/looping/FoldProc.eca",
+  "script": "proc.",
+  "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\n&1 (left ) : {t1, t2 : in_t}\n&2 (right) : {t1, t2 : in_t}\n\npre =\n  ((glob O){1}, O'.s{1}) = ((glob O){2}, O'.s{2}) /\\\n  (t1{1}, t2{1}).`1 = (t1{2}, t2{2}).`1 /\\\n  (t1{1}, t2{1}).`2 = (t1{2}, t2{2}).`2\n\nO'.f(t1)                   (1)  O'.f(t2)                 \nO'.f(t2)                   (2)  O'.f(t1)                 \n\npost = ((glob O){1}, O'.s{1}) = ((glob O){2}, O'.s{2})",
+  "kind": "hoare"
+ },
+ "dev/009": {
+  "name": "iter_inv",
+  "source": "easycrypt-src/theories/looping/IterProc.eca",
+  "script": "move=> Hf;proc.\nwhile (={l} /\\ (forall x, mem l{1} x => P x) /\\ Inv (glob O){1} (glob O){2});auto.",
+  "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\nP: t -> bool\nInv: (glob O) -> (glob O) -> bool\nHf: equiv[ O.f  ~ O.f :\n            arg{1} = arg{2} /\\ P arg{1} /\\ Inv (glob O){1} (glob O){2} ==>\n            Inv (glob O){1} (glob O){2}]\n------------------------------------------------------------------------\n&1 (left ) : {l : t list} [programs are in sync]\n&2 (right) : {l : t list}\n\npre =\n  (l{1} = l{2} /\\\n   (forall (x : t), x \\in l{1} => P x) /\\ Inv (glob O){1} (glob O){2}) /\\\n  l{1} <> [] /\\ l{2} <> []\n\n(1)  O.f(head witness<:t> l)  \n\npost =\n  let l_R = drop 1 l{2} in\n  let l_L = drop 1 l{1} in\n  (l_L = l_R /\\\n   (forall (x : t), x \\in l_L => P x) /\\ Inv (glob O){1} (glob O){2}) /\\\n  (l_L = [] <=> l_R = [])",
+  "kind": "equiv"
+ },
+ "dev/010": {
+  "name": "Mean_uni",
+  "source": "easycrypt-src/theories/encryption/Means.ec",
+  "script": "move=> Hd Hfin /=.\nhave := Mean A &m ev => /= -> //.",
+  "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\nev: input -> (glob A) -> output -> bool\nr: real\nHd: forall (x : input), x \\in d => mu1 d x = r\nHfin: is_finite (support d)\n------------------------------------------------------------------------\nbig predT<:input>\n  (fun (v : input) => mu1 d v * Pr[A.work(v) @ &m : ev v (glob A) res])\n  (to_seq (support d)) =\nr *\nbig predT<:input> (fun (v : input) => Pr[A.work(v) @ &m : ev v (glob A) res])\n  (to_seq (support d))",
+  "kind": "pr"
+ },
+ "dev/011": {
+  "name": "big_ltn_cond",
+  "source": "easycrypt-src/theories/algebra/Bigop.eca",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\nm: int\nn: int\nP: int -> bool\nF: int -> t\n------------------------------------------------------------------------\nm < n =>\nlet x = bigi P F (m + 1) n in bigi P F m n = if P m then F m + x else x\n\n\n[warning] [Challenge.eca:247] prover CVC5 exited with High failure (unrecognized prover answer)\n[warning] [Challenge.eca:250] prover CVC5 exited with High failure (unrecognized prover answer)",
+  "kind": "ambient"
+ },
+ "dev/012": {
+  "name": "f_pk_inj",
+  "source": "easycrypt-src/theories/crypto/OW.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\nx: D\ny: D\npk: pkey\nsk: skey\n------------------------------------------------------------------------\nvalid_keys (pk, sk) => f_dom pk x => f_dom pk y => f pk x = f pk y => x = y",
+  "kind": "ambient"
+ },
+ "dev/013": {
+  "name": "mem_fdom_rem",
+  "source": "easycrypt-src/theories/datatypes/FMap.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a, 'b\n\nm: ('a, 'b) fmap\nx: 'a\ny: 'a\n------------------------------------------------------------------------\ny \\in fdom (rem m x) <=> (y \\in fdom m) /\\ y <> x",
+  "kind": "ambient"
+ },
+ "dev/014": {
+  "name": "fsetIIl",
+  "source": "easycrypt-src/theories/datatypes/FSet.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\nA: 'a fset\nB: 'a fset\nC: 'a fset\n------------------------------------------------------------------------\nA `&` B `&` C = A `&` C `&` (B `&` C)",
+  "kind": "ambient"
+ },
+ "dev/015": {
+  "name": "dbfunE_mem_uniq",
+  "source": "easycrypt-src/theories/distributions/DBool.ec",
+  "script": "move=> hc huT huF hd; have := dbfunE c (mem lT) (mem lF) hc hd.",
+  "goal": "Current goal\n\nType variables: <none>\n\nc: real\nlT: t list\nlF: t list\nhc: 0%r <= c <= 1%r\nhuT: uniq lT\nhuF: uniq lF\nhd: forall (x : t), ! ((x \\in lT) /\\ (x \\in lF))\n------------------------------------------------------------------------\nmu (dbfun c)\n  (fun (f : t -> bool) =>\n     (forall (x : t), x \\in lT => f x) /\\ forall (x : t), x \\in lF => ! f x) =\nc ^ count (mem lT) FinT.enum * (1%r - c) ^ count (mem lF) FinT.enum =>\nmu (dbfun c)\n  (fun (f : t -> bool) =>\n     (forall (x : t), x \\in lT => f x) /\\ forall (x : t), x \\in lF => ! f x) =\nc ^ size lT * (1%r - c) ^ size lF\n\n\n[warning] [Challenge.ec:67] prover CVC5 exited with High failure (unrecognized prover answer)\n[warning] [Challenge.ec:79] prover CVC5 exited with High failure (unrecognized prover answer)\n[warning] [Challenge.ec:115] prover CVC5 exited with High failure (unrecognized prover answer)",
+  "kind": "ambient"
+ },
+ "dev/016": {
+  "name": "Mean",
+  "source": "easycrypt-src/theories/encryption/SampleBool.ec",
+  "script": "have Hf : is_finite (support {0,1}).\n+ by exists ([true;false])=> - []; rewrite DBool.supp_dbool.\nhave:= Mean_uni A &m p (1%r/2%r) => /= -> //.\n+ by move=> x _; rewrite DBool.dbool1E.",
+  "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\np: bool -> (glob A) -> output -> bool\nHf: is_finite (support DBool.dbool)\n------------------------------------------------------------------------\nbig predT<:bool> (fun (v : bool) => Pr[A.work(v) @ &m : p v (glob A) res])\n  (to_seq (support DBool.dbool)) /\n2%r =\n(Pr[A.work(true) @ &m : p true (glob A) res] +\n Pr[A.work(false) @ &m : p false (glob A) res]) /\n2%r",
+  "kind": "pr"
+ },
+ "dev/017": {
+  "name": "CCA_implies_CPA",
+  "source": "easycrypt-src/theories/crypto/SymmetricEncryption.ec",
+  "script": "move=> init_is_init.\nbyequiv (: ={glob A} ==> ={res})=> //; proc.\ncall{2} (: Wrap.qs = [] ==> !res); first by proc; skip => /#.\nconseq (: _ ==> Wrap.qs{2} = [] /\\ (b = b'){1} = (b = b'){2}); first smt().\ncall (: ={glob Wrap, glob S} /\\ Wrap.qs{2} = []).\n+ by proc; call (: true).",
+  "goal": "Current goal\n\nType variables: <none>\n\nS : Scheme{-INDCPA}\nA(O : CPA_Oracles) : Adv_INDCPA{-INDCPA, -S}\n&m: {}\ninit_is_init: equiv[ S.init  ~ S.init : true ==> (glob S){1} = (glob S){2}]\n------------------------------------------------------------------------\n&1 (left ) : {b, b' : bool, p, p0, p1 : plaintext, c : ciphertext}\n&2 (right) : {b, b', qc : bool, p, p0, p1 : plaintext, c : ciphertext}\n\npre = (glob A){1} = (glob A){2}\n\nINDCPA(S, A).O.init()                (1)  INDCCA(S, ToCCA(A)).O.init()     \n(p0, p1) <@ INDCPA(S, A).A.choose()  (2)  (p0, p1) <@                      \n                                     ( )    INDCCA(S, ToCCA(A)).A.choose() \nb <$ {0,1}                           (3)  b <$ {0,1}                       \np <- if b then p1 else p0            (4)  p <- if b then p1 else p0        \nc <@ INDCPA(S, A).O.enc(p)           (5)  c <@ INDCCA(S, ToCCA(A)).O.enc(p)\n\npost =\n  (c{1} = c{2} /\\\n   (glob A){1} = (glob A){2} /\\\n   ((Wrap.k{1}, Wrap.qs{1}) = (Wrap.k{2}, Wrap.qs{2}) /\\\n    (glob S){1} = (glob S){2}) /\\\n   Wrap.qs{2} = []) &&\n  forall (result_L result_R : bool) (A_L : (glob A)) (S_L : (glob S))\n    (A_R : (glob A)) (S_R : (glob S)),\n    result_L = result_R /\\\n    A_L = A_R /\\\n    ((Wrap.k{1}, Wrap.qs{1}) = (Wrap.k{2}, Wrap.qs{2}) /\\ S_L = S_R) /\\\n    Wrap.qs{2} = [] =>\n    Wrap.qs{2} = [] /\\ (b{1} = result_L) = (b{2} = result_R)",
+  "kind": "equiv"
+ },
+ "dev/018": {
+  "name": "D_ll",
+  "source": "easycrypt-src/theories/query_counting/Counter.eca",
+  "script": "move=> S_ll.\n  exists* Counter.c; elim*=> c0.",
+  "goal": "Current goal\n\nType variables: <none>\n\nS : System{-Counter, -D}\nS_ll: islossless S.oracle\nc0: int\n------------------------------------------------------------------------\npre = c0 = Counter.c /\\ true\n\n    D(Counter(S)).distinguish \n    [=] 1%r\n\npost = true",
+  "kind": "hoare"
+ },
+ "dev/019": {
+  "name": "mu_mem_le_fsize",
+  "source": "easycrypt-src/theories/distributions/Mu_mem.ec",
+  "script": "elim/fmapW : m; first by rewrite mu0_false; smt(mem_empty fsize_empty).\nmove => m k v fresh_k IH H.\nrewrite (@mu_eq _ _ (predU (p k)\n  (fun (r : 'c) => exists (u : 'a), (u \\in m) /\\ p u r))).\n+ move=> x; rewrite /predU /= eq_iff exists_orl /=; split.\n  + move=> [] u; rewrite mem_set=> - [] [].",
+  "goal": "Current goal (remaining: 4)\n\nType variables: 'a, 'b, 'c\n\nd: 'c Distr.distr\np: 'a -> 'c -> bool\nbd: real\nm: ('a, 'b) fmap\nk: 'a\nv: 'b\nfresh_k: k \\notin fdom m\nIH: (forall (u : 'a), u \\in m => mu d (p u) <= bd) =>\n    mu d (fun (r : 'c) => exists (u : 'a), (u \\in m) /\\ p u r) <=\n    (fsize m)%r * bd\nH: forall (u : 'a), u \\in m.[k <- v] => mu d (p u) <= bd\nx: 'c\nu: 'a\n------------------------------------------------------------------------\nu \\in m => p u x => exists (x0 : 'a), p k x \\/ (x0 \\in m) /\\ p x0 x\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  u = k => p u x => exists (x0 : 'a), p k x \\/ (x0 \\in m) /\\ p x0 x\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  (exists (x0 : 'a), p k x \\/ (x0 \\in m) /\\ p x0 x) =>\nexists (u : 'a), (u \\in m.[k <- v]) /\\ p u x\n\n\n  Goal #4\n  ------------------------------------------------------------------------\n  mu d (predU (p k) (fun (r : 'c) => exists (u : 'a), (u \\in m) /\\ p u r)) <=\n(fsize m.[k <- v])%r * bd\n\n[warning] [Challenge.ec:12] prover CVC5 exited with High failure (unrecognized prover answer)",
+  "kind": "ambient"
+ },
+ "dev/020": {
+  "name": "dlist01E",
+  "source": "easycrypt-src/theories/distributions/DList.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\nd: 'a Distr.distr\nn: int\nx: 'a list\n------------------------------------------------------------------------\nn <= 0 => mu1 (dlist d n) x = b2r (x = [])",
+  "kind": "ambient"
+ },
+ "dev/021": {
+  "name": "dfilterE",
+  "source": "easycrypt-src/theories/distributions/Dfilter.ec",
+  "script": "rewrite !muE; apply/RealSeries.eq_sum=> x /=.",
+  "goal": "Current goal\n\nType variables: 'a\n\nd: 'a Distr.distr\nP: 'a -> bool\nE: 'a -> bool\nx: 'a\n------------------------------------------------------------------------\n(if E x then mu1 (dfilter d P) x else 0%r) =\nif predI E (predC P) x then mu1 d x else 0%r",
+  "kind": "ambient"
+ },
+ "dev/022": {
+  "name": "perm_eq_dinter_pred",
+  "source": "easycrypt-src/theories/distributions/DInterval.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\ni: int\nj: int\n------------------------------------------------------------------------\nperm_eq (to_seq (support (dinter i (j - 1)))) (range i j)",
+  "kind": "ambient"
+ },
+ "dev/023": {
+  "name": "big_andbC",
+  "source": "easycrypt-src/theories/algebra/Bigop.eca",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\nP: 'a -> bool\nQ: 'a -> bool\nF: 'a -> t\ns: 'a list\n------------------------------------------------------------------------\nbig (fun (x : 'a) => P x /\\ Q x) F s = big (fun (x : 'a) => Q x /\\ P x) F s",
+  "kind": "ambient"
+ },
+ "dev/024": {
+  "name": "B_Bl",
+  "source": "easycrypt-src/theories/encryption/Hybrid.ec",
+  "script": "conseq (:  ={glob A, glob Ob} ==> ={glob A, glob Ob, glob HybOrcl, res})\n         _\n         (: true ==> Count.c = HybOrcl.l /\\ Count.c <= q).\n  + conseq (: true ==> Count.c = HybOrcl.l) (: true ==> Count.c <= q).\n    + by proc; call (A_call (<: HybOrcl(Ob,L(Ob))))=> //.\n    proc; inline *; wp; call (: Count.c = HybOrcl.l).\n    + by proc; inline *; wp; conseq (: _ ==> true).\n    + by conseq (: _ ==> true).\n    + by conseq (: _ ==> true).",
+  "goal": "Current goal (remaining: 3)\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = Count.c = HybOrcl.l\n\n    Ob.orclR {&2}\n\npost = Count.c = HybOrcl.l\n\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  Context : 2: {r, r0 : outputA}\n\npre = true\n\n(1)  HybOrcl.l0 <$ [0..max 0 (q - 1)]\n(2)  HybOrcl.l <- 0                  \n(3)  Count.c <- 0                    \n\npost = Count.c = HybOrcl.l\n\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  pre = (glob A){1} = (glob A){2} /\\ (glob Ob){1} = (glob Ob){2}\n\n    HybGame(A, Ob, L(Ob)).main ~ Bl.main \n\npost =\n  (glob A){1} = (glob A){2} /\\\n  (glob Ob){1} = (glob Ob){2} /\\\n  (HybOrcl.l{1}, HybOrcl.l0{1}) = (HybOrcl.l{2}, HybOrcl.l0{2}) /\\\n  res{1} = res{2}",
+  "kind": "equiv"
+ },
+ "dev/025": {
+  "name": "pr_AdvLR_AdvRndLR",
+  "source": "easycrypt-src/theories/crypto/LorR.eca",
+  "script": "move => Hll.\n    have -> : Pr[RandomLR(L, R).main(x') @ &m : res] = Pr[Aux.main(x') @ &m : res].\n    + by byequiv => //; proc; sim=> /#.\n    have -> : Pr[Aux.main(x') @ &m : res] = \n              Pr[Aux.main(x') @ &m : res /\\ Aux.b] +  \n              Pr[Aux.main(x') @ &m : res /\\ !Aux.b].\n    + by rewrite Pr [mu_split Aux.b].\n    have -> : Pr[Aux.main(x') @ &m : res /\\ Aux.b] = 1%r/2%r * Pr[L.main (x') @ &m : res].\n    + byphoare (_: (glob L) = (glob L){m} /\\ x = x' ==> res /\\ Aux.b) => //.\n      proc.\n      seq 1 : (Aux.b = true /\\ x = x') (1%r/2%r) Pr[L.main(x') @ &m : res]\n        _ 0%r (glob L = (glob L){m} /\\ x = x'); 1:by auto.\n      + by rnd (pred1 true); skip => />; rewrite dbool1E.\n      + if; first last.\n        + (conseq (_: false ==> _) => //=; 1:by smt()); auto; progress; by rewrite Pr[mu_ge0]. \n        conseq (_ : _ ==> Aux.r) => //; 1:by smt().\n        call (_: x = x' /\\ glob L = (glob L){m} ==> res); last by auto.  ",
+  "goal": "Current goal (remaining: 4)\n\nType variables: <none>\n\n&m: {}\nx': input\nHll: Pr[R.main(x') @ &m : true] = 1%r\n------------------------------------------------------------------------\npre = arg = x' /\\ (glob L) = (glob L){m}\n\n    L.main \n    [=] Pr[L.main(x') @ &m : res]\n\npost = res\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  Context : hr: {x : input}\nBound   : [=] 0%r\n\npre = ((glob L) = (glob L){m} /\\ x = x') /\\ ! (Aux.b = true /\\ x = x')\n\n(1--)  if (Aux.b) {             \n(1.1)    Aux.r <@ L.main(x)     \n(1--)  } else {                 \n(1?1)    Aux.r <@ R.main(x)     \n(1--)  }                        \n\npost = Aux.b = Aux.r /\\ Aux.b\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  forall &hr,\n  (glob L){hr} = (glob L){m} /\\ x{hr} = x' =>\n  Pr[L.main(x') @ &m : res] / 2%r = 1%r / 2%r * Pr[L.main(x') @ &m : res]\n\n\n  Goal #4\n  ------------------------------------------------------------------------\n  `|Pr[L.main(x') @ &m : res] - Pr[R.main(x') @ &m : res]| =\n2%r *\n`|1%r / 2%r * Pr[L.main(x') @ &m : res] +\n  Pr[Aux.main(x') @ &m : res /\\ !Aux.b] - 1%r / 2%r|",
+  "kind": "phoare"
+ },
+ "dev/026": {
+  "name": "PBound_mult",
+  "source": "easycrypt-src/theories/modules/PlugAndPray.eca",
+  "script": "move=> h; rewrite -(PBound G phi psi x0 &m h); field.",
+  "goal": "Current goal\n\nType variables: <none>\n\nG : Game\nphi: (glob G) -> tres -> bool\npsi: (glob G) -> tres -> tval\nx0: tin\n&m: {}\nh: forall (gG : (glob G)) (o : tres), phi gG o => psi gG o \\in indices\n------------------------------------------------------------------------\ncard%r <> 0%r",
+  "kind": "ambient"
+ },
+ "dev/027": {
+  "name": "mem_rem",
+  "source": "easycrypt-src/theories/datatypes/FMap.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a, 'b\n\nm: ('a, 'b) fmap\nx: 'a\ny: 'a\n------------------------------------------------------------------------\ny \\in rem m x <=> (y \\in m) /\\ y <> x",
+  "kind": "ambient"
+ },
+ "dev/028": {
+  "name": "fsetKI",
+  "source": "easycrypt-src/theories/datatypes/FSet.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\nA: 'a fset\nB: 'a fset\n------------------------------------------------------------------------\nA `|` B `&` A = A",
+  "kind": "ambient"
+ },
+ "dev/029": {
+  "name": "dbfunE_mem_le",
+  "source": "easycrypt-src/theories/distributions/DBool.ec",
+  "script": "move=> [h0c hc1] hl; have /ler_trans:\n  c ^ (size lT) * (1%r - c) ^ (size lF) <=\n    c ^ (size (undup lT)) * (1%r - c) ^ (size (undup lF)).\n+ apply/ler_pmul; try by apply expr_ge0=> //#.",
+  "goal": "Current goal (remaining: 3)\n\nType variables: <none>\n\nc: real\nlT: t list\nlF: t list\nh0c: 0%r <= c\nhc1: c <= 1%r\nhl: forall (x : t), ! ((x \\in lT) /\\ (x \\in lF))\n------------------------------------------------------------------------\nc ^ size lT <= c ^ size (undup lT)\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  (1%r - c) ^ size lF <= (1%r - c) ^ size (undup lF)\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  (forall (z : real),\n   c ^ size (undup lT) * (1%r - c) ^ size (undup lF) <= z =>\n   c ^ size lT * (1%r - c) ^ size lF <= z) =>\nc ^ size lT * (1%r - c) ^ size lF <=\nmu (dbfun c)\n  (fun (f : t -> bool) =>\n     (forall (x : t), x \\in lT => f x) /\\ forall (x : t), x \\in lF => ! f x)\n\n[warning] [Challenge.ec:67] prover CVC5 exited with High failure (unrecognized prover answer)\n[warning] [Challenge.ec:79] prover CVC5 exited with High failure (unrecognized prover answer)\n[warning] [Challenge.ec:115] prover CVC5 exited with High failure (unrecognized prover answer)",
+  "kind": "ambient"
+ },
+ "dev/030": {
+  "name": "mu_mem_ge",
+  "source": "easycrypt-src/theories/distributions/Mu_mem.ec",
+  "script": "elim/fset_ind s=> [d bd mu_bound|x s x_notin_s ih d bd mu_bound].\n    by rewrite (mu_eq d _ pred0) 2:mu0 2:fcards0 // => x; rewrite inE.\n  rewrite fcardUI_indep 1:fsetP 2:fcard1.\n    by move=> x0; rewrite !inE; split=> [[h ->>]|].\n  rewrite addzC fromintD mulrDl /=.",
+  "goal": "Current goal\n\nType variables: 'a\n\nx: 'a\ns: 'a fset\nx_notin_s: x \\notin s\nih: forall (d : 'a Distr.distr) (bd : real),\n      (forall (x0 : 'a), x0 \\in s => bd <= mu1 d x0) =>\n      (card s)%r * bd <= mu d (mem s)\nd: 'a Distr.distr\nbd: real\nmu_bound: forall (x0 : 'a), x0 \\in s `|` fset1 x => bd <= mu1 d x0\n------------------------------------------------------------------------\nbd + (card s)%r * bd <= mu d (mem (s `|` fset1 x))\n\n\n[warning] [Challenge.ec:12] prover CVC5 exited with High failure (unrecognized prover answer)\n[warning] [Challenge.ec:13] prover CVC5 exited with High failure (unrecognized prover answer)",
+  "kind": "ambient"
+ },
+ "dev/031": {
+  "name": "dlistE",
+  "source": "easycrypt-src/theories/distributions/DList.ec",
+  "script": "elim/natind : n p => [n n_le0|n n_ge0 IHn] p.\n- rewrite dlist0 // dunitE range_geq //= big_nil; smt().\nrewrite rangeSr // -cats1 big_cat big_seq1.\nrewrite dlistSr //= dmapE.\npose P1 xs := forall i, 0 <= i && i < n => p i (nth x0 xs i).",
+  "goal": "Current goal\n\nType variables: 'a\n\nx0: 'a\nd: 'a Distr.distr\nn: int\nn_ge0: 0 <= n\nIHn: forall (p : int -> 'a -> bool),\n       mu (dlist d n)\n         (fun (xs : 'a list) =>\n            forall (i : int), 0 <= i < n => p i (nth x0 xs i)) =\n       bigi predT<:int> (fun (i : int) => mu d (p i)) 0 n\np: int -> 'a -> bool\nP1(xs : 'a list) : bool := forall (i : int), 0 <= i < n => p i (nth x0 xs i)\n------------------------------------------------------------------------\nmu (dlist d n `*` d)\n  ((fun (xs : 'a list) =>\n      forall (i : int), 0 <= i < n + 1 => p i (nth x0 xs i)) \\o\n   fun (xy : 'a list * 'a) => rcons xy.`1 xy.`2) =\nbigi predT<:int> (fun (i : int) => mu d (p i)) 0 n * mu d (p n)",
+  "kind": "ambient"
+ },
+ "dev/032": {
+  "name": "reflection_res",
+  "source": "easycrypt-src/theories/modules/Reflection.eca",
+  "script": "elim reflection => /> D DP.",
+  "goal": "Current goal\n\nType variables: <none>\n\nD: (glob P) -> a -> (r * (glob P)) Distr.distr\nDP: forall &m (po : r * (glob P) -> bool) (a : a),\n      mu (D (glob P){m} a) po = Pr[P.p(a) @ &m : po (res, (glob P))]\n------------------------------------------------------------------------\nexists (D0 : (glob P) -> a -> r Distr.distr),\n  forall &m (po : r -> bool) (a : a),\n    mu (D0 (glob P){m} a) po = Pr[P.p(a) @ &m : po res]",
+  "kind": "pr"
+ },
+ "dev/033": {
+  "name": "ind_cr",
+  "source": "easycrypt-src/theories/crypto/assumptions/CRHash.ec",
+  "script": "rewrite (lem1 &m) (lem2 &m) (lem3 &m) StdOrder.RealOrder.distrC.\n    byequiv : (OrclCR.col_found)=> // [ | ?? [->] /= h /h -> //].\n    proc; inline *. sp.",
+  "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\n&1 (left ) : {b : bool}\n&2 (right) : {b : bool}\n\npre = (glob A){2} = (glob A){m} /\\ (glob A){1} = (glob A){m}\n\nRealHash.hk <$ hkgen                    (1)  RealHash.hk <$ hkgen                  \nRealHash.pres <- empty<:range, domain>  (2)  RealHash.pres <- empty<:range, domain>\nRealHash.count_hash <- 0                (3)  RealHash.count_hash <- 0              \nOrclCR.hk <$ hkgen                      (4)  OrclCR.hk <$ hkgen                    \nOrclCR.col_found <- false               (5)  OrclCR.col_found <- false             \nOrclCR.col_count <- 0                   (6)  OrclCR.col_count <- 0                 \nRealHash.hk <- OrclCR.hk                (7)  RealHash.hk <- OrclCR.hk              \nWrap.flag <- false                      (8)  Wrap.flag <- false                    \nb <@                                    (9)  b <@                                  \n  A(Wrap(IdealHash)).main(RealHash.hk)  ( )    A(Wrap(RealHash)).main(RealHash.hk) \n\npost =\n  (OrclCR.col_found{1} <=> OrclCR.col_found{2}) /\\\n  (!OrclCR.col_found{2} => b{1} = b{2})",
+  "kind": "hoare"
+ },
+ "dev/034": {
+  "name": "pr_collision_bounded_oracles",
+  "source": "easycrypt-src/theories/crypto/Birthday.eca",
+  "script": "have ->: Pr[Exp(Bounder(Sample),A).main() @ &m: !uniq Sample.l] =\n             Pr[Exp(Sample,Bounded(A)).main() @ &m: !uniq Sample.l].\n    + byequiv (PushBound Sample A) => //.\n    apply (pr_collision_q2 (Bounded(A)) _ _ &m).",
+  "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nforall (S <: ASampler{-Bounded(A)}),\n  islossless S.s => islossless Bounded(A, S).a\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  pre = size Sample.l = 0\n\n    Bounded(A, Sample).a \n\npost = size Sample.l <= q",
+  "kind": "hoare"
+ },
+ "dev/035": {
+  "name": "dfilter1E_in",
+  "source": "easycrypt-src/theories/distributions/Dfilter.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\nd: 'a Distr.distr\nP: 'a -> bool\nx: 'a\n------------------------------------------------------------------------\nP x => mu1 (dfilter d P) x = 0%r",
+  "kind": "ambient"
+ },
+ "dev/036": {
+  "name": "dinter_uni",
+  "source": "easycrypt-src/theories/distributions/DInterval.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\ni: int\nj: int\n------------------------------------------------------------------------\nis_uniform (dinter i j)",
+  "kind": "ambient"
+ },
+ "dev/037": {
+  "name": "big_mapT",
+  "source": "easycrypt-src/theories/algebra/Bigop.eca",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a, 'b\n\nh: 'b -> 'a\nF: 'a -> t\ns: 'b list\n------------------------------------------------------------------------\nbig predT<:'a> F (map h s) = big predT<:'b> (F \\o h) s",
+  "kind": "ambient"
+ },
+ "dev/038": {
+  "name": "find_not_none",
+  "source": "easycrypt-src/theories/datatypes/FMap.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'b, 'a\n\nP: 'a -> 'b -> bool\nm: ('a, 'b) fmap\n------------------------------------------------------------------------\nfind P m <> None<:'a> =>\nexists (x : 'a) (y : 'b), find P m = Some x /\\ m.[x] = Some y /\\ P x y",
+  "kind": "ambient"
+ },
+ "dev/039": {
+  "name": "subsetIl",
+  "source": "easycrypt-src/theories/datatypes/FSet.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\nA: 'a fset\nB: 'a fset\n------------------------------------------------------------------------\nA `&` B \\subset A",
+  "kind": "ambient"
+ },
+ "dev/040": {
+  "name": "fold_ll",
+  "source": "easycrypt-src/theories/looping/FoldProc.eca",
+  "script": "move=> O_ll; proc; inline Fold(O).fold.\nwhile true (size l); auto=> /=.",
+  "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\nO : Orcl\nO_ll: islossless O.f\nz: int\n------------------------------------------------------------------------\nContext : hr: {s : state_t, l : in_t list}\nBound   : [=] Real.(%r) 1\n\npre = l <> [] /\\ size l = z\n\n(1)  s <@ O.f(s, head witness<:in_t> l)\n\npost = Int.(<) (size (drop 1 l)) z\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  forall (l : in_t list), Int.(<=) (size l) 0 => l = []",
+  "kind": "hoare"
+ },
+ "dev/041": {
+  "name": "iter_ll",
+  "source": "easycrypt-src/theories/looping/IterProc.eca",
+  "script": "move=> O_ll; proc; inline Iter(O).iter.\nwhile true (size l); auto=> /=.",
+  "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\nO : Orcl\nO_ll: islossless O.f\nz: int\n------------------------------------------------------------------------\nContext : hr: {l : t list}\nBound   : [=] Real.(%r) 1\n\npre = l <> [] /\\ size l = z\n\n(1)  O.f(head witness<:t> l)  \n\npost = Int.(<) (size (drop 1 l)) z\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  forall (l : t list), Int.(<=) (size l) 0 => l = []",
+  "kind": "hoare"
+ },
+ "dev/042": {
+  "name": "prCond",
+  "source": "easycrypt-src/theories/encryption/Means.ec",
+  "script": "byphoare (: (glob A) = (glob A){m}\n            ==> ev (fst res) (glob A) (snd res) /\\ fst res = v) => //.\npose pr:= Pr[A.work(v) @ &m: ev v (glob A) res].\nproc.\nseq 1: (v = x) (mu1 d v) pr 1%r 0%r ((glob A) = (glob A){m})=> //.",
+  "goal": "Current goal (remaining: 4)\n\nType variables: <none>\n\nA : Worker\n&m: {}\nv: input\nev: input -> (glob A) -> output -> bool\npr: real := Pr[A.work(v) @ &m : ev v (glob A) res]\n------------------------------------------------------------------------\nContext : hr: {x : input, r : output}\n\npre = (glob A) = (glob A){m}\n\n(1)  x <$ d                   \n\npost = (glob A) = (glob A){m}\n\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  Context : hr: {x : input, r : output}\nBound   : [=] mu1 d v\n\npre = (glob A) = (glob A){m}\n\n(1)  x <$ d                   \n\npost = v = x\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  Context : hr: {x : input, r : output}\nBound   : [=] pr\n\npre = (glob A) = (glob A){m} /\\ v = x\n\n(1)  r <@ A.work(x)           \n\npost = ev (x, r).`1 (glob A) (x, r).`2 /\\ (x, r).`1 = v\n\n\n  Goal #4\n  ------------------------------------------------------------------------\n  Context : hr: {x : input, r : output}\nBound   : [=] 0%r\n\npre = (glob A) = (glob A){m} /\\ v <> x\n\n(1)  r <@ A.work(x)           \n\npost = ev (x, r).`1 (glob A) (x, r).`2 /\\ (x, r).`1 = v",
+  "kind": "hoare"
+ },
+ "dev/043": {
+  "name": "dbiased0",
+  "source": "easycrypt-src/theories/distributions/DBool.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\ndbiased 0%r = dunit false\n\n\n[warning] [Challenge.ec:67] prover CVC5 exited with High failure (unrecognized prover answer)",
+  "kind": "ambient"
+ },
+ "dev/044": {
+  "name": "mu_mem_le_size",
+  "source": "easycrypt-src/theories/distributions/Mu_mem.ec",
+  "script": "case l=> [//=|x l mu_bound].\n    by rewrite (mu_eq _ _ pred0) // mu0.\n  have le0_mu: 0%r <= bd.\n    by have := mu_bound x _=> //; smt(mu_bounded).",
+  "goal": "Current goal\n\nType variables: 'a\n\nd: 'a Distr.distr\nbd: real\nx: 'a\nl: 'a list\nmu_bound: forall (x0 : 'a), x0 \\in x :: l => mu1 d x0 <= bd\nle0_mu: 0%r <= bd\n------------------------------------------------------------------------\nmu d (mem (x :: l)) <= (size (x :: l))%r * bd\n\n\n[warning] [Challenge.ec:12] prover CVC5 exited with High failure (unrecognized prover answer)",
+  "kind": "ambient"
+ },
+ "dev/045": {
+  "name": "dlist_djoin",
+  "source": "easycrypt-src/theories/distributions/DList.ec",
+  "script": "elim: n => [|n Hn IHn]; first by rewrite dlist0 // /nseq iter0 // djoin_nil.",
+  "goal": "Current goal\n\nType variables: 'a\n\nd: 'a Distr.distr\nn: int\nHn: 0 <= n\nIHn: dlist d n = djoin (nseq n d)\n------------------------------------------------------------------------\ndlist d (n + 1) = djoin (nseq (n + 1) d)",
+  "kind": "ambient"
+ },
+ "dev/046": {
+  "name": "dfilterE_subset",
+  "source": "easycrypt-src/theories/distributions/Dfilter.ec",
+  "script": "move=> E_subset_P; rewrite dfilterE /predI /predC.",
+  "goal": "Current goal\n\nType variables: 'a\n\nd: 'a Distr.distr\nP: 'a -> bool\nE: 'a -> bool\nE_subset_P: forall (x : 'a), E x => P x\n------------------------------------------------------------------------\nmu d (fun (x : 'a) => E x /\\ ! P x) = 0%r",
+  "kind": "ambient"
+ },
+ "dev/047": {
+  "name": "duni_range_dvd",
+  "source": "easycrypt-src/theories/distributions/DInterval.ec",
+  "script": "move=> gt0_p gt0_q dvd_qp; apply/eq_distr=> i; apply/eq_sym.\nrewrite dinter1E ler_subr_addl (addrC 1) -ltzE -mem_range.\ncase: (i \\in range 0 q) => /= [/mem_range [ge0i lei]|Nrgi]; last first.\n- pose d := dmap _ _; suff /supportPn/eq_sym //: !(i \\in d).\n  apply: contra Nrgi => /supp_dmap[j [/supp_dinter [ge0j lej] /=]].\n  by move=> ->>; rewrite mem_range modz_ge0 1:gtr_eqF //= ltz_pmod.\npose s := flatten (map\n  (fun k => map (fun i : int => k * q + i) (range 0 q)) (range 0 (p %/ q))).\nhave uniq_s: uniq s; first apply: uniq_flatten_map.\n- move=> j /=; rewrite map_inj_in_uniq ?range_uniq.\n  by move => x y _ _ /=; apply/addrI.\n- move=> x y /mem_range rg_x /mem_range rg_y /hasP /=.\n  case=> j [/mapP[/= k [/mem_range rg_k]] ->>].\n  case/mapP=> l [/mem_range rg_l] {rg_x} {rg_y}.\n  smt(IntDiv.euclideU).\n- by apply: range_uniq.\nhave mem_s: forall x, (x \\in s) <=> (x \\in range 0 p).\n- move=> x; rewrite mem_range; split.\n  - case/flatten_mapP=> j [/= /mem_range rgj] /=.\n    case/mapP => [k [/mem_range rgk]] ->; split=> [/#|_].\n    rewrite (divz_eq p q) dvd_qp /=.\n    apply: (ltr_le_trans ((p %/ q - 1) * q + q)); last first.\n    + by rewrite -(mulzDl _ 1).",
+  "goal": "Current goal (remaining: 3)\n\nType variables: <none>\n\np: int\nq: int\ngt0_p: 0 < p\ngt0_q: 0 < q\ndvd_qp: q %| p\ni: int\nge0i: 0 <= i\nlei: i < q\ns: int list\n     := flatten\n          (map\n             (fun (k : int) => map (fun (i0 : int) => k * q + i0) (range 0 q))\n             (range 0 (p %/ q)))\nuniq_s: uniq s\nx: int\nj: int\nrgj: 0 <= j < p %/ q\nk: int\nrgk: 0 <= k < q\n------------------------------------------------------------------------\nj * q + k < (p %/ q - 1) * q + q\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  0 <= x < p => x \\in s\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  inv q%r = mu1 (dmap (dinter 0 (p - 1)) (fun (x : int) => x %% q)) i",
+  "kind": "ambient"
+ },
+ "dev/048": {
+  "name": "Sample_bool_lossless",
+  "source": "easycrypt-src/theories/encryption/SampleBool.ec",
+  "script": "move=> Hloss.",
+  "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\nHloss: Pr[A.work(false) @ &m : true] = 1%r\n------------------------------------------------------------------------\nPr[Rand(A).main() @ &m : res.`1 = res.`2] - 1%r / 2%r =\n1%r / 2%r * (Pr[A.work(true) @ &m : res] - Pr[A.work(false) @ &m : res])",
+  "kind": "pr"
+ },
+ "dev/049": {
+  "name": "eq_counting",
+  "source": "easycrypt-src/theories/query_counting/Counter.eca",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = (glob S){1} = (glob S){2} /\\ arg{1} = arg{2}\n\n    S.oracle ~ Counter(S).oracle \n\npost = (glob S){1} = (glob S){2} /\\ res{1} = res{2}",
+  "kind": "equiv"
+ },
+ "dev/050": {
+  "name": "Hybrid_restr",
+  "source": "easycrypt-src/theories/encryption/Hybrid.ec",
+  "script": "apply/eq_sym; pose p' := fun ga ge l r, p ga ge l r /\\ l <= q.\n  have ->:   Pr[Ln(Ob,A).main() @ &m : p  (glob A) (glob Ob) Count.c res]\n           = Pr[Ln(Ob,A).main() @ &m : p' (glob A) (glob Ob) Count.c res].\n  + byequiv (: ={glob A, glob Ob} ==> ={glob A, glob Ob, Count.c, res} /\\ Count.c{1} <= q)=> [| |@/p'] //=.\n    conseq (: ={glob A, glob Ob} ==> ={glob A, glob Ob, Count.c, res}) (: true ==> Count.c <= q).\n    + exact/(A_call (<: L(Ob))).\n    by sim.\n  have ->:   Pr[Rn(Ob,A).main() @ &m : p  (glob A) (glob Ob) Count.c res]\n           = Pr[Rn(Ob,A).main() @ &m : p' (glob A) (glob Ob) Count.c res].\n  + byequiv (: ={glob A, glob Ob} ==> ={glob A, glob Ob, Count.c, res} /\\ Count.c{1} <= q)=> [| |@/p'] //=.\n    conseq (: ={glob A, glob Ob} ==> ={glob A, glob Ob, Count.c, res}) (: true ==> Count.c <= q).\n    + exact/(A_call (<: R(Ob))).\n    by sim.\n  rewrite (Pr_Bl &m p) (Pr_Br &m p).\n  have /= H := Hybrid Ob A losslessL losslessOb1 losslessOb2 losslessA &m p.\n  rewrite /p' H.\n  congr; congr.\n  + byequiv (: ={glob A, glob Ob} ==> ={glob A, glob Ob, glob HybOrcl, res} /\\ Count.c{2} <= 1)=> //.\n    proc; inline *; wp.\n    call (: ={glob Ob, glob HybOrcl} /\\ (if HybOrcl.l <= HybOrcl.l0 then Count.c = 0 else Count.c =1){2}).\n    + proc; inline *; wp.\n      if=> //.",
+  "goal": ".l0{2})) /\\\n  if HybOrcl.l{2} <= HybOrcl.l0{2} then Count.c{2} = 0 else Count.c{2} = 1\n\n\n  Goal #6\n  ------------------------------------------------------------------------\n  &1 (left ) : {r : outputA}\n&2 (right) : {r, r0 : outputA}\n\npre = (glob A){1} = (glob A){2} /\\ (glob Ob){1} = (glob Ob){2}\n\nHybOrcl.l0 <$ [0..max 0 (q - 1)]  (1)  Count.c <- 0                    \nHybOrcl.l <- 0                    (2)  HybOrcl.l0 <$ [0..max 0 (q - 1)]\n                                  (3)  HybOrcl.l <- 0                  \n\npost =\n  (true /\\\n   (glob A){1} = (glob A){2} /\\\n   ((glob Ob){1} = (glob Ob){2} /\\\n    (HybOrcl.l{1}, HybOrcl.l0{1}) = (HybOrcl.l{2}, HybOrcl.l0{2})) /\\\n   if HybOrcl.l{2} <= HybOrcl.l0{2} then Count.c{2} = 0 else Count.c{2} = 1) &&\n  forall (result_L result_R : outputA) (A_L : (glob A)) (Ob_L : (glob Ob))\n    (l_L : int) (A_R : (glob A)) (Ob_R : (glob Ob)) (c_R l_R : int),\n    (result_L = result_R /\\\n     A_L = A_R /\\\n     (Ob_L = Ob_R /\\ (l_L, HybOrcl.l0{1}) = (l_R, HybOrcl.l0{2})) /\\\n     if l_R <= HybOrcl.l0{2} then c_R = 0 else c_R = 1) =>\n    (A_L = A_R /\\\n     Ob_L = Ob_R /\\\n     (l_L, HybOrcl.l0{1}) = (l_R, HybOrcl.l0{2}) /\\ result_L = result_R) /\\\n    c_R <= 1\n\n\n  Goal #7\n  ------------------------------------------------------------------------\n  - Pr[HybGame(A, Ob, R(Ob)).main() @ &m :\n     p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q] =\n- Pr[AdvCount(HybGame(A, Ob, OrclCount(R(Ob)))).main() @ &m :\n     (p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q) /\\ Count.c <= 1]",
+  "kind": "phoare"
+ },
+ "dev/051": {
+  "name": "big_int_recr_cond",
+  "source": "easycrypt-src/theories/algebra/Bigop.eca",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\nn: int\nm: int\nP: int -> bool\nF: int -> t\n------------------------------------------------------------------------\nm <= n => bigi P F m (n + 1) = bigi P F m n + if P n then F n else idm\n\n\n[warning] [Challenge.eca:247] prover CVC5 exited with High failure (unrecognized prover answer)\n[warning] [Challenge.eca:247] prover CVC5 exited with High failure (unrecognized prover answer)\n[warning] [Challenge.eca:250] prover CVC5 exited with High failure (unrecognized prover answer)\n[warning] [Challenge.eca:391] unused unfold: /\\o\n[warning] [Challenge.eca:392] unused unfold: /\\o",
+  "kind": "ambient"
+ },
+ "dev/052": {
+  "name": "filter_valE",
+  "source": "easycrypt-src/theories/datatypes/FMap.ec",
+  "script": "rewrite /filter ofmapK //; pose P z := (tomap m).[z] <> None.",
+  "goal": "Current goal\n\nType variables: 'a, 'b\n\np: 'a -> 'b -> bool\nm: ('a, 'b) fmap\nP(z : 'a) : bool := (tomap m).[z] <> None<:'b>\n------------------------------------------------------------------------\nis_finite\n  (fun (x : 'a) =>\n     (offun\n        (fun (x0 : 'a) =>\n           if oapp (p x0) false m.[x0] then m.[x0] else None<:'b>)).[x] <>\n     None<:'b>)",
+  "kind": "ambient"
+ },
+ "dev/053": {
+  "name": "imageD",
+  "source": "easycrypt-src/theories/datatypes/FSet.ec",
+  "script": "move=> x; rewrite !inE !imageP=> -[[a] [a_in_A <-]].",
+  "goal": "Current goal\n\nType variables: 'b, 'a\n\nf: 'a -> 'b\nA: 'a fset\nB: 'a fset\nx: 'b\na: 'a\na_in_A: a \\in A\n------------------------------------------------------------------------\n! (exists (a0 : 'a), (a0 \\in B) /\\ f a0 = f a) =>\nexists (a0 : 'a), (a0 \\in A `\\` B) /\\ f a0 = f a",
+  "kind": "ambient"
+ },
+ "dev/054": {
+  "name": "dmap_pred",
+  "source": "easycrypt-src/theories/distributions/DBool.ec",
+  "script": "move => d_ll; apply eq_distr => x.",
+  "goal": "Current goal\n\nType variables: 'a\n\nd: 'a Distr.distr\np: 'a -> bool\nd_ll: is_lossless d\nx: bool\n------------------------------------------------------------------------\nmu1 (dmap d p) x = mu1 (dbiased (mu d p)) x",
+  "kind": "ambient"
+ },
+ "dev/055": {
+  "name": "mu_mem_ge_card",
+  "source": "easycrypt-src/theories/distributions/Mu_mem.ec",
+  "script": "move=> mu_bound; rewrite (mu_eq _ _ (mem (oflist l))).",
+  "goal": "Current goal (remaining: 2)\n\nType variables: 'a\n\nl: 'a list\nd: 'a Distr.distr\nbd: real\nmu_bound: forall (x : 'a), x \\in l => bd <= mu1 d x\n------------------------------------------------------------------------\nmem l == mem (oflist l)\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  (card (oflist l))%r * bd <= mu d (mem (oflist l))\n\n[warning] [Challenge.ec:12] prover CVC5 exited with High failure (unrecognized prover answer)",
+  "kind": "ambient"
+ },
+ "dev/056": {
+  "name": "PBound",
+  "source": "easycrypt-src/theories/modules/PlugAndPray.eca",
+  "script": "move=> psi_in_indices.\nbyphoare (_: (glob G) = (glob G){m} /\\ x0 = x ==>\n             phi (glob G) (snd res) /\\\n             res.`1 = psi (glob G) res.`2)=> //.\npose p:= Pr[G.main(x0) @ &m: phi (glob G) res].\nproc.",
+  "goal": "Current goal\n\nType variables: <none>\n\nG : Game\nphi: (glob G) -> tres -> bool\npsi: (glob G) -> tres -> tval\nx0: tin\n&m: {}\npsi_in_indices: forall (gG : (glob G)) (o : tres),\n                  phi gG o => psi gG o \\in indices\np: real := Pr[G.main(x0) @ &m : phi (glob G) res]\n------------------------------------------------------------------------\nContext : hr: {i : tval, x : tin, o : tres}\nBound   : [=] 1%r / card%r * p\n\npre = (glob G) = (glob G){m} /\\ x0 = x\n\n(1)  o <@ G.main(x)           \n(2)  i <$ duniform indices    \n\npost = phi (glob G) (i, o).`2 /\\ (i, o).`1 = psi (glob G) (i, o).`2",
+  "kind": "hoare"
+ },
+ "dev/057": {
+  "name": "reflection",
+  "source": "easycrypt-src/theories/modules/Reflection.eca",
+  "script": "pose PR := fun (g : glob P) (a : a) (x : r * glob P) => \n                choicebd (fun p => forall &m, (glob P){m} = g => \n                            Pr[P.p(a) @ &m : res=x.`1 /\\ (glob P) = x.`2 ] = p).\npose D := (fun (g : glob P) (a : a) => mk (PR g a)).\nexists D.\nmove => &m po a.\nhave PRP: (PR (glob P){m}) a = fun (x : (r * (glob P))) \n                            => Pr[P.p(a) @ &m: res = x.`1 /\\ (glob P) = x.`2 ]. \n- apply fun_ext => x. \n  have /=chs:=choicebdP (fun p =>\n    Pr[P.p(a) @ &m : res = x.`1 /\\ (glob P) = x.`2] = p).\n  rewrite chs.\n  - by exists (Pr[P.p(a) @ &m : res = x.`1 /\\ (glob P) = x.`2]).\n  rewrite /PR.\n  congr.\n  apply fun_ext => p.\n  rewrite eq_iff; split => [/#|<- &n gl_eq].\n  byequiv (_: ={arg, glob P} ==> ={res, glob P})=> //; 1:sim; smt().\nhave distr_PR: isdistr (PR (glob P){m} a).\n- have : (forall (s : ((r * (glob P)) list)), uniq s => \n      big predT (PR (glob P){m} a) s <= 1%r). ",
+  "goal": "Current goal (remaining: 3)\n\nType variables: <none>\n\nPR(g : (glob P)) (a : a) (x : r *\n(glob P)) : real\n              := choicebd\n                   (fun (p : real) =>\n                      forall &m,\n                        (glob P){m} = g =>\n                        Pr[P.p(a) @ &m : res = x.`1 /\\ (glob P) = x.`2] = p)\nD(g : (glob P)) (a : a) : (r * (glob P)) Distr.distr := mk (PR g a)\n&m: {}\npo: r * (glob P) -> bool\na: a\nPRP: PR (glob P){m} a =\n     fun (x : r * (glob P)) =>\n       Pr[P.p(a) @ &m : res = x.`1 /\\ (glob P) = x.`2]\n------------------------------------------------------------------------\nforall (s : (r * (glob P)) list),\n  uniq s => big predT<:r * (glob P)> (PR (glob P){m} a) s <= 1%r\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  (forall (s : (r * (glob P)) list),\n   uniq s => big predT<:r * (glob P)> (PR (glob P){m} a) s <= 1%r) =>\nisdistr (PR (glob P){m} a)\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  mu (D (glob P){m} a) po = Pr[P.p(a) @ &m : po (res, (glob P))]",
+  "kind": "pr"
+ },
+ "dev/058": {
+  "name": "lem2",
+  "source": "easycrypt-src/theories/crypto/assumptions/CRHash.ec",
+  "script": "byequiv => //. ",
+  "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\npre = (glob A){2} = (glob A){m} /\\ (glob A){1} = (glob A){m}\n\n    IndHash(IdealHash, A).main ~ IndHash(Wrap(IdealHash), A).main \n\npost = res{1} = res{2}",
+  "kind": "equiv"
+ },
+ "dev/059": {
+  "name": "weight_dlistS",
+  "source": "easycrypt-src/theories/distributions/DList.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\nn: int\nd: 'a Distr.distr\n------------------------------------------------------------------------\n0 <= n => weight (dlist d (n + 1)) = weight d * weight (dlist d n)\n\n\n[warning] [Challenge.ec:106] unused unfold: /\\o",
+  "kind": "ambient"
+ },
+ "dev/060": {
+  "name": "isdistr_mfilter",
+  "source": "easycrypt-src/theories/distributions/Dfilter.ec",
+  "script": "move=> [] ge0_m le1_m; split=> [x|x /le1_m {le1_m} le1_m].\n+ by rewrite /mfilter; case (P x)=> //= _; exact/ge0_m.",
+  "goal": "Current goal\n\nType variables: 'a\n\nm: 'a -> real\nP: 'a -> bool\nge0_m: forall (x : 'a), 0%r <= m x\nx: 'a List.list\nle1_m: big predT<:'a> m x <= 1%r\n------------------------------------------------------------------------\nbig predT<:'a> (mfilter m P) x <= 1%r",
+  "kind": "ambient"
+ },
+ "dev/061": {
+  "name": "supp_dinter1E",
+  "source": "easycrypt-src/theories/distributions/DInterval.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\nx: int\ni: int\nj: int\n------------------------------------------------------------------------\nx \\in dinter i j => mu1 (dinter i j) x = 1%r / (j - i + 1)%r",
+  "kind": "ambient"
+ },
+ "dev/062": {
+  "name": "big_consT",
+  "source": "easycrypt-src/theories/algebra/Bigop.eca",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\nF: 'a -> t\nx: 'a\ns: 'a list\n------------------------------------------------------------------------\nbig predT<:'a> F (x :: s) = F x + big predT<:'a> F s",
+  "kind": "ambient"
+ },
+ "dev/063": {
+  "name": "eq_except_sub",
+  "source": "easycrypt-src/theories/datatypes/FMap.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a, 'b\n\nX: 'a -> bool\nY: 'a -> bool\nm1: ('a, 'b) fmap\nm2: ('a, 'b) fmap\n------------------------------------------------------------------------\nX <= Y => eq_except X m1 m2 => eq_except Y m1 m2",
+  "kind": "ambient"
+ },
+ "dev/064": {
+  "name": "pr_collision_q2",
+  "source": "easycrypt-src/theories/crypto/Birthday.eca",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[Exp(Sample, A).main() @ &m : ! uniq Sample.l] <= (q ^ 2)%r * mu1 uT maxu",
+  "kind": "pr"
+ },
+ "dev/065": {
+  "name": "fold_perm",
+  "source": "easycrypt-src/theories/looping/FoldProc.eca",
+  "script": "transitivity Iter(O').iter\n    (={glob O,l} /\\ s{1} = O'.s{2} ==> ={glob O} /\\ res{1} = O'.s{2})\n    (={glob O} /\\ O'.s{1} = s{2} /\\ perm_eq l{1} l{2} ==>\n     ={glob O} /\\ O'.s{1} = res{2})=> [/#|//||].\n  + by conseq Fold_Iter.",
+  "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = (glob O){1} = (glob O){2} /\\ O'.s{1} = s{2} /\\ perm_eq arg{1} l{2}\n\n    Iter(O').iter ~ Fold(O).fold \n\npost = (glob O){1} = (glob O){2} /\\ O'.s{1} = res{2}",
+  "kind": "equiv"
+ },
+ "dev/066": {
+  "name": "iter_inv_HL",
+  "source": "easycrypt-src/theories/looping/IterProc.eca",
+  "script": "move=> Hf;proc.\nwhile ((forall x, mem l x => P x) /\\ Inv (glob O));auto.",
+  "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\nP: t -> bool\nInv: (glob O) -> bool\nHf: hoare[ O.f : P arg /\\ Inv (glob O) ==> Inv (glob O) ]\n------------------------------------------------------------------------\nContext : hr: {l : t list}\n\npre = ((forall (x : t), x \\in l => P x) /\\ Inv (glob O)) /\\ l <> []\n\n(1)  O.f(head witness<:t> l)  \n\npost = (forall (x : t), x \\in drop 1 l => P x) /\\ Inv (glob O)",
+  "kind": "hoare"
+ },
+ "dev/067": {
+  "name": "in_fsetI1",
+  "source": "easycrypt-src/theories/datatypes/FSet.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\ns: 'a fset\nx: 'a\n------------------------------------------------------------------------\nforall (x' : 'a), x' \\in s `&` fset1 x <=> (x \\in s) /\\ x' = x",
+  "kind": "ambient"
+ },
+ "dev/068": {
+  "name": "dbool_leq",
+  "source": "easycrypt-src/theories/distributions/DBool.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\nb1: bool\nb2: bool\n------------------------------------------------------------------------\n(b1 => b2) => mu1 dbool b1 <= mu1 dbool b2",
+  "kind": "ambient"
+ },
+ "dev/069": {
+  "name": "mu_mem_le_gen",
+  "source": "easycrypt-src/theories/distributions/Mu_mem.ec",
+  "script": "elim/fset_ind: s; first by rewrite mu0_false; smt(in_fset0 fcards0).\nmove => x s x_fresh IH H. ",
+  "goal": "Current goal\n\nType variables: 'a, 'b\n\nd: 'b Distr.distr\np: 'a -> 'b -> bool\nbd: real\nx: 'a\ns: 'a fset\nx_fresh: x \\notin s\nIH: (forall (x0 : 'a), x0 \\in s => mu d (p x0) <= bd) =>\n    mu d (fun (r : 'b) => exists (x0 : 'a), (x0 \\in s) /\\ p x0 r) <=\n    (card s)%r * bd\nH: forall (x0 : 'a), x0 \\in s `|` fset1 x => mu d (p x0) <= bd\n------------------------------------------------------------------------\nmu d (fun (r : 'b) => exists (x0 : 'a), (x0 \\in s `|` fset1 x) /\\ p x0 r) <=\n(card (s `|` fset1 x))%r * bd",
+  "kind": "ambient"
+ },
+ "dev/070": {
+  "name": "dlist0_ll",
+  "source": "easycrypt-src/theories/distributions/DList.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\nd: 'a Distr.distr\nn: int\n------------------------------------------------------------------------\nn <= 0 => is_lossless (dlist d n)",
+  "kind": "ambient"
+ },
+ "dev/071": {
+  "name": "dfilterE_indep",
+  "source": "easycrypt-src/theories/distributions/Dfilter.ec",
+  "script": "move=> E_indep_P; rewrite dfilterE /predI /predC.",
+  "goal": "Current goal\n\nType variables: 'a\n\nd: 'a Distr.distr\nP: 'a -> bool\nE: 'a -> bool\nE_indep_P: forall (x : 'a), ! (E x /\\ P x)\n------------------------------------------------------------------------\nmu d (fun (x : 'a) => E x /\\ ! P x) = mu d E",
+  "kind": "ambient"
+ },
+ "dev/072": {
+  "name": "introOrs",
+  "source": "easycrypt-src/theories/encryption/Means.ec",
+  "script": "move=> Fsup sup.\nbyequiv (: ={glob A} ==> ={glob A, res} /\\ (fst res{1}) \\in d)=> //.\n+ by proc; call (_: true); rnd.\nmove=> |> &2 res2_in_d.",
+  "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\nev: input -> (glob A) -> output -> bool\nFsup: is_finite (support d)\nsup: input list := to_seq (support d)\n&2: {res : input * output}\nres2_in_d: res{2}.`1 \\in d\n------------------------------------------------------------------------\n(ev res{2}.`1 (glob A){2} res{2}.`2 =>\n big predT<:input>\n   (fun (v : input) => ev v (glob A){2} res{2}.`2 /\\ v = res{2}.`1) sup) /\\\n(big predT<:input>\n   (fun (v : input) => ev v (glob A){2} res{2}.`2 /\\ v = res{2}.`1) sup =>\n ev res{2}.`1 (glob A){2} res{2}.`2)",
+  "kind": "ambient"
+ },
+ "dev/073": {
+  "name": "Sample_bool",
+  "source": "easycrypt-src/theories/encryption/SampleBool.ec",
+  "script": "have:= Mean A &m (fun b (gA:glob A) (b':bool), b = b' /\\ p gA)=> //= ->.\nhave Hd: 2%r <> 0%r by smt().\nhave -> : Pr[A.work(true) @ &m : true = res /\\ p (glob A)] =\n          Pr[A.work(true) @ &m : res /\\ p (glob A)].\n+ by rewrite Pr[mu_eq] /#.",
+  "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\np: (glob A) -> bool\nHd: 2%r <> 0%r\n------------------------------------------------------------------------\n(Pr[A.work(true) @ &m : res /\\ p (glob A)] +\n Pr[A.work(false) @ &m : false = res /\\ p (glob A)]) /\n2%r - Pr[A.work(false) @ &m : p (glob A)] / 2%r =\n(Pr[A.work(true) @ &m : res /\\ p (glob A)] -\n Pr[A.work(false) @ &m : res /\\ p (glob A)]) /\n2%r",
+  "kind": "pr"
+ },
+ "dev/074": {
+  "name": "D_bounded_hoare",
+  "source": "easycrypt-src/theories/query_counting/Counter.eca",
+  "script": "move=> S_ll; hoare.\n  bypr=> &m0 /(D_bounded S c0 &m0 S_ll).",
+  "goal": "Current goal\n\nType variables: <none>\n\nS : System{-Counter, -D}\nc0: int\nS_ll: islossless S.oracle\n&m0: {arg: {}}\n------------------------------------------------------------------------\nPr[D(Counter(S)).distinguish() @ &m0 : Counter.c <= c0 + q] = 1%r =>\nPr[D(Counter(S)).distinguish() @ &m0 : ! Counter.c <= c0 + q] = 0%r",
+  "kind": "pr"
+ },
+ "dev/075": {
+  "name": "finite_dinter",
+  "source": "easycrypt-src/theories/distributions/DInterval.ec",
+  "script": "rewrite is_finiteE; exists (range i (j+1)).",
+  "goal": "Current goal\n\nType variables: <none>\n\ni: int\nj: int\n------------------------------------------------------------------------\nuniq (range i (j + 1)) /\\\nforall (x : int), x \\in range i (j + 1) <=> x \\in dinter i j",
+  "kind": "ambient"
+ },
+ "dev/076": {
+  "name": "bigi_split_odd_even",
+  "source": "easycrypt-src/theories/algebra/Bigop.eca",
+  "script": "move=> ge0_n; rewrite big_split; pose rg := range 0 n.\nrewrite -(@big_mapT (fun i => 2 * i)).\nrewrite -(@big_mapT (fun i => 2 * i + 1)).\nrewrite -big_cat &(eq_big_perm) &(uniq_perm_eq) 2:&(range_uniq).\n- rewrite cat_uniq !map_inj_in_uniq /= ~-1:/# range_uniq /=.\n  apply/hasPn => _ /mapP[y] /= [_ ->].\n  by apply/negP; case/mapP=> ? [_] /#.",
+  "goal": "Current goal\n\nType variables: <none>\n\nn: int\nF: int -> t\nge0_n: 0 <= n\nrg: int list := range 0 n\n------------------------------------------------------------------------\nforall (x : int),\n  x \\in\n  map (fun (i : int) => 2 * i) rg ++ map (fun (i : int) => 2 * i + 1) rg <=>\n  x \\in range 0 (2 * n)\n\n\n[warning] [Challenge.eca:247] prover CVC5 exited with High failure (unrecognized prover answer)\n[warning] [Challenge.eca:250] prover CVC5 exited with High failure (unrecognized prover answer)\n[warning] [Challenge.eca:391] unused unfold: /\\o\n[warning] [Challenge.eca:392] unused unfold: /\\o",
+  "kind": "ambient"
+ },
+ "dev/077": {
+  "name": "mem_empty",
+  "source": "easycrypt-src/theories/datatypes/FMap.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a, 'b\n\nx: 'a\n------------------------------------------------------------------------\nx \\notin empty<:'a, 'b>",
+  "kind": "ambient"
+ },
+ "dev/078": {
+  "name": "disjointP",
+  "source": "easycrypt-src/theories/datatypes/FSet.ec",
+  "script": "split=> [disj_xs_ys x x_in_xs | all_xs_not_in_ys].\ncase (x \\in ys)=> [x_in_ys | //].\nhave x_in_inter_xs_ys: x \\in (xs `&` ys) by rewrite in_fsetI.\nby rewrite /= -(in_fset0 x) -disj_xs_ys in_fsetI.",
+  "goal": "Current goal\n\nType variables: 'a\n\nxs: 'a fset\nys: 'a fset\nall_xs_not_in_ys: forall (x : 'a), x \\in xs => x \\notin ys\n------------------------------------------------------------------------\ndisjoint xs ys",
+  "kind": "ambient"
+ },
+ "dev/079": {
+  "name": "marginal_sampling_pred",
+  "source": "easycrypt-src/theories/distributions/DBool.ec",
+  "script": "move => d_ll; rewrite -dmap_pred // {1}(marginal_sampling d p).",
+  "goal": "Current goal\n\nType variables: 'a\n\nd: 'a Distr.distr\np: 'a -> bool\nd_ll: is_lossless d\n------------------------------------------------------------------------\ndlet (dmap d p) (fun (b : bool) => dcond d (fun (a : 'a) => p a = b)) =\ndlet (dmap d p)\n  (fun (b : bool) => if b then dcond d p else dcond d (predC p))\n\n\n[warning] [Challenge.ec:67] prover CVC5 exited with High failure (unrecognized prover answer)",
+  "kind": "ambient"
+ },
+ "dev/080": {
+  "name": "Oborcl2",
+  "source": "easycrypt-src/theories/encryption/Hybrid.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = arg{1} = arg{2} /\\ (glob Ob){1} = (glob Ob){2}\n\n    Ob.orclR ~ Ob.orclR \n\npost = res{1} = res{2} /\\ (glob Ob){1} = (glob Ob){2}",
+  "kind": "equiv"
+ },
+ "dev/081": {
+  "name": "reflection_glob",
+  "source": "easycrypt-src/theories/modules/Reflection.eca",
+  "script": "elim reflection => /> D DP. ",
+  "goal": "Current goal\n\nType variables: <none>\n\nD: (glob P) -> a -> (r * (glob P)) Distr.distr\nDP: forall &m (po : r * (glob P) -> bool) (a : a),\n      mu (D (glob P){m} a) po = Pr[P.p(a) @ &m : po (res, (glob P))]\n------------------------------------------------------------------------\nexists (D0 : (glob P) -> a -> (glob P) Distr.distr),\n  forall &m (po : (glob P) -> bool) (a : a),\n    mu (D0 (glob P){m} a) po = Pr[P.p(a) @ &m : po (glob P)]",
+  "kind": "pr"
+ },
+ "dev/082": {
+  "name": "aux",
+  "source": "easycrypt-src/theories/crypto/Birthday.eca",
+  "script": "byequiv (_: ={glob A} ==> ={Sample.l} /\\ size Sample.l{2} <= q)=> //=.",
+  "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\npre = (glob A){1} = (glob A){2}\n\n    Exp(Sample, A).main ~ Exp(Sample, A).main \n\npost = Sample.l{1} = Sample.l{2} /\\ size Sample.l{2} <= q",
+  "kind": "equiv"
+ },
+ "dev/083": {
+  "name": "mu_mem",
+  "source": "easycrypt-src/theories/distributions/Mu_mem.ec",
+  "script": "move=> d bd mu_cnst; rewrite eqr_le; split => [|_].",
+  "goal": "Current goal (remaining: 2)\n\nType variables: 'a\n\ns: 'a fset\nd: 'a Distr.distr\nbd: real\nmu_cnst: forall (x : 'a), x \\in s => mu1 d x = bd\n------------------------------------------------------------------------\nmu d (mem s) <= (card s)%r * bd\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  (card s)%r * bd <= mu d (mem s)\n\n[warning] [Challenge.ec:12] prover CVC5 exited with High failure (unrecognized prover answer)",
+  "kind": "ambient"
+ },
+ "dev/084": {
+  "name": "dlist_dmap",
+  "source": "easycrypt-src/theories/distributions/DList.ec",
+  "script": "elim/natind: n => [n le0_n| n ge0_n ih].",
+  "goal": "Current goal (remaining: 2)\n\nType variables: 'a, 'b\n\nd: 'a Distr.distr\nf: 'a -> 'b\nn: int\nle0_n: n <= 0\n------------------------------------------------------------------------\ndlist (dmap d f) n = dmap (dlist d n) (map f)\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  dlist (dmap d f) (n + 1) = dmap (dlist d (n + 1)) (map f)\n\n[warning] [Challenge.ec:106] unused unfold: /\\o",
+  "kind": "ambient"
+ },
+ "dev/085": {
+  "name": "dfilter1E",
+  "source": "easycrypt-src/theories/distributions/Dfilter.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\nd: 'a Distr.distr\nP: 'a -> bool\nx: 'a\n------------------------------------------------------------------------\nmu1 (dfilter d P) x = if P x then 0%r else mu1 d x",
+  "kind": "ambient"
+ },
+ "dev/086": {
+  "name": "weight_dinter",
+  "source": "easycrypt-src/theories/distributions/DInterval.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\ni: int\nj: int\n------------------------------------------------------------------------\nweight (dinter i j) = b2r (i <= j)",
+  "kind": "ambient"
+ },
+ "dev/087": {
+  "name": "big_int_recr",
+  "source": "easycrypt-src/theories/algebra/Bigop.eca",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\nn: int\nm: int\nF: int -> t\n------------------------------------------------------------------------\nm <= n => bigi predT<:int> F m (n + 1) = bigi predT<:int> F m n + F n\n\n\n[warning] [Challenge.eca:247] prover CVC5 exited with High failure (unrecognized prover answer)\n[warning] [Challenge.eca:247] prover CVC5 exited with High failure (unrecognized prover answer)\n[warning] [Challenge.eca:250] prover CVC5 exited with High failure (unrecognized prover answer)\n[warning] [Challenge.eca:391] unused unfold: /\\o\n[warning] [Challenge.eca:392] unused unfold: /\\o",
+  "kind": "ambient"
+ },
+ "dev/088": {
+  "name": "Fold_Iter",
+  "source": "easycrypt-src/theories/looping/FoldProc.eca",
+  "script": "proc; while (={glob O,l} /\\ s{1} = O'.s{2}); last by auto.",
+  "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\n&1 (left ) : {s : state_t, l : in_t list}\n&2 (right) : {l : in_t list}\n\npre =\n  (((glob O){1} = (glob O){2} /\\ l{1} = l{2}) /\\ s{1} = O'.s{2}) /\\\n  l{1} <> [] /\\ l{2} <> []\n\ns <@ O.f(s, head witness<:in_t> l)  (1)  O'.f(head witness<:in_t> l)\nl <- drop 1 l                       (2)  l <- drop 1 l              \n\npost =\n  (((glob O){1} = (glob O){2} /\\ l{1} = l{2}) /\\ s{1} = O'.s{2}) /\\\n  (l{1} = [] <=> l{2} = [])",
+  "kind": "phoare"
+ },
+ "dev/089": {
+  "name": "iter_1s_ll",
+  "source": "easycrypt-src/theories/looping/IterProc.eca",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\n------------------------------------------------------------------------\nislossless O.f => islossless Iter(O).iter_1s",
+  "kind": "ambient"
+ },
+ "dev/090": {
+  "name": "Mean",
+  "source": "easycrypt-src/theories/encryption/Means.ec",
+  "script": "move=> Fsup /=.\nhave:= introOrs A &m ev _=> //= ->.\nelim: (to_seq (support d)) (uniq_to_seq (support d))=> //=\n  => [|v vs ih [] v_notin_vs uniq_vs].\n+ by rewrite big_nil; byphoare (: true ==> false).\nrewrite big_cons {2}/predT /=.",
+  "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\nev: input -> (glob A) -> output -> bool\nFsup: is_finite (support d)\nv: input\nvs: input list\nih: uniq vs =>\n    Pr[Rand(A).main() @ &m :\n       big predT<:input>\n         (fun (v0 : input) => ev v0 (glob A) res.`2 /\\ v0 = res.`1) vs] =\n    big predT<:input>\n      (fun (v0 : input) =>\n         mu1 d v0 * Pr[A.work(v0) @ &m : ev v0 (glob A) res]) vs\nv_notin_vs: ! (v \\in vs)\nuniq_vs: uniq vs\n------------------------------------------------------------------------\nPr[Rand(A).main() @ &m :\n   big predT<:input>\n     (fun (v0 : input) => ev v0 (glob A) res.`2 /\\ v0 = res.`1) (v :: vs)] =\nmu1 d v * Pr[A.work(v) @ &m : ev v (glob A) res] +\nbig predT<:input>\n  (fun (v0 : input) => mu1 d v0 * Pr[A.work(v0) @ &m : ev v0 (glob A) res])\n  vs",
+  "kind": "pr"
+ },
+ "dev/091": {
+  "name": "fmapP",
+  "source": "easycrypt-src/theories/datatypes/FMap.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a, 'b\n\nm: ('a, 'b) fmap\nx: 'a\n------------------------------------------------------------------------\nx \\in m <=> exists (y : 'b), m.[x] = Some y",
+  "kind": "ambient"
+ },
+ "dev/092": {
+  "name": "fsetDIl",
+  "source": "easycrypt-src/theories/datatypes/FSet.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\nA: 'a fset\nB: 'a fset\nC: 'a fset\n------------------------------------------------------------------------\n(A `&` B) `\\` C = A `\\` C `&` B `\\` C",
+  "kind": "ambient"
+ },
+ "dev/093": {
+  "name": "isdistr_mbiased",
+  "source": "easycrypt-src/theories/distributions/DBool.ec",
+  "script": "apply/(isdistr_finP [true; false])=> //.",
+  "goal": "Current goal (remaining: 3)\n\nType variables: <none>\n\np: real\n------------------------------------------------------------------------\nforall (x : bool), mbiased p x <> 0%r => x \\in [true; false]\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  forall (x : bool), 0%r <= mbiased p x\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  big predT<:bool> (mbiased p) [true; false] <= 1%r",
+  "kind": "ambient"
+ },
+ "dev/094": {
+  "name": "mu_mem_card",
+  "source": "easycrypt-src/theories/distributions/Mu_mem.ec",
+  "script": "move=> mu_cnst; rewrite (mu_eq _ _ (mem (oflist l))).",
+  "goal": "Current goal (remaining: 2)\n\nType variables: 'a\n\nl: 'a list\nd: 'a Distr.distr\nbd: real\nmu_cnst: forall (x : 'a), x \\in l => mu1 d x = bd\n------------------------------------------------------------------------\nmem l == mem (oflist l)\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  mu d (mem (oflist l)) = (card (oflist l))%r * bd\n\n[warning] [Challenge.ec:12] prover CVC5 exited with High failure (unrecognized prover answer)",
+  "kind": "ambient"
+ },
+ "dev/095": {
+  "name": "weight_dlist0",
+  "source": "easycrypt-src/theories/distributions/DList.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\nn: int\nd: 'a Distr.distr\n------------------------------------------------------------------------\nn <= 0 => weight (dlist d n) = 1%r\n\n\n[warning] [Challenge.ec:106] unused unfold: /\\o",
+  "kind": "ambient"
+ },
+ "dev/096": {
+  "name": "ind_counting",
+  "source": "easycrypt-src/theories/query_counting/Counter.eca",
+  "script": "byequiv=> //=; proc *.",
+  "goal": "Current goal\n\nType variables: <none>\n\nE: (glob S) -> bool\n&m: {}\n------------------------------------------------------------------------\n&1 (left ) : {r : unit}\n&2 (right) : {r : unit}\n\npre =\n  (glob D){2} = (glob D){m} /\\\n  (glob S){2} = (glob S){m} /\\\n  (glob D){1} = (glob D){m} /\\ (glob S){1} = (glob S){m}\n\nr <@ D(S).distinguish()    (1)  r <@ D(Counter(S)).distinguish()\n\npost = E (glob S){1} <=> E (glob S){2}",
+  "kind": "hoare"
+ },
+ "dev/097": {
+  "name": "WRq_GRA",
+  "source": "easycrypt-src/theories/encryption/Hybrid.ec",
+  "script": "byequiv (:    ={glob A, glob Ob}\n             /\\ x{1} = q - 1\n             ==>    (HybOrcl.l{1} <= q) = (Count.c{2} <= q)\n                 /\\ (   Count.c{2} <= q\n                     =>    ={glob A, glob Ob, res}\n                        /\\ HybOrcl.l{1} = Count.c{2}))=> // [|/#].\n  proc.\n  call (: q < Count.c\n        ,    ={glob Ob}\n          /\\ HybOrcl.l0{1} = q - 1\n          /\\ HybOrcl.l{1} = Count.c{2}\n          /\\ 0 <= HybOrcl.l{1}\n        ,    HybOrcl.l0{1} = q - 1\n          /\\ q < HybOrcl.l{1}).\n  + by apply losslessA.\n  + proc; inline {2} Count.incr; wp.\n    if{1}.",
+  "goal": "-----------------------------------------------\n  forall &2,\n  q < Count.c{2} =>\n  phoare[ Ob.orclR {&1}:\n           HybOrcl.l0 = q - 1 /\\ q < HybOrcl.l ==>\n           HybOrcl.l0 = q - 1 /\\ q < HybOrcl.l] = 1%r\n\n\n  Goal #13\n  ------------------------------------------------------------------------\n  forall &1,\n  phoare[ Ob.orclR {&2}:\n           q < Count.c /\\ HybOrcl.l0{1} = q - 1 /\\ q < HybOrcl.l{1} ==>\n           q < Count.c /\\ HybOrcl.l0{1} = q - 1 /\\ q < HybOrcl.l{1}] = 1%r\n\n\n  Goal #14\n  ------------------------------------------------------------------------\n  &1 (left ) : {x : int, r : outputA}\n&2 (right) : {r : outputA}\n\npre =\n  ((glob A){1} = (glob A){2} /\\ (glob Ob){1} = (glob Ob){2}) /\\ x{1} = q - 1\n\nHybOrcl.l <- 0             (1)  Count.init()             \nHybOrcl.l0 <- x            (2)                           \n\npost =\n  (if q < Count.c{2} then HybOrcl.l0{1} = q - 1 /\\ q < HybOrcl.l{1}\n   else\n     true /\\\n     (glob A){1} = (glob A){2} /\\\n     (glob Ob){1} = (glob Ob){2} /\\\n     HybOrcl.l0{1} = q - 1 /\\ HybOrcl.l{1} = Count.c{2} /\\ 0 <= HybOrcl.l{1}) &&\n  forall (result_L result_R : outputA) (A_L : (glob A)) (Ob_L : (glob Ob))\n    (l_L : int) (A_R : (glob A)) (Ob_R : (glob Ob)) (c_R : int),\n    (if q < c_R then HybOrcl.l0{1} = q - 1 /\\ q < l_L\n     else\n       result_L = result_R /\\\n       A_L = A_R /\\\n       Ob_L = Ob_R /\\ HybOrcl.l0{1} = q - 1 /\\ l_L = c_R /\\ 0 <= l_L) =>\n    l_L <= q = c_R <= q /\\\n    (c_R <= q =>\n     (A_L = A_R /\\ Ob_L = Ob_R /\\ result_L = result_R) /\\ l_L = c_R)",
+  "kind": "phoare"
+ },
+ "dev/098": {
+  "name": "pr_collision",
+  "source": "easycrypt-src/theories/crypto/Birthday.eca",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[Exp(Sample, A).main() @ &m : ! uniq Sample.l] <=\n(q * (q - 1))%r / 2%r * mu1 uT maxu",
+  "kind": "pr"
+ },
+ "dev/099": {
+  "name": "weight_dfilter",
+  "source": "easycrypt-src/theories/distributions/Dfilter.ec",
+  "script": "rewrite dfilterE mu_and -addrA -opprB.",
+  "goal": "Current goal\n\nType variables: 'a\n\nd: 'a Distr.distr\nP: 'a -> bool\n------------------------------------------------------------------------\nweight d - (mu d (predU predT<:'a> (predC P)) - mu d (predC P)) =\nweight d - mu d P",
+  "kind": "ambient"
+ },
+ "dev/100": {
+  "name": "supp_dinter",
+  "source": "easycrypt-src/theories/distributions/DInterval.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\ni: int\nj: int\nx: int\n------------------------------------------------------------------------\nx \\in dinter i j <=> i <= x <= j",
+  "kind": "ambient"
+ },
+ "dev/101": {
+  "name": "big_eq_idm_filter",
+  "source": "easycrypt-src/theories/algebra/Bigop.eca",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\nP: 'a -> bool\nF: 'a -> t\ns: 'a list\n------------------------------------------------------------------------\n(forall (x : 'a), ! P x => F x = idm) => big predT<:'a> F s = big P F s\n\n\n[warning] [Challenge.eca:247] prover CVC5 exited with High failure (unrecognized prover answer)\n[warning] [Challenge.eca:247] prover CVC5 exited with High failure (unrecognized prover answer)\n[warning] [Challenge.eca:250] prover CVC5 exited with High failure (unrecognized prover answer)",
+  "kind": "ambient"
+ },
+ "dev/102": {
+  "name": "frngE",
+  "source": "easycrypt-src/theories/datatypes/FMap.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a, 'b\n\nm: ('a, 'b) fmap\n------------------------------------------------------------------------\nfrng m = oflist (to_seq (rng m))",
+  "kind": "ambient"
+ },
+ "dev/103": {
+  "name": "fsetDUr",
+  "source": "easycrypt-src/theories/datatypes/FSet.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\nA: 'a fset\nB: 'a fset\nC: 'a fset\n------------------------------------------------------------------------\nA `\\` (B `|` C) = A `\\` B `&` A `\\` C",
+  "kind": "ambient"
+ },
+ "dev/104": {
+  "name": "iter_cat_cat",
+  "source": "easycrypt-src/theories/looping/IterProc.eca",
+  "script": "proc*.",
+  "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\n------------------------------------------------------------------------\n&1 (left ) : {r : unit, l1, l2 : t list} [programs are in sync]\n&2 (right) : {r : unit, l1, l2 : t list}\n\npre =\n  (glob O){1} = (glob O){2} /\\\n  (l1{1}, l2{1}).`1 ++ (l1{1}, l2{1}).`2 =\n  (l1{2}, l2{2}).`1 ++ (l1{2}, l2{2}).`2\n\n(1)  r <@ Iter(O).iters(l1, l2)\n\npost = (glob O){1} = (glob O){2}",
+  "kind": "hoare"
+ },
+ "dev/105": {
+  "name": "Pr_Bl",
+  "source": "easycrypt-src/theories/encryption/Hybrid.ec",
+  "script": "have ->:\n      Pr[HybGame(A,Ob,L(Ob)).main() @ &m : p (glob A) (glob Ob) HybOrcl.l res]\n    = Pr[Bl.main() @ &m : p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q].",
+  "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n&m: {}\np: (glob A) -> (glob Ob) -> int -> outputA -> bool\n------------------------------------------------------------------------\nPr[HybGame(A, Ob, L(Ob)).main() @ &m : p (glob A) (glob Ob) HybOrcl.l res] =\nPr[Bl.main() @ &m : p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q]\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  Pr[Bl.main() @ &m : p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q] =\nPr[HybGame(A, Ob, L(Ob)).main() @ &m :\n   p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q]",
+  "kind": "pr"
+ },
+ "dev/106": {
+  "name": "pr_Sample_le_q2",
+  "source": "easycrypt-src/theories/crypto/Birthday.eca",
+  "script": "apply (ler_trans _ _ _ (pr_Sample_le &m)). \n    apply ler_wpmul2r; 1: by apply ge0_mu. ",
+  "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\n(q * (q - 1))%r / 2%r <= (q ^ 2)%r",
+  "kind": "ambient"
+ },
+ "dev/107": {
+  "name": "clamp_id",
+  "source": "easycrypt-src/theories/distributions/DBool.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\np: real\n------------------------------------------------------------------------\n0%r <= p <= 1%r => clamp p = p",
+  "kind": "ambient"
+ },
+ "dev/108": {
+  "name": "mu_mem_le",
+  "source": "easycrypt-src/theories/distributions/Mu_mem.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\ns: 'a fset\n------------------------------------------------------------------------\nforall (d : 'a Distr.distr) (bd : real),\n  (forall (x : 'a), x \\in s => mu1 d x <= bd) =>\n  mu d (mem s) <= (card s)%r * bd\n\n\n[warning] [Challenge.ec:12] prover CVC5 exited with High failure (unrecognized prover answer)",
+  "kind": "ambient"
+ },
+ "dev/109": {
+  "name": "dlist_dlist",
+  "source": "easycrypt-src/theories/distributions/DList.ec",
+  "script": "move=> ge0_m; elim: n => /= [|n ge0_n ih].\n- by rewrite !dlist0 // dmap_dunit.\nrewrite mulrDr /= [dlist d (m * n + m)]dlist_add //.",
+  "goal": "Current goal (remaining: 2)\n\nType variables: 'a\n\nd: 'a Distr.distr\nm: int\nge0_m: 0 <= m\nn: int\nge0_n: 0 <= n\nih: dmap (dlist (dlist d m) n) flatten<:'a> = dlist d (m * n)\n------------------------------------------------------------------------\n0 <= m * n\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  dmap (dlist (dlist d m) (n + 1)) flatten<:'a> =\ndmap (dlist d (m * n) `*` dlist d m)\n  (fun (p : 'a list * 'a list) => p.`1 ++ p.`2)\n\n[warning] [Challenge.ec:106] unused unfold: /\\o",
+  "kind": "ambient"
+ },
+ "dev/110": {
+  "name": "dinter_ll",
+  "source": "easycrypt-src/theories/distributions/DInterval.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\ni: int\nj: int\n------------------------------------------------------------------------\ni <= j => is_lossless (dinter i j)",
+  "kind": "ambient"
+ },
+ "dev/111": {
+  "name": "big_filter",
+  "source": "easycrypt-src/theories/algebra/Bigop.eca",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\nP: 'a -> bool\nF: 'a -> t\ns: 'a list\n------------------------------------------------------------------------\nbig predT<:'a> F (filter P s) = big P F s",
+  "kind": "ambient"
+ },
+ "dev/112": {
+  "name": "iters_perm",
+  "source": "easycrypt-src/theories/looping/IterProc.eca",
+  "script": "proc*.",
+  "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\n&1 (left ) : {r : unit, l1, l2 : t list}\n&2 (right) : {r : unit, l : t list}\n\npre =\n  perm_eq ((l1{1}, l2{1}).`1 ++ (l1{1}, l2{1}).`2) l{2} /\\\n  (glob O){1} = (glob O){2}\n\nr <@ Iter(O).iters(l1, l2)  (1)  r <@ Iter(O).iter(l)     \n\npost = (glob O){1} = (glob O){2}",
+  "kind": "hoare"
+ },
+ "dev/113": {
+  "name": "GLB_WL",
+  "source": "easycrypt-src/theories/encryption/Hybrid.ec",
+  "script": "byequiv (: ={glob A, glob Ob}\n             ==>    ={glob A, glob Ob,glob HybOrcl}\n                 /\\ res{1} = snd res{2}\n                 /\\ Count.c{1} <= 1)=> //.\n  proc.\n  inline {1} HybGame(A, Ob, OrclCount(L(Ob))).main.\n  inline {2} HybGameFixed(L(Ob)).work.\n  wp; call (:    ={glob Ob, glob HybOrcl}\n              /\\ Count.c{1} = (HybOrcl.l0{1} < HybOrcl.l{1}) ? 1 : 0).\n  + proc; wp.",
+  "goal": "b Ob){1} = (glob Ob){2} /\\\n   (HybOrcl.l{1}, HybOrcl.l0{1}) = (HybOrcl.l{2}, HybOrcl.l0{2})) /\\\n  Count.c{1} = if HybOrcl.l0{1} < HybOrcl.l{1} then 1 else 0\n\n    Ob.orclR ~ Ob.orclR \n\npost =\n  res{1} = res{2} /\\\n  ((glob Ob){1} = (glob Ob){2} /\\\n   (HybOrcl.l{1}, HybOrcl.l0{1}) = (HybOrcl.l{2}, HybOrcl.l0{2})) /\\\n  Count.c{1} = if HybOrcl.l0{1} < HybOrcl.l{1} then 1 else 0\n\n\n  Goal #5\n  ------------------------------------------------------------------------\n  &1 (left ) : {r, r0 : outputA}\n&2 (right) : {x, x0 : int, r, r0 : outputA}\n\npre = (glob A){1} = (glob A){2} /\\ (glob Ob){1} = (glob Ob){2}\n\nCount.init()                      (1)  x <$ [0..max 0 (q - 1)]  \nHybOrcl.l0 <$ [0..max 0 (q - 1)]  (2)  x0 <- x                  \nHybOrcl.l <- 0                    (3)  HybOrcl.l <- 0           \n                                  (4)  HybOrcl.l0 <- x0         \n\npost =\n  (true /\\\n   (glob A){1} = (glob A){2} /\\\n   ((glob Ob){1} = (glob Ob){2} /\\\n    (HybOrcl.l{1}, HybOrcl.l0{1}) = (HybOrcl.l{2}, HybOrcl.l0{2})) /\\\n   Count.c{1} = if HybOrcl.l0{1} < HybOrcl.l{1} then 1 else 0) &&\n  forall (result_L result_R : outputA) (A_L : (glob A)) (Ob_L : (glob Ob))\n    (c_L l_L : int) (A_R : (glob A)) (Ob_R : (glob Ob)) (l_R : int),\n    (result_L = result_R /\\\n     A_L = A_R /\\\n     (Ob_L = Ob_R /\\ (l_L, HybOrcl.l0{1}) = (l_R, HybOrcl.l0{2})) /\\\n     c_L = if HybOrcl.l0{1} < l_L then 1 else 0) =>\n    (A_L = A_R /\\ Ob_L = Ob_R /\\ (l_L, HybOrcl.l0{1}) = (l_R, HybOrcl.l0{2})) /\\\n    result_L = (x{2}, result_R).`2 /\\ c_L <= 1",
+  "kind": "equiv"
+ },
+ "dev/114": {
+  "name": "pr_Sample_le",
+  "source": "easycrypt-src/theories/crypto/Birthday.eca",
+  "script": "fel 1 (size Sample.l) (fun x, x%r * mu1 uT maxu) q (!uniq Sample.l) []=> //.\n    + by rewrite -Bigreal.BRA.mulr_suml  Bigreal.sumidE 1:ge0_q.\n    + by inline*; auto.\n    + proc;wp; rnd (mem Sample.l); last by move=> &hr />; smt(size_ge0 ge0_mu1).",
+  "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nContext : hr: {r : T}\n\npre =\n  ((0 <= size Sample.l /\\ size Sample.l < q) /\\ ! ! uniq Sample.l) /\\ true\n\n\npost =\n  mu uT (mem Sample.l) <= (size Sample.l)%r * mu1 uT maxu &&\n  forall (v : T), v \\in uT => ! uniq (v :: Sample.l) => v \\in Sample.l\n\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  forall (c : int),\n  hoare[ Sample.s : true /\\ c = size Sample.l ==> c < size Sample.l ]",
+  "kind": "hoare"
+ },
+ "dev/115": {
+  "name": "mem_fdom",
+  "source": "easycrypt-src/theories/datatypes/FMap.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a, 'b\n\nm: ('a, 'b) fmap\nx: 'a\n------------------------------------------------------------------------\nx \\in fdom m <=> x \\in m",
+  "kind": "ambient"
+ },
+ "dev/116": {
+  "name": "mem_pick",
+  "source": "easycrypt-src/theories/datatypes/FSet.ec",
+  "script": "move=> /(contra _ _ (elems_eq_fset0 A)); rewrite pickE memE.",
+  "goal": "Current goal\n\nType variables: 'a\n\nA: 'a fset\n------------------------------------------------------------------------\nelems A <> [] => head witness<:'a> (elems A) \\in elems A",
+  "kind": "ambient"
+ },
+ "dev/117": {
+  "name": "dboolE",
+  "source": "easycrypt-src/theories/distributions/DBool.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\nE: bool -> bool\n------------------------------------------------------------------------\nmu dbool E =\n(if E true then 1%r / 2%r else 0%r) + if E false then 1%r / 2%r else 0%r",
+  "kind": "ambient"
+ },
+ "dev/118": {
+  "name": "dlist_uni",
+  "source": "easycrypt-src/theories/distributions/DList.ec",
+  "script": "case (n < 0)=> [Hlt0 Hu xs ys| /lezNgt Hge0 Hu xs ys].\n+ rewrite !supp_dlist0 ?ltzW //.\nrewrite !supp_dlist // => -[eqxs Hxs] [eqys Hys].\nrewrite !dlist1E // eqxs eqys /=;move: eqys;rewrite -eqxs => {eqxs}.",
+  "goal": "Current goal\n\nType variables: 'a\n\nd: 'a Distr.distr\nn: int\nHge0: 0 <= n\nHu: is_uniform d\nxs: 'a list\nys: 'a list\nHxs: all (support d) xs\nHys: all (support d) ys\n------------------------------------------------------------------------\nsize ys = size xs =>\nbig predT<:'a> (fun (x : 'a) => mu1 d x) xs =\nbig predT<:'a> (fun (x : 'a) => mu1 d x) ys\n\n\n[warning] [Challenge.ec:106] unused unfold: /\\o",
+  "kind": "ambient"
+ },
+ "dev/119": {
+  "name": "dinterE",
+  "source": "easycrypt-src/theories/distributions/DInterval.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\ni: int\nj: int\nP: int -> bool\n------------------------------------------------------------------------\nmu (dinter i j) P =\n(size (filter P (range i (j + 1))))%r / (max 0 (j - i + 1))%r",
+  "kind": "ambient"
+ },
+ "dev/120": {
+  "name": "iters_ll",
+  "source": "easycrypt-src/theories/looping/IterProc.eca",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\n------------------------------------------------------------------------\nislossless O.f => islossless Iter(O).iters",
+  "kind": "ambient"
+ },
+ "dev/121": {
+  "name": "Hybrid_restr_div",
+  "source": "easycrypt-src/theories/encryption/Hybrid.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\np: (glob A) -> (glob Ob) -> int -> outputA -> bool\n------------------------------------------------------------------------\nq <> 0 =>\nPr[HybGame(A, Ob, L(Ob)).main() @ &m : p (glob A) (glob Ob) HybOrcl.l res] -\nPr[HybGame(A, Ob, R(Ob)).main() @ &m : p (glob A) (glob Ob) HybOrcl.l res] =\n1%r / q%r *\n(Pr[Ln(Ob, A).main() @ &m : p (glob A) (glob Ob) Count.c res] -\n Pr[Rn(Ob, A).main() @ &m : p (glob A) (glob Ob) Count.c res])",
+  "kind": "pr"
+ },
+ "dev/122": {
+  "name": "iter_swap",
+  "source": "easycrypt-src/theories/looping/IterProc.eca",
+  "script": "elim: s1=> /= [|i' s1 Hrec]; 1:by sim.\n  proc*.\n  rewrite equiv[{1} 1 (iter_cat O) ([i; i'], s1 ++ s2)].\n  rewrite equiv[{2} 1 (iter_cat O) ([i'], s1 ++ i :: s2)].\n  inline {1} Iter(O).iters; sp.\n  rewrite equiv[{1} 1 -(iter_12_eq O) (i, i')].\n  rewrite equiv[{1} 1 iter2_eq].",
+  "goal": "Current goal\n\nType variables: <none>\n\ni: t\ns2: t list\ni': t\ns1: t list\nHrec: equiv[ Iter(O).iter  ~ Iter(O).iter :\n              arg{1} = i :: (s1 ++ s2) /\\\n              arg{2} = s1 ++ i :: s2 /\\ (glob O){1} = (glob O){2} ==>\n              (glob O){1} = (glob O){2}]\n------------------------------------------------------------------------\n&1 (left ) : {r : unit, l, l1, l2 : t list}\n&2 (right) : {r : unit, l : t list}\n\npre =\n  l1{1} = [i; i'] /\\\n  l2{1} = s1 ++ s2 /\\\n  l{1} = i :: i' :: (s1 ++ s2) /\\\n  l{2} = i' :: (s1 ++ i :: s2) /\\ (glob O){1} = (glob O){2}\n\nIter(O).iter_21(i, i')     (1)  Iter(O).iters([i'], s1 ++ i :: s2)\nIter(O).iter(l2)           (2)                                    \n\npost = (glob O){1} = (glob O){2}",
+  "kind": "equiv"
+ },
+ "dev/123": {
+  "name": "partition_big",
+  "source": "easycrypt-src/theories/algebra/Bigop.eca",
+  "script": "move=> uq_s'; elim: s => /~= [|x xs ih] hm.\n  by rewrite big_nil big1_eq.\nrewrite big_cons; case: (P x) => /= [Px|PxN]; last first.\n  rewrite ih //; 1: by move=> y y_xs; apply/hm; rewrite y_xs.\n  by apply/eq_bigr=> i _ /=; rewrite big_cons /= PxN.\nhave := hm x; rewrite Px /= => -[s'_px Qpx]; apply/eq_sym.",
+  "goal": "Current goal\n\nType variables: 'a, 'b\n\npx: 'a -> 'b\nP: 'a -> bool\nQ: 'b -> bool\nF: 'a -> t\ns': 'b list\nuq_s': uniq s'\nx: 'a\nxs: 'a list\nih: (forall (x0 : 'a), x0 \\in xs => P x0 => (px x0 \\in s') /\\ Q (px x0)) =>\n    big P F xs =\n    big Q (fun (x0 : 'b) => big (fun (y : 'a) => P y /\\ px y = x0) F xs) s'\nhm: forall (x0 : 'a),\n      x0 = x \\/ (x0 \\in xs) => P x0 => (px x0 \\in s') /\\ Q (px x0)\nPx: P x\ns'_px: px x \\in s'\nQpx: Q (px x)\n------------------------------------------------------------------------\nbig Q (fun (x0 : 'b) => big (fun (y : 'a) => P y /\\ px y = x0) F (x :: xs))\n  s' =\nF x + big P F xs\n\n\n[warning] [Challenge.eca:247] prover CVC5 exited with High failure (unrecognized prover answer)\n[warning] [Challenge.eca:247] prover CVC5 exited with High failure (unrecognized prover answer)",
+  "kind": "ambient"
+ },
+ "dev/124": {
+  "name": "find_map",
+  "source": "easycrypt-src/theories/datatypes/FMap.ec",
+  "script": "rewrite !findE fdom_map; congr; apply find_eq_in => x /=.",
+  "goal": "Current goal\n\nType variables: 'a, 'b, 'c\n\nm: ('a, 'b) fmap\nf: 'a -> 'b -> 'c\nP: 'a -> 'c -> bool\nx: 'a\n------------------------------------------------------------------------\nx \\in elems (fdom m) => P x (oget (map f m).[x]) <=> P x (f x (oget m.[x]))",
+  "kind": "ambient"
+ },
+ "dev/125": {
+  "name": "fsetIA",
+  "source": "easycrypt-src/theories/datatypes/FSet.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\nA: 'a fset\nB: 'a fset\nC: 'a fset\n------------------------------------------------------------------------\nA `&` (B `&` C) = A `&` B `&` C",
+  "kind": "ambient"
+ },
+ "dev/126": {
+  "name": "dlist0E",
+  "source": "easycrypt-src/theories/distributions/DList.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: 'a\n\nn: int\nd: 'a Distr.distr\nP: 'a list -> bool\n------------------------------------------------------------------------\nn <= 0 => mu (dlist d n) P = b2r (P [])\n\n\n[warning] [Challenge.ec:106] unused unfold: /\\o",
+  "kind": "ambient"
+ },
+ "dev/127": {
+  "name": "dinter1E",
+  "source": "easycrypt-src/theories/distributions/DInterval.ec",
+  "script": "",
+  "goal": "Current goal\n\nType variables: <none>\n\ni: int\nj: int\nx: int\n------------------------------------------------------------------------\nmu1 (dinter i j) x = if i <= x <= j then 1%r / (j - i + 1)%r else 0%r",
+  "kind": "ambient"
+ }
+}

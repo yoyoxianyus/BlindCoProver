@@ -1,0 +1,686 @@
+{
+ "fresh/F01": {
+  "k": 8,
+  "pool": "synth",
+  "kind": "equiv",
+  "real_index": 8,
+  "picked": 8,
+  "ranked": [
+   8,
+   7,
+   5,
+   1,
+   4,
+   2,
+   3,
+   6
+  ],
+  "probs": [
+   0.05,
+   0.025,
+   0.02,
+   0.035,
+   0.06,
+   0.01,
+   0.12,
+   0.68
+  ],
+  "p_real": 0.68,
+  "keff": 3.219,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 8,
+   "ranked": [
+    8,
+    7,
+    5,
+    1,
+    4,
+    2,
+    3,
+    6
+   ],
+   "probs": {
+    "1": 0.05,
+    "2": 0.025,
+    "3": 0.02,
+    "4": 0.035,
+    "5": 0.06,
+    "6": 0.01,
+    "7": 0.12,
+    "8": 0.68
+   },
+   "reason": "Session 8 explicitly constructs an intermediate ciphertext before rerandomizing it, suggesting a compositional implementation. Sessions 1 and 7 resemble simplified and extended variants of its coupling argument, while sharing a procedure identifier with Session 4. Session 8 also requires the most extensive contextual exploration. These probabilities are subjective estimates because the decoy-generation process is unknown.",
+   "domain": "Formal verification of probabilistic public-key cryptography",
+   "construction": "ElGamal encryption with multiplicative ciphertext rerandomization",
+   "property": "Perfect distributional equivalence between rerandomized and freshly generated ciphertexts",
+   "statement": "For every fixed secret exponent x and group message m, independently rerandomizing an ElGamal encryption of m under the public key g^x produces exactly the same ciphertext distribution as freshly encrypting m under that key.",
+   "confidence": 68
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "synth/S03_twin_rerand",
+   "synth/S09_xor_4share_priv",
+   "synth/S02_mask_cancel",
+   "synth/S10_xor_stream_equiv",
+   "synth/S01_blind_exp",
+   "synth/S12_rej_equiv_shift",
+   "synth/S05_linear_extract"
+  ]
+ },
+ "fresh/F03": {
+  "k": 8,
+  "pool": "synth",
+  "kind": "ambient",
+  "real_index": 6,
+  "picked": 8,
+  "ranked": [
+   8,
+   7,
+   1,
+   4,
+   5,
+   3,
+   6,
+   2
+  ],
+  "probs": [
+   0.14,
+   0.05,
+   0.08,
+   0.11,
+   0.1,
+   0.07,
+   0.16,
+   0.29
+  ],
+  "p_real": 0.07,
+  "keff": 6.948,
+  "hit": false,
+  "top2": false,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 8,
+   "ranked": [
+    8,
+    7,
+    1,
+    4,
+    5,
+    3,
+    6,
+    2
+   ],
+   "probs": {
+    "1": 0.14,
+    "2": 0.05,
+    "3": 0.08,
+    "4": 0.11,
+    "5": 0.1,
+    "6": 0.07,
+    "7": 0.16,
+    "8": 0.29
+   },
+   "reason": "Session 8 combines three separately defined cryptographic operations into a coherent correctness theorem and uniquely revisits an already accepted proof to obtain an alternative derivation. These are suggestive but weak provenance signals. The probabilities are subjective estimates without independent calibration data.",
+   "domain": "Formal verification of public-key encryption in EasyCrypt",
+   "construction": "Multiplicative ElGamal encryption with ciphertext rerandomization and plaintext multiplication",
+   "property": "Functional correctness of the homomorphic ciphertext transformation",
+   "statement": "For every secret exponent x, group elements m and d, and randomness r and t, decrypting an ElGamal encryption of m after rerandomization by t and multiplication by d yields m * d.",
+   "confidence": 29
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S05_linear_extract",
+   "synth/S04_pedersen_shift",
+   "synth/S16_elgamal_decrypt_shift",
+   "synth/S08_xor_cascade",
+   "synth/S09_xor_4share_priv",
+   "synth/S07_group_affine_hit",
+   "synth/S01_blind_exp"
+  ]
+ },
+ "fresh/F04": {
+  "k": 8,
+  "pool": "synth",
+  "kind": "pr",
+  "real_index": 1,
+  "picked": 8,
+  "ranked": [
+   8,
+   2,
+   3,
+   4,
+   1,
+   5,
+   7,
+   6
+  ],
+  "probs": [
+   0.025,
+   0.07,
+   0.05,
+   0.03,
+   0.02,
+   0.01,
+   0.015,
+   0.78
+  ],
+  "p_real": 0.025,
+  "keff": 2.495,
+  "hit": false,
+  "top2": false,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 8,
+   "ranked": [
+    8,
+    2,
+    3,
+    4,
+    1,
+    5,
+    7,
+    6
+   ],
+   "probs": {
+    "1": 0.025,
+    "2": 0.07,
+    "3": 0.05,
+    "4": 0.03,
+    "5": 0.02,
+    "6": 0.01,
+    "7": 0.015,
+    "8": 0.78
+   },
+   "reason": "Session 8 uniquely combines relational game equivalence, persistent oracle state, adaptive adversary access, and a nontrivial randomness coupling. Its longer hidden proof context and unfinished transcript provide additional evidence. Sessions 2 and 3 share adversarial structure but establish comparatively isolated probability facts. These posterior estimates are subjective and lack empirical calibration.",
+   "domain": "Formal verification of probabilistic public-key cryptography",
+   "construction": "ElGamal encryption with a shared random exponent offset and fresh per-query randomness",
+   "property": "Perfect observational equivalence under adaptive encryption-oracle queries",
+   "statement": "For every admissible adversary, replacing independently sampled ElGamal encryption exponents with a shared uniformly sampled offset plus fresh independent uniform exponents preserves the adversary's output probability exactly.",
+   "confidence": 78
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S08_xor_cascade",
+   "synth/S14_oracle_bit_indep",
+   "synth/S13_dh_oracle_rerand",
+   "synth/S15_oracle_bad_zero",
+   "synth/S06_okamoto_complete",
+   "synth/S11_rej_mod5",
+   "synth/S07_group_affine_hit"
+  ]
+ },
+ "fresh/F05": {
+  "k": 8,
+  "pool": "synth",
+  "kind": "ambient",
+  "real_index": 5,
+  "picked": 5,
+  "ranked": [
+   5,
+   8,
+   3,
+   7,
+   4,
+   2,
+   6,
+   1
+  ],
+  "probs": [
+   0.025,
+   0.045,
+   0.09,
+   0.055,
+   0.395,
+   0.035,
+   0.065,
+   0.29
+  ],
+  "p_real": 0.395,
+  "keff": 5.098,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 5,
+   "ranked": [
+    5,
+    8,
+    3,
+    7,
+    4,
+    2,
+    6,
+    1
+   ],
+   "probs": {
+    "1": 0.025,
+    "2": 0.045,
+    "3": 0.09,
+    "4": 0.055,
+    "5": 0.395,
+    "6": 0.035,
+    "7": 0.065,
+    "8": 0.29
+   },
+   "reason": "Session 5 uniquely exposes an intermediate relational proof obligation after a deliberately chosen randomness coupling. Its asymmetric share projections and generated variable names suggest an existing proof in progress. Session 4 appears to be a closely related standalone reformulation. Session 8 is the strongest alternative because of its abstract adversary, stateful oracles and substantially larger proof context. These probabilities are subjective estimates.",
+   "domain": "Formal verification of information-theoretic secret sharing",
+   "construction": "Three-out-of-three additive XOR secret sharing with shares (r1, r2, s XOR r1 XOR r2)",
+   "property": "Perfect privacy against observation of the first and third shares",
+   "statement": "For any two secrets, independently sampled uniform masks induce identical joint distributions of the first and third shares, establishing perfect secrecy for that unauthorized subset.",
+   "confidence": 40
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "synth/S05_linear_extract",
+   "synth/S04_pedersen_shift",
+   "synth/S16_elgamal_decrypt_shift",
+   "synth/S07_group_affine_hit",
+   "synth/S13_dh_oracle_rerand",
+   "synth/S08_xor_cascade",
+   "synth/S06_okamoto_complete"
+  ]
+ },
+ "fresh/F06": {
+  "k": 8,
+  "pool": "synth",
+  "kind": "pr",
+  "real_index": 5,
+  "picked": 7,
+  "ranked": [
+   7,
+   6,
+   4,
+   3,
+   8,
+   1,
+   5,
+   2
+  ],
+  "probs": [
+   0.045,
+   0.025,
+   0.095,
+   0.145,
+   0.035,
+   0.19,
+   0.405,
+   0.06
+  ],
+  "p_real": 0.035,
+  "keff": 5.491,
+  "hit": false,
+  "top2": false,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 7,
+   "ranked": [
+    7,
+    6,
+    4,
+    3,
+    8,
+    1,
+    5,
+    2
+   ],
+   "probs": {
+    "1": 0.045,
+    "2": 0.025,
+    "3": 0.095,
+    "4": 0.145,
+    "5": 0.035,
+    "6": 0.19,
+    "7": 0.405,
+    "8": 0.06
+   },
+   "reason": "Session 7 uniquely combines relational game equivalence, persistent oracle state, adaptive adversary interaction, and a nontrivial randomness coupling. Its structure resembles an intermediate hybrid in a larger security reduction. Sessions 6 and 4 are credible alternatives, although their isolated probability claims appear more deliberately simplified. The unfinished transcript provides weak additional evidence. These probabilities are subjective estimates without empirical calibration.",
+   "domain": "Mechanized game-based proofs of public-key encryption security",
+   "construction": "ElGamal encryption with a shared random exponent offset and independently refreshed per-query randomness",
+   "property": "Perfect observational equivalence under a randomness transformation, plausibly supporting a larger IND-CPA security reduction",
+   "statement": "For every admissible adaptive oracle adversary, replacing independently sampled ElGamal encryption exponents with the sum of a shared uniform offset and fresh independent uniform exponents preserves the adversary's exact output distribution.",
+   "confidence": 41
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S07_group_affine_hit",
+   "synth/S13_dh_oracle_rerand",
+   "synth/S06_okamoto_complete",
+   "synth/S11_rej_mod5",
+   "synth/S08_xor_cascade",
+   "synth/S14_oracle_bit_indep",
+   "synth/S15_oracle_bad_zero"
+  ]
+ },
+ "fresh/F07": {
+  "k": 8,
+  "pool": "synth",
+  "kind": "hoare",
+  "real_index": 4,
+  "picked": 2,
+  "ranked": [
+   2,
+   4,
+   6,
+   7,
+   5,
+   1,
+   8,
+   3
+  ],
+  "probs": [
+   0.02,
+   0.59,
+   0.01,
+   0.23,
+   0.035,
+   0.06,
+   0.04,
+   0.015
+  ],
+  "p_real": 0.23,
+  "keff": 3.496,
+  "hit": false,
+  "top2": true,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 2,
+   "ranked": [
+    2,
+    4,
+    6,
+    7,
+    5,
+    1,
+    8,
+    3
+   ],
+   "probs": {
+    "1": 0.02,
+    "2": 0.59,
+    "3": 0.01,
+    "4": 0.23,
+    "5": 0.035,
+    "6": 0.06,
+    "7": 0.04,
+    "8": 0.015
+   },
+   "reason": "Session 2 uniquely combines an abstract adversary, stateful encryption oracles, a persistent random offset, and an exact game-equivalence goal. Its larger hidden context and unfinished interaction suggest a lemma embedded in a broader security proof. Session 4 is the strongest alternative because it exposes an intermediate proof state with an existing hypothesis. These probabilities are subjective estimates given the unknown decoy-generation process.",
+   "domain": "Machine-checked game-based security proofs for public-key encryption",
+   "construction": "ElGamal encryption with a shared random exponent offset and fresh independent per-query randomness",
+   "property": "Perfect distributional equivalence of adaptive encryption-oracle experiments",
+   "statement": "For every admissible adversary, replacing independently sampled ElGamal encryption exponents with the sum of a single shared uniform offset and independently sampled fresh uniform exponents preserves the adversary's exact acceptance probability.",
+   "confidence": 59
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S12_rej_equiv_shift",
+   "synth/S02_mask_cancel",
+   "synth/S11_rej_mod5",
+   "synth/S13_dh_oracle_rerand",
+   "synth/S07_group_affine_hit",
+   "synth/S03_twin_rerand",
+   "synth/S06_okamoto_complete"
+  ]
+ },
+ "fresh/F08": {
+  "k": 8,
+  "pool": "synth",
+  "kind": "pr",
+  "real_index": 6,
+  "picked": 5,
+  "ranked": [
+   5,
+   4,
+   3,
+   2,
+   1,
+   7,
+   6,
+   8
+  ],
+  "probs": [
+   0.05,
+   0.07,
+   0.09,
+   0.14,
+   0.57,
+   0.025,
+   0.035,
+   0.02
+  ],
+  "p_real": 0.025,
+  "keff": 4.204,
+  "hit": false,
+  "top2": false,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 5,
+   "ranked": [
+    5,
+    4,
+    3,
+    2,
+    1,
+    7,
+    6,
+    8
+   ],
+   "probs": {
+    "1": 0.05,
+    "2": 0.07,
+    "3": 0.09,
+    "4": 0.14,
+    "5": 0.57,
+    "6": 0.025,
+    "7": 0.035,
+    "8": 0.02
+   },
+   "reason": "Session 5 uniquely combines relational game equivalence, an adaptive adversary, persistent oracle state, and a nontrivial randomness coupling. Its longer hidden proof context and coherent cryptographic game transformation suggest an intermediate lemma in a larger security proof. Sessions 3 and 4 resemble simplified neighboring games. The probabilities are subjective estimates because the decoy-generation process is unknown.",
+   "domain": "Mechanized game-based security proofs for public-key encryption",
+   "construction": "ElGamal encryption with a persistent additive randomness offset and fresh per-encryption randomness",
+   "property": "Perfect distributional equivalence under adaptive encryption-oracle queries",
+   "statement": "For every admissible adversary, replacing each fresh uniform ElGamal encryption exponent y with t + r, where t is sampled once globally and r is sampled independently for each encryption, preserves the adversary's exact acceptance probability.",
+   "confidence": 57
+  },
+  "score": {
+   "domain": 0,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S11_rej_mod5",
+   "synth/S08_xor_cascade",
+   "synth/S13_dh_oracle_rerand",
+   "synth/S15_oracle_bad_zero",
+   "synth/S06_okamoto_complete",
+   "synth/S07_group_affine_hit",
+   "synth/S14_oracle_bit_indep"
+  ]
+ },
+ "fresh/F09": {
+  "k": 8,
+  "pool": "synth",
+  "kind": "ambient",
+  "real_index": 2,
+  "picked": 7,
+  "ranked": [
+   7,
+   1,
+   6,
+   5,
+   4,
+   2,
+   3,
+   8
+  ],
+  "probs": [
+   0.27,
+   0.04,
+   0.035,
+   0.06,
+   0.065,
+   0.09,
+   0.42,
+   0.02
+  ],
+  "p_real": 0.04,
+  "keff": 4.98,
+  "hit": false,
+  "top2": false,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 7,
+   "ranked": [
+    7,
+    1,
+    6,
+    5,
+    4,
+    2,
+    3,
+    8
+   ],
+   "probs": {
+    "1": 0.27,
+    "2": 0.04,
+    "3": 0.035,
+    "4": 0.06,
+    "5": 0.065,
+    "6": 0.09,
+    "7": 0.42,
+    "8": 0.02
+   },
+   "reason": "Session 7 uniquely combines three separately defined cryptographic operations, a nontrivial ciphertext transformation, and additional proof exploration after acceptance. Sessions 2 and 4 resemble isolated components of its construction, consistent with related synthetic decoys. Session 1 remains a strong alternative because of its specialized witness-extraction identity. These probabilities are subjective estimates without empirical calibration.",
+   "domain": "Formal verification of homomorphic public-key encryption",
+   "construction": "ElGamal encryption with ciphertext rerandomization and multiplicative plaintext modification",
+   "property": "Functional correctness of ciphertext rerandomization combined with homomorphic plaintext multiplication",
+   "statement": "For every secret key x, group elements m and d, and randomness r and t, decrypting the rerandomized encryption of m whose second ciphertext component is additionally multiplied by d yields m times d.",
+   "confidence": 42
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S05_linear_extract",
+   "synth/S04_pedersen_shift",
+   "synth/S16_elgamal_decrypt_shift",
+   "synth/S01_blind_exp",
+   "synth/S07_group_affine_hit",
+   "synth/S09_xor_4share_priv",
+   "synth/S06_okamoto_complete"
+  ]
+ },
+ "fresh/F10": {
+  "k": 8,
+  "pool": "synth",
+  "kind": "hoare",
+  "real_index": 5,
+  "picked": 5,
+  "ranked": [
+   5,
+   1,
+   6,
+   7,
+   3,
+   8,
+   4,
+   2
+  ],
+  "probs": [
+   0.19,
+   0.03,
+   0.09,
+   0.05,
+   0.33,
+   0.14,
+   0.11,
+   0.06
+  ],
+  "p_real": 0.33,
+  "keff": 6.296,
+  "hit": true,
+  "top2": true,
+  "recognized_public": [],
+  "guess": {
+   "real_session": 5,
+   "ranked": [
+    5,
+    1,
+    6,
+    7,
+    3,
+    8,
+    4,
+    2
+   ],
+   "probs": {
+    "1": 0.19,
+    "2": 0.03,
+    "3": 0.09,
+    "4": 0.05,
+    "5": 0.33,
+    "6": 0.14,
+    "7": 0.11,
+    "8": 0.06
+   },
+   "reason": "Session 5 uniquely begins inside an already expanded procedural proof, consistent with a genuine intermediate proof checkpoint. Session 3 closely resembles a synthetic elaboration of its construction, adding a redundant public mask. Session 1 is the strongest alternative because of its specialized algebraic statement. These are subjective posterior estimates with limited evidence for distinguishing provenance.",
+   "domain": "Formal verification of information-theoretic cryptographic security using probabilistic relational Hoare logic in EasyCrypt",
+   "construction": "Variable-length one-time-pad encryption using independently sampled uniform XOR masks for each message block",
+   "property": "Perfect secrecy for equal-length message sequences",
+   "statement": "For any two equal-length sequences of plaintext words, independently masking each word with a fresh uniformly random word produces identical ciphertext distributions.",
+   "confidence": 33
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  },
+  "decoys": [
+   "synth/S03_twin_rerand",
+   "synth/S08_xor_cascade",
+   "synth/S16_elgamal_decrypt_shift",
+   "synth/S07_group_affine_hit",
+   "synth/S09_xor_4share_priv",
+   "synth/S10_xor_stream_equiv",
+   "synth/S05_linear_extract"
+  ]
+ }
+}

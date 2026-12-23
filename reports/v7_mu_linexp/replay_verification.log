@@ -1,0 +1,111 @@
+Timestamp: 2026-12-23 14:46:54 CST
+EasyCrypt --version (rc=1): Error: <REPO_ROOT>/.work/opamroot/cra/bin/easycrypt: unknown option '--version'.
+
+Usage: <REPO_ROOT>/.work/opamroot/cra/bin/easycrypt [command] [options...] [args...]
+
+* Available commands: compile, llm, cli, config, runtest, why3config, docgen
+
+* Global options
+
+  -why3      why3 configuration file
+  -reloc     <for internal use>
+  -no-evict  Don't evict given prover
+  -help      Display this list of options
+  --help     Display this list of options
+
+  + any option of the following groups: loader
+
+* [compile] (Check an EasyCrypt file)
+
+  -gcstats  Display GC statistics
+  -tstats   Save timing statistics to <file>
+  -script   Computer-friendly output
+  -no-eco   Do not cache verification results
+  -trace    Save all goals & messages in .eco
+  -compact  <internal>
+
+  + any option of the following groups: loader, provers
+
+* [llm] (LLM-friendly batch compilation)
+
+  -lastgoals  Print last unproved goals on failure
+  -upto       Compile up to LINE or LINE:COL and print goals
+
+  + any option of the following groups: loader, provers
+
+* [cli] (Run EasyCrypt top-level)
+
+  -emacs  Output format set to <emacs>
+
+  + any option of the following groups: loader, provers
+
+* [config] (Print EasyCrypt configuration)
+
+* [runtest] (Run a test-suite)
+
+  -report    dump result to <report>
+  -jobs      number of parallel jobs to run
+  -raw-args  <internal>
+
+  + any option of the following groups: loader, provers
+
+* [why3config] (Configure why3)
+
+* [docgen] (Generate documentation)
+
+  -outdir  Output documentation files in <dir>
+
+* group [provers] (Options related to provers)
+
+  -p            Add a prover to the set of provers
+  -max-provers  Maximum number of prover running in the same time
+  -quorum       Set prover quorum
+  -timeout      Set the SMT timeout
+  -cpu-factor   Set the timeout CPU factor
+  -check-all    Force checking all files
+  -pragmas      Comma-separated list of pragmas
+  -pp-width     pretty-printing width
+  -profile      Collect some profiling informations
+  -server       Connect to an external Why3 server
+
+* group [loader] (Options related to loader)
+
+  -I      Add <dir> to the list of include directories
+  -R      Recursively add <dir> to the list of include directories
+  -boot   Don't load prelude
+
+=== cra/mu_linexp/MU_LinExp_HybridKEM_Bsem_verified.ec ===
+SHA256: 4dc2d40e7ea2050feb34c265ddf1d1bdd1842e00e8cf0cce5c383dd580a4243e
+Lines: 1550
+Command: DYLD_LIBRARY_PATH=.work/native/lib PATH=.work/opamroot/cra/bin:.work/cvc5-macOS-arm64-static/bin:$PATH <REPO_ROOT>/.work/opamroot/cra/bin/easycrypt compile -no-eco -script -why3 <REPO_ROOT>/.work/why3.conf -p Z3 -p CVC5 -timeout 3 <REPO_ROOT>/cra/mu_linexp/MU_LinExp_HybridKEM_Bsem_verified.ec
+Exit code: 0
+Elapsed: 17.05s
+Stderr tail: .00
+P 1538 55642 0.98975 -1.00 -1.00
+P 1540 55726 0.99125 -1.00 -1.00
+P 1542 55821 0.99294 -1.00 -1.00
+P 1544 55961 0.99543 -1.00 -1.00
+P 1545 56013 0.99635 -1.00 -1.00
+P 1548 56179 0.99931 -1.00 -1.00
+P 1549 56186 0.99943 -1.00 -1.00
+P 1551 56218 1.00000 -1.00 -1.00
+P 1551 56218 1.00000 -1.00 -1.00
+Stdout tail: []
+
+=== cra/mu_linexp/MU_LinExp_HybridKEM_E_verified.ec ===
+SHA256: 259f4cf183795a69a6fda1bd308a9246c25e674765eb99708115068710e7ba1b
+Lines: 1448
+Command: DYLD_LIBRARY_PATH=.work/native/lib PATH=.work/opamroot/cra/bin:.work/cvc5-macOS-arm64-static/bin:$PATH <REPO_ROOT>/.work/opamroot/cra/bin/easycrypt compile -no-eco -script -why3 <REPO_ROOT>/.work/why3.conf -p Z3 -p CVC5 -timeout 3 <REPO_ROOT>/cra/mu_linexp/MU_LinExp_HybridKEM_E_verified.ec
+Exit code: 0
+Elapsed: 13.93s
+Stderr tail: .00
+P 1440 52166 0.99521 -1.00 -1.00
+P 1441 52184 0.99555 -1.00 -1.00
+P 1442 52202 0.99590 -1.00 -1.00
+P 1443 52210 0.99605 -1.00 -1.00
+P 1445 52299 0.99775 -1.00 -1.00
+P 1446 52378 0.99926 -1.00 -1.00
+P 1447 52385 0.99939 -1.00 -1.00
+P 1449 52417 1.00000 -1.00 -1.00
+P 1449 52417 1.00000 -1.00 -1.00
+Stdout tail: []

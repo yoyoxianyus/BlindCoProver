@@ -1,0 +1,1442 @@
+{
+ "crypto/Birthday.eca:pr_Sample_le_q2": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[Exp(Sample, A).main() @ &m : size Sample.l <= q /\\ ! uniq Sample.l] <=\n(q ^ 2)%r * mu1 uT maxu",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "apply (ler_trans _ _ _ (pr_Sample_le &m)). \n    apply ler_wpmul2r; 1: by apply ge0_mu. ",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\n(q * (q - 1))%r / 2%r <= (q ^ 2)%r",
+   "kind": "ambient"
+  }
+ },
+ "crypto/Birthday.eca:pr_collision": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[Exp(Sample, A).main() @ &m : ! uniq Sample.l] <=\n(q * (q - 1))%r / 2%r * mu1 uT maxu",
+   "kind": "pr"
+  }
+ },
+ "crypto/Birthday.eca:aux": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[Exp(Sample, A).main() @ &m : ! uniq Sample.l] =\nPr[Exp(Sample, A).main() @ &m : size Sample.l <= q /\\ ! uniq Sample.l]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv (_: ={glob A} ==> ={Sample.l} /\\ size Sample.l{2} <= q)=> //=.",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\npre = (glob A){1} = (glob A){2}\n\n    Exp(Sample, A).main ~ Exp(Sample, A).main \n\npost = Sample.l{1} = Sample.l{2} /\\ size Sample.l{2} <= q",
+   "kind": "equiv"
+  }
+ },
+ "crypto/Birthday.eca:PushBound": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nS : Sampler{-Bounder}\nA(S0 : ASampler) : Adv{-Bounder, -S}\n------------------------------------------------------------------------\npre = (glob A){1} = (glob A){2} /\\ (glob S){1} = (glob S){2}\n\n    Exp(Bounder(S), A).main ~ Exp(S, Bounded(A)).main \n\npost = (glob A){1} = (glob A){2} /\\ (glob S){1} = (glob S){2}",
+   "kind": "equiv"
+  }
+ },
+ "crypto/Birthday.eca:pr_collision_q2": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[Exp(Sample, A).main() @ &m : ! uniq Sample.l] <= (q ^ 2)%r * mu1 uT maxu",
+   "kind": "pr"
+  }
+ },
+ "crypto/Birthday.eca:pr_Sample_le": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[Exp(Sample, A).main() @ &m : size Sample.l <= q /\\ ! uniq Sample.l] <=\n(q * (q - 1))%r / 2%r * mu1 uT maxu",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "fel 1 (size Sample.l) (fun x, x%r * mu1 uT maxu) q (!uniq Sample.l) []=> //.\n    + by rewrite -Bigreal.BRA.mulr_suml  Bigreal.sumidE 1:ge0_q.\n    + by inline*; auto.\n    + proc;wp; rnd (mem Sample.l); last by move=> &hr />; smt(size_ge0 ge0_mu1).",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nContext : hr: {r : T}\n\npre =\n  ((0 <= size Sample.l /\\ size Sample.l < q) /\\ ! ! uniq Sample.l) /\\ true\n\n\npost =\n  mu uT (mem Sample.l) <= (size Sample.l)%r * mu1 uT maxu &&\n  forall (v : T), v \\in uT => ! uniq (v :: Sample.l) => v \\in Sample.l\n\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  forall (c : int),\n  hoare[ Sample.s : true /\\ c = size Sample.l ==> c < size Sample.l ]",
+   "kind": "hoare"
+  }
+ },
+ "crypto/Birthday.eca:pr_collision_bounded_oracles": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[Exp(Bounder(Sample), A).main() @ &m : ! uniq Sample.l] <=\n(q ^ 2)%r * mu1 uT maxu",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "have ->: Pr[Exp(Bounder(Sample),A).main() @ &m: !uniq Sample.l] =\n             Pr[Exp(Sample,Bounded(A)).main() @ &m: !uniq Sample.l].\n    + byequiv (PushBound Sample A) => //.\n    apply (pr_collision_q2 (Bounded(A)) _ _ &m).",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nforall (S <: ASampler{-Bounded(A)}),\n  islossless S.s => islossless Bounded(A, S).a\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  pre = size Sample.l = 0\n\n    Bounded(A, Sample).a \n\npost = size Sample.l <= q",
+   "kind": "hoare"
+  }
+ },
+ "crypto/LorR.eca:pr_AdvLR_AdvRndLR": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\nx': input\n------------------------------------------------------------------------\nPr[R.main(x') @ &m : true] = 1%r =>\n`|Pr[L.main(x') @ &m : res] - Pr[R.main(x') @ &m : res]| =\n2%r * `|Pr[RandomLR(L, R).main(x') @ &m : res] - 1%r / 2%r|",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "move => Hll.\n    have -> : Pr[RandomLR(L, R).main(x') @ &m : res] = Pr[Aux.main(x') @ &m : res].\n    + by byequiv => //; proc; sim=> /#.\n    have -> : Pr[Aux.main(x') @ &m : res] = \n              Pr[Aux.main(x') @ &m : res /\\ Aux.b] +  \n              Pr[Aux.main(x') @ &m : res /\\ !Aux.b].\n    + by rewrite Pr [mu_split Aux.b].\n    have -> : Pr[Aux.main(x') @ &m : res /\\ Aux.b] = 1%r/2%r * Pr[L.main (x') @ &m : res].\n    + byphoare (_: (glob L) = (glob L){m} /\\ x = x' ==> res /\\ Aux.b) => //.\n      proc.\n      seq 1 : (Aux.b = true /\\ x = x') (1%r/2%r) Pr[L.main(x') @ &m : res]\n        _ 0%r (glob L = (glob L){m} /\\ x = x'); 1:by auto.\n      + by rnd (pred1 true); skip => />; rewrite dbool1E.\n      + if; first last.\n        + (conseq (_: false ==> _) => //=; 1:by smt()); auto; progress; by rewrite Pr[mu_ge0]. \n        conseq (_ : _ ==> Aux.r) => //; 1:by smt().\n        call (_: x = x' /\\ glob L = (glob L){m} ==> res); last by auto.  ",
+   "goal": "Current goal (remaining: 4)\n\nType variables: <none>\n\n&m: {}\nx': input\nHll: Pr[R.main(x') @ &m : true] = 1%r\n------------------------------------------------------------------------\npre = arg = x' /\\ (glob L) = (glob L){m}\n\n    L.main \n    [=] Pr[L.main(x') @ &m : res]\n\npost = res\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  Context : hr: {x : input}\nBound   : [=] 0%r\n\npre = ((glob L) = (glob L){m} /\\ x = x') /\\ ! (Aux.b = true /\\ x = x')\n\n(1--)  if (Aux.b) {             \n(1.1)    Aux.r <@ L.main(x)     \n(1--)  } else {                 \n(1?1)    Aux.r <@ R.main(x)     \n(1--)  }                        \n\npost = Aux.b = Aux.r /\\ Aux.b\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  forall &hr,\n  (glob L){hr} = (glob L){m} /\\ x{hr} = x' =>\n  Pr[L.main(x') @ &m : res] / 2%r = 1%r / 2%r * Pr[L.main(x') @ &m : res]\n\n\n  Goal #4\n  ------------------------------------------------------------------------\n  `|Pr[L.main(x') @ &m : res] - Pr[R.main(x') @ &m : res]| =\n2%r *\n`|1%r / 2%r * Pr[L.main(x') @ &m : res] +\n  Pr[Aux.main(x') @ &m : res /\\ !Aux.b] - 1%r / 2%r|",
+   "kind": "phoare"
+  }
+ },
+ "crypto/OW.ec:f_pk_inj": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nx: D\ny: D\npk: pkey\nsk: skey\n------------------------------------------------------------------------\nvalid_keys (pk, sk) => f_dom pk x => f_dom pk y => f pk x = f pk y => x = y",
+   "kind": "ambient"
+  }
+ },
+ "crypto/PRP.eca:fi_perm": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre =\n  ((RP.m{1}, RP.mi{1}) = (RP.m{2}, RP.mi{2}) /\\ arg{1} = arg{2}) /\\\n  is_permutation RP.m{1} RP.mi{1}\n\n    RP.fi ~ RP.fi \n\npost =\n  ((RP.m{1}, RP.mi{1}) = (RP.m{2}, RP.mi{2}) /\\ res{1} = res{2}) /\\\n  is_permutation RP.m{1} RP.mi{1}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc; if=> //=; auto=> |> &2 is_perm y_notin_mi xL.\nrewrite supp_dexcepted rngE /= negb_exists=>- [] _ /= mi__neq_xL.\nsplit=> [x'|y']; rewrite !get_setE !mem_set.",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n&2: {y, x : D}\nis_perm: is_permutation RP.m{2} RP.mi{2}\ny_notin_mi: y{2} \\notin RP.mi{2}\nxL: D\nmi__neq_xL: forall (a : D), RP.mi{2}.[a] <> Some xL\nx': D\n------------------------------------------------------------------------\n(x' \\in RP.m{2}) \\/ x' = xL =>\n(if oget (if x' = xL then Some y{2} else RP.m{2}.[x']) = y{2} then Some xL\n else RP.mi{2}.[oget (if x' = xL then Some y{2} else RP.m{2}.[x'])]) =\nSome x'\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  (y' \\in RP.mi{2}) \\/ y' = y{2} =>\n(if oget (if y' = y{2} then Some xL else RP.mi{2}.[y']) = xL then Some y{2}\n else RP.m{2}.[oget (if y' = y{2} then Some xL else RP.mi{2}.[y'])]) =\nSome y'",
+   "kind": "ambient"
+  }
+ },
+ "crypto/PRP.eca:PRPi'_Indirect_eq": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[IND(PRPi'(Indirect), D).main() @ &m : res] =\nPr[IND(PRP_indirect_bad, D).main() @ &m : res]",
+   "kind": "pr"
+  }
+ },
+ "crypto/PRP.eca:f_perm": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre =\n  ((RP.m{1}, RP.mi{1}) = (RP.m{2}, RP.mi{2}) /\\ arg{1} = arg{2}) /\\\n  is_permutation RP.m{1} RP.mi{1}\n\n    RP.f ~ RP.f \n\npost =\n  ((RP.m{1}, RP.mi{1}) = (RP.m{2}, RP.mi{2}) /\\ res{1} = res{2}) /\\\n  is_permutation RP.m{1} RP.mi{1}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc; if=> //=; auto=> |> &2 is_perm x_notin_m yL.\nrewrite supp_dexcepted rngE /= negb_exists=>- [] _ /= m__neq_yL.\nsplit=> [x'|y']; rewrite !get_setE !mem_set.",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n&2: {x, y : D}\nis_perm: is_permutation RP.m{2} RP.mi{2}\nx_notin_m: x{2} \\notin RP.m{2}\nyL: D\nm__neq_yL: forall (a : D), RP.m{2}.[a] <> Some yL\nx': D\n------------------------------------------------------------------------\n(x' \\in RP.m{2}) \\/ x' = x{2} =>\n(if oget (if x' = x{2} then Some yL else RP.m{2}.[x']) = yL then Some x{2}\n else RP.mi{2}.[oget (if x' = x{2} then Some yL else RP.m{2}.[x'])]) =\nSome x'\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  (y' \\in RP.mi{2}) \\/ y' = yL =>\n(if oget (if y' = yL then Some x{2} else RP.mi{2}.[y']) = x{2} then Some yL\n else RP.m{2}.[oget (if y' = yL then Some x{2} else RP.mi{2}.[y'])]) =\nSome y'",
+   "kind": "ambient"
+  }
+ },
+ "crypto/PRP.eca:pr_PRPi'_Indirect_PRFi": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\n`|Pr[IND(PRPi'(Indirect), D).main() @ &m : res] -\n  Pr[IND(PRFi, D).main() @ &m : res]| <=\nPr[IND(PRFi, D).main() @ &m : collision PRFi.m]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "rewrite (PRPi'_Indirect_eq &m).\n  byequiv: PRP_indirect_bad.bad=> //=; 2:by smt().\n  proc.\n  call (_: collision PRFi.m,\n           ={m}(RP,PRFi) /\\ (PRP_indirect_bad.bad{1} <=> collision PRFi.m{2}),\n           PRP_indirect_bad.bad{1} <=> collision PRFi.m{2}).\n  + exact D_ll.\n  + proc.\n    if=> //=; inline *.\n    swap{1} 1.\n    seq  1  2: (={x} /\\\n                x{1} \\notin RP.m{1} /\\\n                PRFi.m{2} = RP.m.[x <- r0]{1} /\\\n                ((PRP_indirect_bad.bad \\/ rng RP.m r0){1} <=> collision PRFi.m{2})).\n    + auto => /> &1 &2 coll _ x_notin_m r _; split=> [|x0 x'].\n      + rewrite rngE /= /collision=> - [x'] mx'.\n        by exists x{2} x'; rewrite !mem_set !get_setE /#.",
+   "goal": "}] = oget PRFi.m{2}.[x{2}] /\\\n    RP.m{1} = PRFi.m{2} /\\ (PRP_indirect_bad.bad{1} <=> collision PRFi.m{2})\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  forall &2,\n  collision PRFi.m{2} =>\n  phoare[ PRP_indirect_bad.f {&1}:\n           PRP_indirect_bad.bad <=> collision PRFi.m{2} ==>\n           PRP_indirect_bad.bad <=> collision PRFi.m{2}] = 1%r\n\n\n  Goal #4\n  ------------------------------------------------------------------------\n  forall &1,\n  phoare[ PRFi.f {&2}:\n           collision PRFi.m /\\ (PRP_indirect_bad.bad{1} <=> collision PRFi.m) ==>\n           collision PRFi.m /\\ (PRP_indirect_bad.bad{1} <=> collision PRFi.m)] = 1%r\n\n\n  Goal #5\n  ------------------------------------------------------------------------\n  &1 (left ) : {b : bool}\n&2 (right) : {b : bool}\n\npre = (glob D){2} = (glob D){m} /\\ (glob D){1} = (glob D){m}\n\nPRP_indirect_bad.init()    (1)  PRFi.init()              \n\npost =\n  (if collision PRFi.m{2} then\n     PRP_indirect_bad.bad{1} <=> collision PRFi.m{2}\n   else\n     true /\\\n     (glob D){1} = (glob D){2} /\\\n     RP.m{1} = PRFi.m{2} /\\ (PRP_indirect_bad.bad{1} <=> collision PRFi.m{2})) &&\n  forall (result_L result_R : bool) (D_L : (glob D)) (m_L : (D, D) fmap)\n    (bad_L : bool) (D_R : (glob D)) (m_R : (D, D) fmap),\n    (if collision m_R then bad_L <=> collision m_R\n     else\n       result_L = result_R /\\\n       D_L = D_R /\\ m_L = m_R /\\ (bad_L <=> collision m_R)) =>\n    (bad_L <=> collision m_R) /\\ (! collision m_R => result_L = result_R)",
+   "kind": "phoare"
+  }
+ },
+ "crypto/PRP.eca:fi_ll": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\nis_full dD => islossless RP.fi",
+   "kind": "ambient"
+  },
+  "mid": {
+   "script": "move=> dD_fu.\nproc; if=> //=; auto=> /> &m h.\nhave [] y0 y0_notinr_mi:= endo_dom_rng RP.mi{m} _.\n+ by exists y{m}.\nrewrite -/predT weight_dexcepted.",
+   "goal": "Current goal\n\nType variables: <none>\n\ndD_fu: is_full dD\n&m: {y, x : D}\nh: y{m} \\notin RP.mi{m}\ny0: D\ny0_notinr_mi: ! rng RP.mi{m} y0\n------------------------------------------------------------------------\nb2r (weight dD <> mu dD (rng RP.mi{m})) = 1%r",
+   "kind": "ambient"
+  }
+ },
+ "crypto/PRP.eca:Indirect_ll": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = exists (x : D), (x \\in dD) /\\ ! arg x\n\n    Indirect.sample \n    [=] 1%r\n\npost = true",
+   "kind": "hoare"
+  },
+  "mid": {
+   "script": "proc; seq  1: (exists x, support dD x /\\ !X x)=> //=.\n+ by rnd (predT); auto; rewrite dD_ll /#.\nif=> //=.",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n------------------------------------------------------------------------\nContext : hr: {r : D, X : D -> bool}\nBound   : [=] 1%r\n\npre = (exists (x : D), (x \\in dD) /\\ ! X x) /\\ X r\n\n(1)  r <$ dD \\ X              \n\npost = true\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  Context : hr: {r : D, X : D -> bool}\nBound   : [=] 0%r\n\npre = exists (x : D), (x \\in dD) /\\ ! X x\n\n(1)  r <$ dD                  \n\npost = ! (exists (x : D), (x \\in dD) /\\ ! X x)",
+   "kind": "hoare"
+  }
+ },
+ "crypto/PRP.eca:f_ll": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\nis_full dD => islossless RP.f",
+   "kind": "ambient"
+  },
+  "mid": {
+   "script": "move=> dD_fu.\nproc; if=> //=; auto=> /> &m h.\nhave [] x0 x0_notinr_m:= endo_dom_rng RP.m{m} _.\n+ by exists x{m}.\nrewrite -/predT weight_dexcepted.",
+   "goal": "Current goal\n\nType variables: <none>\n\ndD_fu: is_full dD\n&m: {x, y : D}\nh: x{m} \\notin RP.m{m}\nx0: D\nx0_notinr_m: ! rng RP.m{m} x0\n------------------------------------------------------------------------\nb2r (weight dD <> mu dD (rng RP.m{m})) = 1%r",
+   "kind": "ambient"
+  }
+ },
+ "crypto/RndExcept.eca:A_upto": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = (glob A){1} = (glob A){2}\n\n    Main(R(SampleEB), A).main ~ Main(R(SampleB), A).main \n\npost =\n  SampleB.bad{1} = SampleB.bad{2} /\\\n  (!SampleB.bad{2} => res{1} = res{2} /\\ (glob A){1} = (glob A){2})",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc.\n    call (_: SampleB.bad, ={SampleB.bad}, ={SampleB.bad}); 1: apply A_ll.\n    + proc=> /=; sp 1 1; if => //;inline *.\n      seq 3 3 : (={r0,i0,X0,SampleB.bad} /\\ (test i0 X0){1} /\\ !SampleB.bad{2}); 1: by auto.\n      wp;if{1}; 2 : by  auto => /#.\n      by rnd{1};auto => &m1 &m2 /> /test_spec.\n    + move=> &m2 hsample;proc;sp 1;if => //;inline *.\n      seq 3 : true 1%r 1%r 0%r _  (test i0 X0 /\\ SampleB.bad = SampleB.bad{m2}) => //.",
+   "goal": "X, X0 : t list}\nBound   : [=] 1%r\n\npre = (r = witness<:t> /\\ SampleB.bad = SampleB.bad{m2}) /\\ test i X\n\n(1)  i0 <- i                  \n(2)  X0 <- X                  \n(3)  r0 <$ d i0               \n\npost = true\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  Context : 1: {r, r0 : t, i, i0 : input, X, X0 : t list}\nBound   : [=] 1%r\n\npre = test i0 X0 /\\ SampleB.bad = SampleB.bad{m2}\n\n(1--)  if (r0 \\in X0) {         \n(1.1)    SampleB.bad <- true    \n(1.2)    r0 <$ d i0 \\ mem X0    \n(1--)  }                        \n(2--)  r <- r0                  \n\npost = SampleB.bad = SampleB.bad{m2}\n\n\n  Goal #4\n  ------------------------------------------------------------------------\n  forall &1,\n  phoare[ R(SampleB).sample {&2}:\n           SampleB.bad /\\ SampleB.bad{1} = SampleB.bad ==>\n           SampleB.bad /\\ SampleB.bad{1} = SampleB.bad] = 1%r\n\n\n  Goal #5\n  ------------------------------------------------------------------------\n  &1 (left ) : {r : out}\n&2 (right) : {r : out}\n\npre = (glob A){1} = (glob A){2}\n\nR(SampleEB).init()         (1)  R(SampleB).init()        \n\npost =\n  (if SampleB.bad{2} then SampleB.bad{1} = SampleB.bad{2}\n   else true /\\ (glob A){1} = (glob A){2} /\\ SampleB.bad{1} = SampleB.bad{2}) &&\n  forall (result_L result_R : out) (A_L : (glob A)) (bad_L : bool)\n    (A_R : (glob A)) (bad_R : bool),\n    (if bad_R then bad_L = bad_R\n     else result_L = result_R /\\ A_L = A_R /\\ bad_L = bad_R) =>\n    bad_L = bad_R /\\ (!bad_R => result_L = result_R /\\ A_L = A_R)",
+   "kind": "phoare"
+  }
+ },
+ "crypto/RndExcept.eca:pr_bad_eq": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[Main(R(SampleB), CountA(A)).main() @ &m : SampleB.bad] =\nPr[Main(CountI(R(SampleB)), A).main() @ &m : SampleB.bad /\\ 0 <= Count.c <= q]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv => //; proc;inline *;wp.\n    call (_: ={Count.c, SampleB.bad} /\\ 0 <= Count.c{2} <= q); 2: by auto => />;apply q_pos.",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\npre =\n  (i{1} = i{2} /\\ X{1} = X{2}) /\\\n  (Count.c{1} = Count.c{2} /\\ SampleB.bad{1} = SampleB.bad{2}) /\\\n  0 <= Count.c{2} <= q\n\n    Count(R(SampleB)).sample ~ CountI(R(SampleB)).sample \n\npost =\n  res{1} = res{2} /\\\n  (Count.c{1} = Count.c{2} /\\ SampleB.bad{1} = SampleB.bad{2}) /\\\n  0 <= Count.c{2} <= q",
+   "kind": "equiv"
+  }
+ },
+ "crypto/RndExcept.eca:A_sampleE_sampleEB": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = (glob A){1} = (glob A){2}\n\n    Main(R(SampleE), A).main ~ Main(R(SampleEB), A).main \n\npost = res{1} = res{2} /\\ (glob A){1} = (glob A){2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc; call (_: true) => /=.",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = i{1} = i{2} /\\ X{1} = X{2}\n\n    R(SampleE).sample ~ R(SampleEB).sample \n\npost = res{1} = res{2}\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  &1 (left ) : {r : out}\n&2 (right) : {r : out}\n\npre = (glob A){1} = (glob A){2}\n\nR(SampleE).init()          (1)  R(SampleEB).init()       \n\npost = (glob A){1} = (glob A){2}",
+   "kind": "equiv"
+  }
+ },
+ "crypto/RndExcept.eca:pr_bad": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[Main(CountI(R(SampleB)), A).main() @ &m : SampleB.bad /\\ 0 <= Count.c <= q] <=\nq%r * p%r / n%r",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "fel 1 Count.c (fun x => p%r / n%r) q SampleB.bad [CountI(R(SampleB)).sample : (size X <= p /\\ Count.c < q)] => //.\n    + rewrite BRA.sumr_const RField.intmulr count_predT.\n      smt (size_range q_pos).\n    + inline *;auto.\n    + proc;inline *;sp 1;if; last hoare => //; smt(n_pos p_pos).\n      sp 3;wp;if;last hoare => //; smt(n_pos p_pos).\n      wp;conseq (_ : _ ==> r1 \\in X1)=> [ /# | ].\n      rnd; last by move=> &hr />; smt(p_pos n_pos).\n      auto => &hr /> ??? Hs.",
+   "goal": "Current goal (remaining: 3)\n\nType variables: <none>\n\n&m: {}\n&hr: {r, r0, r1 : t, i, i0, i1 : input, X, X0, X1 : t list}\n_: 0 <= Count.c{hr}\n_: Count.c{hr} < q\n_: !SampleB.bad{hr}\nHs: size X{hr} <= p\n------------------------------------------------------------------------\nmu (d i{hr}) (mem X{hr}) <= p%r / n%r\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  forall (c : int),\n  hoare[ CountI(R(SampleB)).sample :\n          (size X <= p /\\ Count.c < q) /\\ c = Count.c ==> c < Count.c ]\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  forall (b : bool) (c : int),\n  hoare[ CountI(R(SampleB)).sample :\n          ! (size X <= p /\\ Count.c < q) /\\ SampleB.bad = b /\\ Count.c = c ==>\n          SampleB.bad = b /\\ c <= Count.c ]",
+   "kind": "ambient"
+  }
+ },
+ "crypto/RndExcept.eca:sampleB_sample": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = i{1} = i{2} /\\ X{1} = X{2}\n\n    SampleB.sample ~ Sample.sample \n\npost = res{1} = res{2}",
+   "kind": "equiv"
+  }
+ },
+ "crypto/RndExcept.eca:A_sampleB_sample": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = (glob A){1} = (glob A){2}\n\n    Main(R(SampleB), A).main ~ Main(R(Sample), A).main \n\npost = res{1} = res{2} /\\ (glob A){1} = (glob A){2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc;call (_: true)=> //=.",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = i{1} = i{2} /\\ X{1} = X{2}\n\n    R(SampleB).sample ~ R(Sample).sample \n\npost = res{1} = res{2}\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  &1 (left ) : {r : out}\n&2 (right) : {r : out}\n\npre = (glob A){1} = (glob A){2}\n\nR(SampleB).init()          (1)  R(Sample).init()         \n\npost = (glob A){1} = (glob A){2}",
+   "kind": "equiv"
+  }
+ },
+ "crypto/RndExcept.eca:pr_A_upto": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nE: out -> (glob A) -> bool\n&m: {}\n------------------------------------------------------------------------\n`|Pr[Main(R(SampleE), A).main() @ &m : E res (glob A)] -\n  Pr[Main(R(Sample), A).main() @ &m : E res (glob A)]| <=\nPr[Main(R(SampleB), A).main() @ &m : SampleB.bad]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "have -> : Pr[Main(R(SampleE),A).main() @ &m : E res (glob A)]  =\n              Pr[Main(R(SampleEB),A).main() @ &m : E res (glob A)].\n    + by byequiv A_sampleE_sampleEB.\n    have <- : Pr[Main(R(SampleB),A).main() @ &m : E res (glob A)]  =\n              Pr[Main(R(Sample),A).main() @ &m : E res (glob A)].\n    + by byequiv A_sampleB_sample.\n    have -> : Pr[Main(R(SampleEB), A).main() @ &m : E res (glob A)] =\n       Pr[Main(R(SampleEB), A).main() @ &m : (E res (glob A) /\\ SampleB.bad) \\/\n                                          (E res (glob A) /\\ !SampleB.bad) ].\n    + by rewrite Pr [mu_eq] => /#.\n    rewrite Pr [mu_or].\n    have -> /= : Pr[Main(R(SampleEB), A).main() @ &m :\n                  (E res (glob A) /\\ SampleB.bad) /\\ E res (glob A) /\\ !SampleB.bad] = 0%r.\n    + byphoare (_ : _ ==> false) => // /#.\n    have -> : Pr[Main(R(SampleB), A).main() @ &m : E res (glob A)] =\n       Pr[Main(R(SampleB), A).main() @ &m : (E res (glob A) /\\ SampleB.bad) \\/\n                                          (E res (glob A) /\\ !SampleB.bad) ].\n    + by rewrite Pr [mu_eq] => /#.",
+   "goal": "Current goal\n\nType variables: <none>\n\nE: out -> (glob A) -> bool\n&m: {}\n------------------------------------------------------------------------\n`|Pr[Main(R(SampleEB), A).main() @ &m : E res (glob A) /\\ SampleB.bad] +\n  Pr[Main(R(SampleEB), A).main() @ &m : E res (glob A) /\\ !SampleB.bad] -\n  Pr[Main(R(SampleB), A).main() @ &m :\n     E res (glob A) /\\ SampleB.bad \\/ E res (glob A) /\\ !SampleB.bad]| <=\nPr[Main(R(SampleB), A).main() @ &m : SampleB.bad]",
+   "kind": "pr"
+  }
+ },
+ "crypto/RndExcept.eca:sampleE_sampleEB": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = arg{1} = (i{2}, X{2})\n\n    SampleE.sample ~ SampleEB.sample \n\npost = res{1} = res{2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "transitivity SampleI.sample\n       (={i} ==> ={res})\n       (i{1} = (i{2}, X{2}) ==> ={res}) => //=.",
+   "goal": "Current goal (remaining: 3)\n\nType variables: <none>\n\n------------------------------------------------------------------------\nforall &1 &2,\n  arg{1} = (i{2}, X{2}) =>\n  exists (arg0 : input * t list), arg{1} = arg0 /\\ arg0 = (i{2}, X{2})\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  pre = arg{1} = arg{2}\n\n    SampleE.sample ~ SampleI.sample \n\npost = res{1} = res{2}\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  pre = arg{1} = (i{2}, X{2})\n\n    SampleI.sample ~ SampleEB.sample \n\npost = res{1} = res{2}",
+   "kind": "equiv"
+  }
+ },
+ "crypto/SymmetricEncryption.ec:CCA_implies_CPA": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nS : Scheme{-INDCPA}\nA(O : CPA_Oracles) : Adv_INDCPA{-INDCPA, -S}\n&m: {}\n------------------------------------------------------------------------\nequiv[ S.init  ~ S.init : true ==> (glob S){1} = (glob S){2}] =>\nPr[INDCPA(S, A).main() @ &m : res] =\nPr[INDCCA(S, ToCCA(A)).main() @ &m : res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "move=> init_is_init.\nbyequiv (: ={glob A} ==> ={res})=> //; proc.\ncall{2} (: Wrap.qs = [] ==> !res); first by proc; skip => /#.\nconseq (: _ ==> Wrap.qs{2} = [] /\\ (b = b'){1} = (b = b'){2}); first smt().\ncall (: ={glob Wrap, glob S} /\\ Wrap.qs{2} = []).\n+ by proc; call (: true).",
+   "goal": "Current goal\n\nType variables: <none>\n\nS : Scheme{-INDCPA}\nA(O : CPA_Oracles) : Adv_INDCPA{-INDCPA, -S}\n&m: {}\ninit_is_init: equiv[ S.init  ~ S.init : true ==> (glob S){1} = (glob S){2}]\n------------------------------------------------------------------------\n&1 (left ) : {b, b' : bool, p, p0, p1 : plaintext, c : ciphertext}\n&2 (right) : {b, b', qc : bool, p, p0, p1 : plaintext, c : ciphertext}\n\npre = (glob A){1} = (glob A){2}\n\nINDCPA(S, A).O.init()                (1)  INDCCA(S, ToCCA(A)).O.init()     \n(p0, p1) <@ INDCPA(S, A).A.choose()  (2)  (p0, p1) <@                      \n                                     ( )    INDCCA(S, ToCCA(A)).A.choose() \nb <$ {0,1}                           (3)  b <$ {0,1}                       \np <- if b then p1 else p0            (4)  p <- if b then p1 else p0        \nc <@ INDCPA(S, A).O.enc(p)           (5)  c <@ INDCCA(S, ToCCA(A)).O.enc(p)\n\npost =\n  (c{1} = c{2} /\\\n   (glob A){1} = (glob A){2} /\\\n   ((Wrap.k{1}, Wrap.qs{1}) = (Wrap.k{2}, Wrap.qs{2}) /\\\n    (glob S){1} = (glob S){2}) /\\\n   Wrap.qs{2} = []) &&\n  forall (result_L result_R : bool) (A_L : (glob A)) (S_L : (glob S))\n    (A_R : (glob A)) (S_R : (glob S)),\n    result_L = result_R /\\\n    A_L = A_R /\\\n    ((Wrap.k{1}, Wrap.qs{1}) = (Wrap.k{2}, Wrap.qs{2}) /\\ S_L = S_R) /\\\n    Wrap.qs{2} = [] =>\n    Wrap.qs{2} = [] /\\ (b{1} = result_L) = (b{2} = result_R)",
+   "kind": "equiv"
+  }
+ },
+ "crypto/assumptions/CRHash.ec:lem2": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[IndHash(IdealHash, A).main() @ &m : res] =\nPr[IndHash(Wrap(IdealHash), A).main() @ &m : res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv => //. ",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\npre = (glob A){2} = (glob A){m} /\\ (glob A){1} = (glob A){m}\n\n    IndHash(IdealHash, A).main ~ IndHash(Wrap(IdealHash), A).main \n\npost = res{1} = res{2}",
+   "kind": "equiv"
+  }
+ },
+ "crypto/assumptions/CRHash.ec:lem3": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[CR(MkAdvCR(A)).main() @ &m : res] =\nPr[IndHash(Wrap(RealHash), A).main() @ &m : OrclCR.col_found]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv => //. \n    proc; inline *; sp. ",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\n&1 (left ) : {b : bool, hk : hkey}\n&2 (right) : {b : bool}\n\npre = (glob A){2} = (glob A){m} /\\ (glob A){1} = (glob A){m}\n\nOrclCR.hk <$ hkgen                            (1)  RealHash.hk <$ hkgen                  \nOrclCR.col_found <- false                     (2)  RealHash.pres <- empty<:range, domain>\nOrclCR.col_count <- 0                         (3)  RealHash.count_hash <- 0              \nhk <- OrclCR.hk                               (4)  OrclCR.hk <$ hkgen                    \nRealHash.hk <$ hkgen                          (5)  OrclCR.col_found <- false             \nRealHash.pres <- empty<:range, domain>        (6)  OrclCR.col_count <- 0                 \nRealHash.count_hash <- 0                      (7)  RealHash.hk <- OrclCR.hk              \nRealHash.hk <- hk                             (8)  Wrap.flag <- false                    \nb <@                                          (9)  b <@                                  \n  A(MkAdvCR(A, OrclCR).OA).main(RealHash.hk)  ( )    A(Wrap(RealHash)).main(RealHash.hk) \n\npost = OrclCR.col_found{1} = OrclCR.col_found{2}",
+   "kind": "hoare"
+  }
+ },
+ "crypto/assumptions/CRHash.ec:lem1": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[IndHash(RealHash, A).main() @ &m : res] =\nPr[IndHash(Wrap(RealHash), A).main() @ &m : res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv => //. ",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\npre = (glob A){2} = (glob A){m} /\\ (glob A){1} = (glob A){m}\n\n    IndHash(RealHash, A).main ~ IndHash(Wrap(RealHash), A).main \n\npost = res{1} = res{2}",
+   "kind": "equiv"
+  }
+ },
+ "crypto/assumptions/CRHash.ec:ind_cr": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\n`|Pr[IndHash(RealHash, A).main() @ &m : res] -\n  Pr[IndHash(IdealHash, A).main() @ &m : res]| <=\nPr[CR(MkAdvCR(A)).main() @ &m : res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "rewrite (lem1 &m) (lem2 &m) (lem3 &m) StdOrder.RealOrder.distrC.\n    byequiv : (OrclCR.col_found)=> // [ | ?? [->] /= h /h -> //].\n    proc; inline *. sp.",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\n&1 (left ) : {b : bool}\n&2 (right) : {b : bool}\n\npre = (glob A){2} = (glob A){m} /\\ (glob A){1} = (glob A){m}\n\nRealHash.hk <$ hkgen                    (1)  RealHash.hk <$ hkgen                  \nRealHash.pres <- empty<:range, domain>  (2)  RealHash.pres <- empty<:range, domain>\nRealHash.count_hash <- 0                (3)  RealHash.count_hash <- 0              \nOrclCR.hk <$ hkgen                      (4)  OrclCR.hk <$ hkgen                    \nOrclCR.col_found <- false               (5)  OrclCR.col_found <- false             \nOrclCR.col_count <- 0                   (6)  OrclCR.col_count <- 0                 \nRealHash.hk <- OrclCR.hk                (7)  RealHash.hk <- OrclCR.hk              \nWrap.flag <- false                      (8)  Wrap.flag <- false                    \nb <@                                    (9)  b <@                                  \n  A(Wrap(IdealHash)).main(RealHash.hk)  ( )    A(Wrap(RealHash)).main(RealHash.hk) \n\npost =\n  (OrclCR.col_found{1} <=> OrclCR.col_found{2}) /\\\n  (!OrclCR.col_found{2} => b{1} = b{2})",
+   "kind": "hoare"
+  }
+ },
+ "crypto/assumptions/PKSMK.ec:ind_uf": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\n(forall (O <: OrclInd{-A}),\n   islossless O.keygen =>\n   islossless O.sign =>\n   islossless O.pkeys => islossless O.verify => islossless A(O).main) =>\n`|Pr[IndSig(RealSigServ, A).main() @ &m : res] -\n  Pr[IndSig(IdealSigServ, A).main() @ &m : res]| <=\nPr[UF(MkAdvUF(A)).main() @ &m : res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "move=> All;rewrite (lem1 &m) (lem2 &m) (lem3 &m) StdOrder.RealOrder.distrC.\n    byequiv : (OrclUF.forged)=> // [ | ?? [->] /= h /h -> //].\n    proc; inline *.\n    call (_: OrclUF.forged, \n             ={glob RealSigServ, glob OrclUF} /\\ \n               valid RealSigServ.pks_sks{1} RealSigServ.qs{1},\n             ={OrclUF.forged}).\n    + by conseq |>; proc; sp; if=> [/>||]; auto=> />; smt(get_setE).\n    + by move => ??; conseq |>; proc; sp; if; auto => />; smt(keygen_ll). \n    + by move => ?; conseq |>; proc; sp; if; auto => />; smt(keygen_ll). \n    + conseq |>; proc; sp; if; 1: smt().\n        if;\n           1: smt(); \n           by auto => />; smt(verify_sign in_fsetU1). ",
+   "goal": "(5)  RealSigServ.count_sig <- 0                          \n\npost =\n  (if OrclUF.forged{2} then OrclUF.forged{1} = OrclUF.forged{2}\n   else\n     true /\\\n     (glob A){1} = (glob A){2} /\\\n     ((RealSigServ.count_pk{1}, RealSigServ.count_sig{1},\n       RealSigServ.pks_sks{1}, RealSigServ.qs{1}) =\n      (RealSigServ.count_pk{2}, RealSigServ.count_sig{2},\n       RealSigServ.pks_sks{2}, RealSigServ.qs{2}) /\\\n      (OrclUF.forged{1}, RealSigServ.count_pk{1}, RealSigServ.count_sig{1},\n       RealSigServ.pks_sks{1}, RealSigServ.qs{1}) =\n      (OrclUF.forged{2}, RealSigServ.count_pk{2}, RealSigServ.count_sig{2},\n       RealSigServ.pks_sks{2}, RealSigServ.qs{2})) /\\\n     valid RealSigServ.pks_sks{1} RealSigServ.qs{1}) &&\n  forall (result_L result_R : bool) (A_L : (glob A)) (forged_L : bool)\n    (count_pk_L count_sig_L : int) (pks_sks_L : (pkey, skey) fmap)\n    (qs_L : (pkey * message * signature) fset) (A_R : (glob A))\n    (forged_R : bool) (count_pk_R count_sig_R : int) (pks_sks_R : (pkey,\n    skey) fmap) (qs_R : (pkey * message * signature) fset),\n    (if forged_R then forged_L = forged_R\n     else\n       result_L = result_R /\\\n       A_L = A_R /\\\n       ((count_pk_L, count_sig_L, pks_sks_L, qs_L) =\n        (count_pk_R, count_sig_R, pks_sks_R, qs_R) /\\\n        (forged_L, count_pk_L, count_sig_L, pks_sks_L, qs_L) =\n        (forged_R, count_pk_R, count_sig_R, pks_sks_R, qs_R)) /\\\n       valid pks_sks_L qs_L) =>\n    (forged_L <=> forged_R) /\\ (!forged_R => result_L = result_R)",
+   "kind": "ambient"
+  }
+ },
+ "crypto/assumptions/PKSMK.ec:lem1": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[IndSig(RealSigServ, A).main() @ &m : res] =\nPr[IndSig(Wrap(RealSigServ), A).main() @ &m : res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv => //. ",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\npre = (glob A){2} = (glob A){m} /\\ (glob A){1} = (glob A){m}\n\n    IndSig(RealSigServ, A).main ~ IndSig(Wrap(RealSigServ), A).main \n\npost = res{1} = res{2}",
+   "kind": "equiv"
+  }
+ },
+ "crypto/assumptions/PKSMK.ec:lem2": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[IndSig(IdealSigServ, A).main() @ &m : res] =\nPr[IndSig(Wrap(IdealSigServ), A).main() @ &m : res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv => //. ",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\npre = (glob A){2} = (glob A){m} /\\ (glob A){1} = (glob A){m}\n\n    IndSig(IdealSigServ, A).main ~ IndSig(Wrap(IdealSigServ), A).main \n\npost = res{1} = res{2}",
+   "kind": "equiv"
+  }
+ },
+ "crypto/assumptions/PKSMK.ec:UF_Aux": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[UF(WAkg(A)).main() @ &m : res] =\nPr[UF(Aux).main() @ &m :\n   exists (i : int), 0 <= i < q_gen /\\ Aux.forged = Some i]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv (_: ={glob A} ==> \n        res{1} = exists i, 0 <= i < q_gen /\\ Aux.forged{2} = Some i) => //.\n      proc; inline *.\n      call (_: ={glob RealSigServ, glob WAkg} /\\\n               (forall pk, pk \\in MkAdvUF1.mpki = pk \\in RealSigServ.pks_sks){2} /\\\n               (forall pk, pk \\in MkAdvUF1.mpki => \n                  exists i, 0 <= i < q_gen /\\ MkAdvUF1.mpki.[pk] = Some i){2} /\\\n               (forall i, Aux.forged = Some i => 0 <= i < q_gen){2} /\\\n               (OrclUF.forged{1} = (Aux.forged{2} <> None)) /\\\n               (0 <= WAkg.c <= q_gen){2} /\\\n               WAkg.c{1} = RealSigServ.count_pk{2} /\\\n               (0 <= RealSigServ.count_pk{1} <= q_gen)) => /=.\n      + proc; inline *. sp;if => //=.\n        sp;if. auto => />. ",
+   "goal": "igServ.pks_sks{2} /\\\n     RealSigServ.qs{1} = RealSigServ.qs{2}) /\\\n    WAkg.c{1} = WAkg.c{2}) /\\\n   (forall (pk : pkey),\n      (pk \\in MkAdvUF1.mpki{2}) = (pk \\in RealSigServ.pks_sks{2})) /\\\n   (forall (pk : pkey),\n      pk \\in MkAdvUF1.mpki{2} =>\n      exists (i : int), 0 <= i < q_gen /\\ MkAdvUF1.mpki{2}.[pk] = Some i) /\\\n   (forall (i : int), Aux.forged{2} = Some i => 0 <= i < q_gen) /\\\n   OrclUF.forged{1} = (Aux.forged{2} <> None<:int>) /\\\n   0 <= WAkg.c{2} <= q_gen /\\\n   WAkg.c{1} = RealSigServ.count_pk{2} /\\\n   0 <= RealSigServ.count_pk{1} <= q_gen) &&\n  forall (A_L : (glob A)) (forged_L : bool) (count_pk_L count_sig_L : int)\n    (pks_sks_L : (pkey, skey) fmap) (qs_L : (pkey * message *\n    signature) fset) (c_L : int) (A_R : (glob A)) (count_pk_R\n    count_sig_R : int) (pks_sks_R : (pkey, skey) fmap) (qs_R : (pkey *\n    message * signature) fset) (forged_R : int option) (mpki_R : (pkey,\n    int) fmap) (c_R : int),\n    A_L = A_R /\\\n    ((count_pk_L = count_pk_R /\\\n      count_sig_L = count_sig_R /\\ pks_sks_L = pks_sks_R /\\ qs_L = qs_R) /\\\n     c_L = c_R) /\\\n    (forall (pk : pkey), (pk \\in mpki_R) = (pk \\in pks_sks_R)) /\\\n    (forall (pk : pkey),\n       pk \\in mpki_R =>\n       exists (i : int), 0 <= i < q_gen /\\ mpki_R.[pk] = Some i) /\\\n    (forall (i : int), forged_R = Some i => 0 <= i < q_gen) /\\\n    forged_L = (forged_R <> None<:int>) /\\\n    0 <= c_R <= q_gen /\\ c_L = count_pk_R /\\ 0 <= count_pk_L <= q_gen =>\n    forged_L = exists (i : int), 0 <= i < q_gen /\\ forged_R = Some i",
+   "kind": "ambient"
+  }
+ },
+ "crypto/assumptions/PKSMK.ec:lem3": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[UF(MkAdvUF(A)).main() @ &m : res] =\nPr[IndSig(Wrap(RealSigServ), A).main() @ &m : OrclUF.forged]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv => //. \n    proc; inline *; sp. \n    call (_: ={glob RealSigServ, glob OrclUF}); 2, 3: by sim.",
+   "goal": "key> /\\\n  RealSigServ.qs{2} = fset0<:pkey * message * signature> /\\\n  RealSigServ.count_pk{2} = 0 /\\\n  RealSigServ.count_sig{2} = 0 /\\\n  OrclUF.forged{1} = false /\\\n  RealSigServ.pks_sks{1} = empty<:pkey, skey> /\\\n  RealSigServ.qs{1} = fset0<:pkey * message * signature> /\\\n  RealSigServ.count_pk{1} = 0 /\\\n  RealSigServ.count_sig{1} = 0 /\\\n  (glob A){2} = (glob A){m} /\\ (glob A){1} = (glob A){m}\n\n\npost =\n  (true /\\\n   (glob A){1} = (glob A){2} /\\\n   (RealSigServ.count_pk{1}, RealSigServ.count_sig{1},\n    RealSigServ.pks_sks{1}, RealSigServ.qs{1}) =\n   (RealSigServ.count_pk{2}, RealSigServ.count_sig{2},\n    RealSigServ.pks_sks{2}, RealSigServ.qs{2}) /\\\n   (OrclUF.forged{1}, RealSigServ.count_pk{1}, RealSigServ.count_sig{1},\n    RealSigServ.pks_sks{1}, RealSigServ.qs{1}) =\n   (OrclUF.forged{2}, RealSigServ.count_pk{2}, RealSigServ.count_sig{2},\n    RealSigServ.pks_sks{2}, RealSigServ.qs{2})) &&\n  forall (result_L result_R : bool) (A_L : (glob A)) (forged_L : bool)\n    (count_pk_L count_sig_L : int) (pks_sks_L : (pkey, skey) fmap)\n    (qs_L : (pkey * message * signature) fset) (A_R : (glob A))\n    (forged_R : bool) (count_pk_R count_sig_R : int) (pks_sks_R : (pkey,\n    skey) fmap) (qs_R : (pkey * message * signature) fset),\n    result_L = result_R /\\\n    A_L = A_R /\\\n    (count_pk_L, count_sig_L, pks_sks_L, qs_L) =\n    (count_pk_R, count_sig_R, pks_sks_R, qs_R) /\\\n    (forged_L, count_pk_L, count_sig_L, pks_sks_L, qs_L) =\n    (forged_R, count_pk_R, count_sig_R, pks_sks_R, qs_R) =>\n    forged_L = forged_R",
+   "kind": "ambient"
+  }
+ },
+ "modules/PlugAndPray.eca:PBound": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nG : Game\nphi: (glob G) -> tres -> bool\npsi: (glob G) -> tres -> tval\nx0: tin\n&m: {}\n------------------------------------------------------------------------\n(forall (gG : (glob G)) (o : tres), phi gG o => psi gG o \\in indices) =>\n1%r / card%r * Pr[G.main(x0) @ &m : phi (glob G) res] =\nPr[Guess(G).main(x0) @ &m :\n   phi (glob G) res.`2 /\\ res.`1 = psi (glob G) res.`2]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "move=> psi_in_indices.\nbyphoare (_: (glob G) = (glob G){m} /\\ x0 = x ==>\n             phi (glob G) (snd res) /\\\n             res.`1 = psi (glob G) res.`2)=> //.\npose p:= Pr[G.main(x0) @ &m: phi (glob G) res].\nproc.",
+   "goal": "Current goal\n\nType variables: <none>\n\nG : Game\nphi: (glob G) -> tres -> bool\npsi: (glob G) -> tres -> tval\nx0: tin\n&m: {}\npsi_in_indices: forall (gG : (glob G)) (o : tres),\n                  phi gG o => psi gG o \\in indices\np: real := Pr[G.main(x0) @ &m : phi (glob G) res]\n------------------------------------------------------------------------\nContext : hr: {i : tval, x : tin, o : tres}\nBound   : [=] 1%r / card%r * p\n\npre = (glob G) = (glob G){m} /\\ x0 = x\n\n(1)  o <@ G.main(x)           \n(2)  i <$ duniform indices    \n\npost = phi (glob G) (i, o).`2 /\\ (i, o).`1 = psi (glob G) (i, o).`2",
+   "kind": "hoare"
+  }
+ },
+ "modules/PlugAndPray.eca:PBound_mult": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nG : Game\nphi: (glob G) -> tres -> bool\npsi: (glob G) -> tres -> tval\nx0: tin\n&m: {}\n------------------------------------------------------------------------\n(forall (gG : (glob G)) (o : tres), phi gG o => psi gG o \\in indices) =>\nPr[G.main(x0) @ &m : phi (glob G) res] =\ncard%r *\nPr[Guess(G).main(x0) @ &m :\n   phi (glob G) res.`2 /\\ res.`1 = psi (glob G) res.`2]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "move=> h; rewrite -(PBound G phi psi x0 &m h); field.",
+   "goal": "Current goal\n\nType variables: <none>\n\nG : Game\nphi: (glob G) -> tres -> bool\npsi: (glob G) -> tres -> tval\nx0: tin\n&m: {}\nh: forall (gG : (glob G)) (o : tres), phi gG o => psi gG o \\in indices\n------------------------------------------------------------------------\ncard%r <> 0%r",
+   "kind": "ambient"
+  }
+ },
+ "modules/Reflection.eca:reflection": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\nexists (D : (glob P) -> a -> (r * (glob P)) Distr.distr),\n  forall &m (po : r * (glob P) -> bool) (a : a),\n    mu (D (glob P){m} a) po = Pr[P.p(a) @ &m : po (res, (glob P))]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "pose PR := fun (g : glob P) (a : a) (x : r * glob P) => \n                choicebd (fun p => forall &m, (glob P){m} = g => \n                            Pr[P.p(a) @ &m : res=x.`1 /\\ (glob P) = x.`2 ] = p).\npose D := (fun (g : glob P) (a : a) => mk (PR g a)).\nexists D.\nmove => &m po a.\nhave PRP: (PR (glob P){m}) a = fun (x : (r * (glob P))) \n                            => Pr[P.p(a) @ &m: res = x.`1 /\\ (glob P) = x.`2 ]. \n- apply fun_ext => x. \n  have /=chs:=choicebdP (fun p =>\n    Pr[P.p(a) @ &m : res = x.`1 /\\ (glob P) = x.`2] = p).\n  rewrite chs.\n  - by exists (Pr[P.p(a) @ &m : res = x.`1 /\\ (glob P) = x.`2]).\n  rewrite /PR.\n  congr.\n  apply fun_ext => p.\n  rewrite eq_iff; split => [/#|<- &n gl_eq].\n  byequiv (_: ={arg, glob P} ==> ={res, glob P})=> //; 1:sim; smt().\nhave distr_PR: isdistr (PR (glob P){m} a).\n- have : (forall (s : ((r * (glob P)) list)), uniq s => \n      big predT (PR (glob P){m} a) s <= 1%r). ",
+   "goal": "Current goal (remaining: 3)\n\nType variables: <none>\n\nPR(g : (glob P)) (a : a) (x : r *\n(glob P)) : real\n              := choicebd\n                   (fun (p : real) =>\n                      forall &m,\n                        (glob P){m} = g =>\n                        Pr[P.p(a) @ &m : res = x.`1 /\\ (glob P) = x.`2] = p)\nD(g : (glob P)) (a : a) : (r * (glob P)) Distr.distr := mk (PR g a)\n&m: {}\npo: r * (glob P) -> bool\na: a\nPRP: PR (glob P){m} a =\n     fun (x : r * (glob P)) =>\n       Pr[P.p(a) @ &m : res = x.`1 /\\ (glob P) = x.`2]\n------------------------------------------------------------------------\nforall (s : (r * (glob P)) list),\n  uniq s => big predT<:r * (glob P)> (PR (glob P){m} a) s <= 1%r\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  (forall (s : (r * (glob P)) list),\n   uniq s => big predT<:r * (glob P)> (PR (glob P){m} a) s <= 1%r) =>\nisdistr (PR (glob P){m} a)\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  mu (D (glob P){m} a) po = Pr[P.p(a) @ &m : po (res, (glob P))]",
+   "kind": "pr"
+  }
+ },
+ "modules/Reflection.eca:gen_fact": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\na: a\nl: (r * (glob P)) list\n------------------------------------------------------------------------\nuniq l =>\nPr[P.p(a) @ &m : (res, (glob P)) \\in l] =\nbig predT<:r * (glob P)>\n  (fun (x : r * (glob P)) => Pr[P.p(a) @ &m : res = x.`1 /\\ (glob P) = x.`2])\n  l",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "move: l; apply list_ind => /= [|x l p1 [x_nin uniq_l]].\n- by rewrite Pr[mu_false] big_nil.",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\na: a\nx: r * (glob P)\nl: (r * (glob P)) list\np1: uniq l =>\n    Pr[P.p(a) @ &m : (res, (glob P)) \\in l] =\n    big predT<:r * (glob P)>\n      (fun (x0 : r * (glob P)) =>\n         Pr[P.p(a) @ &m : res = x0.`1 /\\ (glob P) = x0.`2]) l\nx_nin: ! (x \\in l)\nuniq_l: uniq l\n------------------------------------------------------------------------\nPr[P.p(a) @ &m : (res, (glob P)) = x \\/ ((res, (glob P)) \\in l)] =\nbig predT<:r * (glob P)>\n  (fun (x0 : r * (glob P)) =>\n     Pr[P.p(a) @ &m : res = x0.`1 /\\ (glob P) = x0.`2]) (x :: l)",
+   "kind": "pr"
+  }
+ },
+ "modules/Reflection.eca:reflection_res": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\nexists (D : (glob P) -> a -> r Distr.distr),\n  forall &m (po : r -> bool) (a : a),\n    mu (D (glob P){m} a) po = Pr[P.p(a) @ &m : po res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "elim reflection => /> D DP.",
+   "goal": "Current goal\n\nType variables: <none>\n\nD: (glob P) -> a -> (r * (glob P)) Distr.distr\nDP: forall &m (po : r * (glob P) -> bool) (a : a),\n      mu (D (glob P){m} a) po = Pr[P.p(a) @ &m : po (res, (glob P))]\n------------------------------------------------------------------------\nexists (D0 : (glob P) -> a -> r Distr.distr),\n  forall &m (po : r -> bool) (a : a),\n    mu (D0 (glob P){m} a) po = Pr[P.p(a) @ &m : po res]",
+   "kind": "pr"
+  }
+ },
+ "modules/Reflection.eca:reflection_glob": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\nexists (D : (glob P) -> a -> (glob P) Distr.distr),\n  forall &m (po : (glob P) -> bool) (a : a),\n    mu (D (glob P){m} a) po = Pr[P.p(a) @ &m : po (glob P)]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "elim reflection => /> D DP. ",
+   "goal": "Current goal\n\nType variables: <none>\n\nD: (glob P) -> a -> (r * (glob P)) Distr.distr\nDP: forall &m (po : r * (glob P) -> bool) (a : a),\n      mu (D (glob P){m} a) po = Pr[P.p(a) @ &m : po (res, (glob P))]\n------------------------------------------------------------------------\nexists (D0 : (glob P) -> a -> (glob P) Distr.distr),\n  forall &m (po : (glob P) -> bool) (a : a),\n    mu (D0 (glob P){m} a) po = Pr[P.p(a) @ &m : po (glob P)]",
+   "kind": "pr"
+  }
+ },
+ "modules/RndProd.eca:eq_1": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = arg{1} = arg{2} /\\ (glob D){1} = (glob D){2}\n\n    Game(D, O1(ROab.RO)).main ~ Game(D, O3(ROa.RO, ROb.RO)).main \n\npost =\n  (res{1} = res{2} /\\ (glob D){1} = (glob D){2}) /\\\n  map_prod ROab.RO.m{1} ROa.RO.m{2} ROb.RO.m{2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc; inline*.\ncall(: map_prod ROab.RO.m{1} ROa.RO.m{2} ROb.RO.m{2}); auto.\n+ by proc; inline*; auto; smt(mem_empty fdom0).\n+ proc; inline*.\n  sp; swap{2} 5 -3.\n  wp; conseq/>.\n  + move=> &l &r /> eqa eqb.\n    move=> hyp xab xa xb.\n    rewrite -3!mem_fdom -eqa -eqb=> />.\n  conseq(:_==> r{1} = (r,r0){2})=> />. \n  + move=> &l &r eqa eqb hyp xa xb.\n    rewrite -3!mem_fdom -eqa -eqb=> />.\n    rewrite mem_fdom 3!get_setE/= 3!fdom_set -eqa -eqb /=.\n    smt(mem_set get_setE).\n  outline {2} [1 .. 2] ~ PS.S.sample2.\n  rewrite equiv[{2} 1 -PS.sample_sample2].\n  by inline*; auto; rewrite /dab //= => _ _ _ [].\n+ proc; inline*.\n  sp; swap{2} 6 -4.",
+   "goal": ".m) {         \n                                   (3.1)    ROa.RO.m <- ROa.RO.m.[x <- r]  \n                                   (3--)  }                                \n                                   (4--)  xa <- oget ROa.RO.m.[x]          \n                                   (5--)  x0 <- m                          \n                                   (6--)  x1 <- x0                         \n                                   (7--)  if (x1 \\notin ROb.RO.m) {        \n                                   (7.1)    ROb.RO.m <- ROb.RO.m.[x1 <- r0]\n                                   (7--)  }                                \n\npost = xa{1}.`1 = xa{2} /\\ map_prod ROab.RO.m{1} ROa.RO.m{2} ROb.RO.m{2}\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  pre = arg{1} = arg{2} /\\ map_prod ROab.RO.m{1} ROa.RO.m{2} ROb.RO.m{2}\n\n    O1(ROab.RO).fb ~ O3(ROa.RO, ROb.RO).fb \n\npost = res{1} = res{2} /\\ map_prod ROab.RO.m{1} ROa.RO.m{2} ROb.RO.m{2}\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  forall &1 &2,\n  i{1} = i{2} /\\ (glob D){1} = (glob D){2} =>\n  (i{1} = i{2} /\\\n   (glob D){1} = (glob D){2} /\\\n   map_prod empty<:t_in, a * b> empty<:t_in, a> empty<:t_in, b>) &&\n  forall (result_L result_R : d_output) (D_L : (glob D)) (m_L : (t_in, a *\n    b) fmap) (D_R : (glob D)) (m_R : (t_in, a) fmap) (m_R0 : (t_in, b) fmap),\n    result_L = result_R /\\ D_L = D_R /\\ map_prod m_L m_R m_R0 =>\n    (result_L = result_R /\\ D_L = D_R) /\\ map_prod m_L m_R m_R0",
+   "kind": "equiv"
+  }
+ },
+ "modules/RndProd.eca:eq_2": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre =\n  arg{1} = arg{2} /\\\n  (glob D){1} = (glob D){2} /\\\n  ROa.RO.m{1} = ROa.RO.m{2} /\\ ROb.RO.m{1} = ROb.RO.m{2}\n\n    D(O3(ROa.LRO, ROb.LRO)).distinguish ~ D(O2(ROa.RO, ROb.RO)).distinguish \n\npost =\n  res{1} = res{2} /\\\n  (glob D){1} = (glob D){2} /\\\n  ROa.RO.m{1} = ROa.RO.m{2} /\\ ROb.RO.m{1} = ROb.RO.m{2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc( ={ROa.RO.m, ROb.RO.m})=> //=.\n+ by proc; inline*; auto.",
+   "goal": "Current goal (remaining: 3)\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre =\n  arg{1} = arg{2} /\\ ROa.RO.m{1} = ROa.RO.m{2} /\\ ROb.RO.m{1} = ROb.RO.m{2}\n\n    O3(ROa.LRO, ROb.LRO).f ~ O2(ROa.RO, ROb.RO).f \n\npost =\n  res{1} = res{2} /\\ ROa.RO.m{1} = ROa.RO.m{2} /\\ ROb.RO.m{1} = ROb.RO.m{2}\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  pre =\n  arg{1} = arg{2} /\\ ROa.RO.m{1} = ROa.RO.m{2} /\\ ROb.RO.m{1} = ROb.RO.m{2}\n\n    O3(ROa.LRO, ROb.LRO).fa ~ ROa.RO.get \n\npost =\n  res{1} = res{2} /\\ ROa.RO.m{1} = ROa.RO.m{2} /\\ ROb.RO.m{1} = ROb.RO.m{2}\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  pre =\n  arg{1} = arg{2} /\\ ROa.RO.m{1} = ROa.RO.m{2} /\\ ROb.RO.m{1} = ROb.RO.m{2}\n\n    O3(ROa.LRO, ROb.LRO).fb ~ ROb.RO.get \n\npost =\n  res{1} = res{2} /\\ ROa.RO.m{1} = ROa.RO.m{2} /\\ ROb.RO.m{1} = ROb.RO.m{2}",
+   "kind": "equiv"
+  }
+ },
+ "modules/RndProd.eca:prod_split": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = arg{1} = arg{2} /\\ (glob D){1} = (glob D){2}\n\n    Game(D, O1(ROab.RO)).main ~ Game(D, O2(ROa.RO, ROb.RO)).main \n\npost = res{1} = res{2} /\\ (glob D){1} = (glob D){2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "transitivity Game(D, O3(ROa.RO, ROb.RO)).main\n  (={arg, glob D} ==> ={res, glob D})\n  (={arg, glob D} ==> ={res, glob D})=> //=; 1: smt().\n+ by conseq eq_1=> />.\ntransitivity Game(D, O3(ROa.LRO, ROb.RO)).main\n  (={arg, glob D} ==> ={res, glob D})\n  (={arg, glob D} ==> ={res, glob D})=> //=; 1: smt().\n+ proc; inline*. ",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n------------------------------------------------------------------------\n&1 (left ) : {i : d_input, r : d_output}\n&2 (right) : {i : d_input, r : d_output}\n\npre = i{1} = i{2} /\\ (glob D){1} = (glob D){2}\n\nROa.RO.m <- empty<:t_in, a>             (1)  ROa.RO.m <- empty<:t_in, a>            \nROb.RO.m <- empty<:t_in, b>             (2)  ROb.RO.m <- empty<:t_in, b>            \nr <@                                    (3)  r <@                                   \n  D(O3(ROa.RO, ROb.RO)).distinguish(i)  ( )    D(O3(ROa.LRO, ROb.RO)).distinguish(i)\n\npost = r{1} = r{2} /\\ (glob D){1} = (glob D){2}\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  pre = arg{1} = arg{2} /\\ (glob D){1} = (glob D){2}\n\n    Game(D, O3(ROa.LRO, ROb.RO)).main ~ Game(D, O2(ROa.RO, ROb.RO)).main \n\npost = res{1} = res{2} /\\ (glob D){1} = (glob D){2}",
+   "kind": "equiv"
+  }
+ },
+ "looping/FoldProc.eca:Fold_Iter": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = ((glob O){1} = (glob O){2} /\\ l{1} = arg{2}) /\\ s{1} = O'.s{2}\n\n    Fold(O).fold ~ Iter(O').iter \n\npost = (glob O){1} = (glob O){2} /\\ res{1} = O'.s{2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc; while (={glob O,l} /\\ s{1} = O'.s{2}); last by auto.",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\n&1 (left ) : {s : state_t, l : in_t list}\n&2 (right) : {l : in_t list}\n\npre =\n  (((glob O){1} = (glob O){2} /\\ l{1} = l{2}) /\\ s{1} = O'.s{2}) /\\\n  l{1} <> [] /\\ l{2} <> []\n\ns <@ O.f(s, head witness<:in_t> l)  (1)  O'.f(head witness<:in_t> l)\nl <- drop 1 l                       (2)  l <- drop 1 l              \n\npost =\n  (((glob O){1} = (glob O){2} /\\ l{1} = l{2}) /\\ s{1} = O'.s{2}) /\\\n  (l{1} = [] <=> l{2} = [])",
+   "kind": "phoare"
+  }
+ },
+ "looping/FoldProc.eca:iter_swap1": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre =\n  ((glob O){1}, O'.s{1}) = ((glob O){2}, O'.s{2}) /\\\n  t1{1} = t1{2} /\\ t2{1} = t2{2}\n\n    Iter(O').iter_12 ~ Iter(O').iter_21 \n\npost = ((glob O){1}, O'.s{1}) = ((glob O){2}, O'.s{2})",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc.",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\n&1 (left ) : {t1, t2 : in_t}\n&2 (right) : {t1, t2 : in_t}\n\npre =\n  ((glob O){1}, O'.s{1}) = ((glob O){2}, O'.s{2}) /\\\n  (t1{1}, t2{1}).`1 = (t1{2}, t2{2}).`1 /\\\n  (t1{1}, t2{1}).`2 = (t1{2}, t2{2}).`2\n\nO'.f(t1)                   (1)  O'.f(t2)                 \nO'.f(t2)                   (2)  O'.f(t1)                 \n\npost = ((glob O){1}, O'.s{1}) = ((glob O){2}, O'.s{2})",
+   "kind": "hoare"
+  }
+ },
+ "looping/FoldProc.eca:fold_perm": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = ((glob O){1} = (glob O){2} /\\ s{1} = s{2}) /\\ perm_eq l{1} l{2}\n\n    Fold(O).fold ~ Fold(O).fold \n\npost = (glob O){1} = (glob O){2} /\\ res{1} = res{2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "transitivity Iter(O').iter\n    (={glob O,l} /\\ s{1} = O'.s{2} ==> ={glob O} /\\ res{1} = O'.s{2})\n    (={glob O} /\\ O'.s{1} = s{2} /\\ perm_eq l{1} l{2} ==>\n     ={glob O} /\\ O'.s{1} = res{2})=> [/#|//||].\n  + by conseq Fold_Iter.",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = (glob O){1} = (glob O){2} /\\ O'.s{1} = s{2} /\\ perm_eq arg{1} l{2}\n\n    Iter(O').iter ~ Fold(O).fold \n\npost = (glob O){1} = (glob O){2} /\\ O'.s{1} = res{2}",
+   "kind": "equiv"
+  }
+ },
+ "looping/FoldProc.eca:fold_ll": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\n------------------------------------------------------------------------\nislossless O.f => islossless Fold(O).fold",
+   "kind": "ambient"
+  },
+  "mid": {
+   "script": "move=> O_ll; proc; inline Fold(O).fold.\nwhile true (size l); auto=> /=.",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\nO : Orcl\nO_ll: islossless O.f\nz: int\n------------------------------------------------------------------------\nContext : hr: {s : state_t, l : in_t list}\nBound   : [=] Real.(%r) 1\n\npre = l <> [] /\\ size l = z\n\n(1)  s <@ O.f(s, head witness<:in_t> l)\n\npost = Int.(<) (size (drop 1 l)) z\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  forall (l : in_t list), Int.(<=) (size l) 0 => l = []",
+   "kind": "hoare"
+  }
+ },
+ "looping/IterProc.eca:iter1_perm": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = perm_eq (t{1} :: l{1}) arg{2} /\\ (glob O){1} = (glob O){2}\n\n    Iter(O).iter_1s ~ Iter(O).iter \n\npost = (glob O){1} = (glob O){2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "transitivity Iter(O).iter\n    (l{2} = t{1}::l{1} /\\ ={glob O} ==> ={glob O})\n    (perm_eq l{1} l{2} /\\ ={glob O} ==> ={glob O})=>//.",
+   "goal": "Current goal (remaining: 3)\n\nType variables: <none>\n\n------------------------------------------------------------------------\nforall &1 &2,\n  perm_eq (t{1} :: l{1}) arg{2} /\\ (glob O){1} = (glob O){2} =>\n  exists (O0 : (glob O)) (arg0 : t list),\n    (arg0 = t{1} :: l{1} /\\ (glob O){1} = O0) /\\\n    perm_eq arg0 arg{2} /\\ O0 = (glob O){2}\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  pre = arg{2} = t{1} :: l{1} /\\ (glob O){1} = (glob O){2}\n\n    Iter(O).iter_1s ~ Iter(O).iter \n\npost = (glob O){1} = (glob O){2}\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  pre = perm_eq arg{1} arg{2} /\\ (glob O){1} = (glob O){2}\n\n    Iter(O).iter ~ Iter(O).iter \n\npost = (glob O){1} = (glob O){2}",
+   "kind": "equiv"
+  }
+ },
+ "looping/IterProc.eca:iter_12_eq": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\n------------------------------------------------------------------------\npre = (glob O){1} = (glob O){2} /\\ arg{2} = [t1{1}; t2{1}]\n\n    Iter(O).iter_12 ~ Iter(O).iter \n\npost = (glob O){1} = (glob O){2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc=> /=.\nrcondt{2} 1; 1: by auto.",
+   "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\n------------------------------------------------------------------------\n&1 (left ) : {t1, t2 : t}\n&2 (right) : {l : t list}\n\npre = (glob O){1} = (glob O){2} /\\ l{2} = [t1{1}; t2{1}]\n\nO.f(t1)                    (1--)  O.f(head witness<:t> l)  \nO.f(t2)                    (2--)  l <- drop 1 l            \n                           (3--)  while (l <> []) {        \n                           (3.1)    O.f(head witness<:t> l)\n                           (3.2)    l <- drop 1 l          \n                           (3--)  }                        \n\npost = (glob O){1} = (glob O){2}",
+   "kind": "hoare"
+  }
+ },
+ "looping/IterProc.eca:iter_cat_cat": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\n------------------------------------------------------------------------\npre = (glob O){1} = (glob O){2} /\\ l1{1} ++ l2{1} = l1{2} ++ l2{2}\n\n    Iter(O).iters ~ Iter(O).iters \n\npost = (glob O){1} = (glob O){2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc*.",
+   "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\n------------------------------------------------------------------------\n&1 (left ) : {r : unit, l1, l2 : t list} [programs are in sync]\n&2 (right) : {r : unit, l1, l2 : t list}\n\npre =\n  (glob O){1} = (glob O){2} /\\\n  (l1{1}, l2{1}).`1 ++ (l1{1}, l2{1}).`2 =\n  (l1{2}, l2{2}).`1 ++ (l1{2}, l2{2}).`2\n\n(1)  r <@ Iter(O).iters(l1, l2)\n\npost = (glob O){1} = (glob O){2}",
+   "kind": "hoare"
+  }
+ },
+ "looping/IterProc.eca:iter_21_eq": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\n------------------------------------------------------------------------\npre = (glob O){1} = (glob O){2} /\\ arg{2} = [t2{1}; t1{1}]\n\n    Iter(O).iter_21 ~ Iter(O).iter \n\npost = (glob O){1} = (glob O){2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc=> /=.\nrcondt{2} 1; 1: by auto.",
+   "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\n------------------------------------------------------------------------\n&1 (left ) : {t1, t2 : t}\n&2 (right) : {l : t list}\n\npre = (glob O){1} = (glob O){2} /\\ l{2} = [t2{1}; t1{1}]\n\nO.f(t2)                    (1--)  O.f(head witness<:t> l)  \nO.f(t1)                    (2--)  l <- drop 1 l            \n                           (3--)  while (l <> []) {        \n                           (3.1)    O.f(head witness<:t> l)\n                           (3.2)    l <- drop 1 l          \n                           (3--)  }                        \n\npost = (glob O){1} = (glob O){2}",
+   "kind": "hoare"
+  }
+ },
+ "looping/IterProc.eca:iter_perm": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = perm_eq arg{1} arg{2} /\\ (glob O){1} = (glob O){2}\n\n    Iter(O).iter ~ Iter(O).iter \n\npost = (glob O){1} = (glob O){2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "exists*l{1}, l{2}; elim*=>l1 l2; case (perm_eq l1 l2)=> Hp; last first.\n  + conseq (_: false ==> _)=> // ?? [#] //.\n  elim: l1 l2 Hp=> [|i s1 ih] s2 eq_s12 /=.\n  + have ->: s2 = [] by apply/perm_eq_small/perm_eq_sym.\n    by proc; rcondf{1} 1=> //; rcondf{2} 1=> //.\n  have/perm_eq_mem /(_ i):= eq_s12; rewrite mem_head /=.\n  move/splitPr => [s3 s4] ->>.\n  transitivity Iter(O).iter\n    (l{1}=i::s1 /\\ l{2}=i::(s3++s4) /\\ ={glob O} ==> ={glob O})\n    (l{1}=i::(s3++s4) /\\ l{2}=s3++i::s4 /\\ ={glob O} ==> ={glob O})=>//.\n  + by move=> ? &mr [#] 2!-> _ ->; exists (glob O){mr} (i :: (s3 ++ s4)).\n  + proc; rcondt{1} 1=> //; rcondt{2}1=> //.\n    seq  2  2: (s1 = l{1} /\\ l{2}=s3++s4 /\\ ={glob O}).\n    + by wp; call (_: true); auto; progress; rewrite drop0.",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\ni: t\ns1: t list\nih: forall (l2 : t list),\n      perm_eq s1 l2 =>\n      equiv[ Iter(O).iter  ~ Iter(O).iter :\n              (s1 = arg{1} /\\ l2 = arg{2}) /\\\n              perm_eq arg{1} arg{2} /\\ (glob O){1} = (glob O){2} ==>\n              (glob O){1} = (glob O){2}]\ns3: t list\ns4: t list\neq_s12: perm_eq (i :: s1) (s3 ++ i :: s4)\n------------------------------------------------------------------------\n&1 (left ) : {l : t list} [programs are in sync]\n&2 (right) : {l : t list}\n\npre = s1 = l{1} /\\ l{2} = s3 ++ s4 /\\ (glob O){1} = (glob O){2}\n\n(1--)  while (l <> []) {        \n(1.1)    O.f(head witness<:t> l)\n(1.2)    l <- drop 1 l          \n(1--)  }                        \n\npost = (glob O){1} = (glob O){2}\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  pre =\n  arg{1} = i :: (s3 ++ s4) /\\\n  arg{2} = s3 ++ i :: s4 /\\ (glob O){1} = (glob O){2}\n\n    Iter(O).iter ~ Iter(O).iter \n\npost = (glob O){1} = (glob O){2}",
+   "kind": "equiv"
+  }
+ },
+ "looping/IterProc.eca:iter_cat": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\n------------------------------------------------------------------------\npre = (glob O){1} = (glob O){2} /\\ arg{1} = l1{2} ++ l2{2}\n\n    Iter(O).iter ~ Iter(O).iters \n\npost = (glob O){1} = (glob O){2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc=> /=; inline Iter(O).iter.\nexists* l2{2}; elim*=> _l2.\nsplitwhile{1} 1: l <> _l2.\nwhile (={glob O} /\\ l{1} = l0{2}).\n+ by auto; call (_: true).\nwp; while (={glob O} /\\ l{1} = l{2}++_l2).\n+ auto; call (_: true); auto.\n  move=> ? &ml [#] 2!->; case: (l{ml})=> //= x l'.",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\nO : Orcl\n_l2: t list\n`&1: {l : t list}\n&ml: {l1, l2, l, l0 : t list}\nx: t\nl': t list\n------------------------------------------------------------------------\nx :: (l' ++ _l2) <> _l2 =>\nforall (O_L O_R : (glob O)),\n  O_L = O_R =>\n  (O_L = O_R /\\ drop 0 (l' ++ _l2) = drop 0 l' ++ _l2) /\\\n  (drop 0 (l' ++ _l2) <> [] /\\ drop 0 (l' ++ _l2) <> _l2 <=> drop 0 l' <> [])\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  &1 (left ) : {l : t list}\n&2 (right) : {l1, l2, l, l0 : t list}\n\npre = _l2 = l2{2} /\\ (glob O){1} = (glob O){2} /\\ l{1} = l1{2} ++ l2{2}\n\n                           (1)  l <- l1                  \n\npost =\n  (((glob O){1} = (glob O){2} /\\ l{1} = l{2} ++ _l2) /\\\n   (l{1} <> [] /\\ l{1} <> _l2 <=> l{2} <> [])) /\\\n  forall (O_L : (glob O)) (l_L : t list) (O_R : (glob O)) (l_R : t list),\n    ! (l_L <> [] /\\ l_L <> _l2) =>\n    l_R = [] =>\n    O_L = O_R /\\ l_L = l_R ++ _l2 =>\n    ((O_L = O_R /\\ l_L = l2{2}) /\\ (l_L = [] <=> l2{2} = [])) /\\\n    forall (O_L0 : (glob O)) (l_L0 : t list) (O_R0 : (glob O))\n      (l0_R : t list),\n      l_L0 = [] => l0_R = [] => O_L0 = O_R0 /\\ l_L0 = l0_R => O_L0 = O_R0",
+   "kind": "phoare"
+  }
+ },
+ "looping/IterProc.eca:iters_ll": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\n------------------------------------------------------------------------\nislossless O.f => islossless Iter(O).iters",
+   "kind": "ambient"
+  }
+ },
+ "looping/IterProc.eca:iter_ll": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\n------------------------------------------------------------------------\nislossless O.f => islossless Iter(O).iter",
+   "kind": "ambient"
+  },
+  "mid": {
+   "script": "move=> O_ll; proc; inline Iter(O).iter.\nwhile true (size l); auto=> /=.",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\nO : Orcl\nO_ll: islossless O.f\nz: int\n------------------------------------------------------------------------\nContext : hr: {l : t list}\nBound   : [=] Real.(%r) 1\n\npre = l <> [] /\\ size l = z\n\n(1)  O.f(head witness<:t> l)  \n\npost = Int.(<) (size (drop 1 l)) z\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  forall (l : t list), Int.(<=) (size l) 0 => l = []",
+   "kind": "hoare"
+  }
+ },
+ "looping/IterProc.eca:iter_inv_HL": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\nP: t -> bool\nInv: (glob O) -> bool\n------------------------------------------------------------------------\nhoare[ O.f : P arg /\\ Inv (glob O) ==> Inv (glob O) ] =>\nhoare[ Iter(O).iter :\n        (forall (x : t), x \\in arg => P x) /\\ Inv (glob O) ==> Inv (glob O) ]",
+   "kind": "ambient"
+  },
+  "mid": {
+   "script": "move=> Hf;proc.\nwhile ((forall x, mem l x => P x) /\\ Inv (glob O));auto.",
+   "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\nP: t -> bool\nInv: (glob O) -> bool\nHf: hoare[ O.f : P arg /\\ Inv (glob O) ==> Inv (glob O) ]\n------------------------------------------------------------------------\nContext : hr: {l : t list}\n\npre = ((forall (x : t), x \\in l => P x) /\\ Inv (glob O)) /\\ l <> []\n\n(1)  O.f(head witness<:t> l)  \n\npost = (forall (x : t), x \\in drop 1 l => P x) /\\ Inv (glob O)",
+   "kind": "hoare"
+  }
+ },
+ "looping/IterProc.eca:iter_inv": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\nP: t -> bool\nInv: (glob O) -> (glob O) -> bool\n------------------------------------------------------------------------\nequiv[ O.f  ~ O.f :\n        arg{1} = arg{2} /\\ P arg{1} /\\ Inv (glob O){1} (glob O){2} ==>\n        Inv (glob O){1} (glob O){2}] =>\nequiv[ Iter(O).iter  ~ Iter(O).iter :\n        arg{1} = arg{2} /\\\n        (forall (x : t), x \\in arg{1} => P x) /\\ Inv (glob O){1} (glob O){2} ==>\n        Inv (glob O){1} (glob O){2}]",
+   "kind": "ambient"
+  },
+  "mid": {
+   "script": "move=> Hf;proc.\nwhile (={l} /\\ (forall x, mem l{1} x => P x) /\\ Inv (glob O){1} (glob O){2});auto.",
+   "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\nP: t -> bool\nInv: (glob O) -> (glob O) -> bool\nHf: equiv[ O.f  ~ O.f :\n            arg{1} = arg{2} /\\ P arg{1} /\\ Inv (glob O){1} (glob O){2} ==>\n            Inv (glob O){1} (glob O){2}]\n------------------------------------------------------------------------\n&1 (left ) : {l : t list} [programs are in sync]\n&2 (right) : {l : t list}\n\npre =\n  (l{1} = l{2} /\\\n   (forall (x : t), x \\in l{1} => P x) /\\ Inv (glob O){1} (glob O){2}) /\\\n  l{1} <> [] /\\ l{2} <> []\n\n(1)  O.f(head witness<:t> l)  \n\npost =\n  let l_R = drop 1 l{2} in\n  let l_L = drop 1 l{1} in\n  (l_L = l_R /\\\n   (forall (x : t), x \\in l_L => P x) /\\ Inv (glob O){1} (glob O){2}) /\\\n  (l_L = [] <=> l_R = [])",
+   "kind": "equiv"
+  }
+ },
+ "looping/IterProc.eca:iters_perm": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = perm_eq (l1{1} ++ l2{1}) arg{2} /\\ (glob O){1} = (glob O){2}\n\n    Iter(O).iters ~ Iter(O).iter \n\npost = (glob O){1} = (glob O){2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc*.",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\n&1 (left ) : {r : unit, l1, l2 : t list}\n&2 (right) : {r : unit, l : t list}\n\npre =\n  perm_eq ((l1{1}, l2{1}).`1 ++ (l1{1}, l2{1}).`2) l{2} /\\\n  (glob O){1} = (glob O){2}\n\nr <@ Iter(O).iters(l1, l2)  (1)  r <@ Iter(O).iter(l)     \n\npost = (glob O){1} = (glob O){2}",
+   "kind": "hoare"
+  }
+ },
+ "looping/IterProc.eca:iter_swap": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\ns1: t list\ni: t\ns2: t list\n------------------------------------------------------------------------\npre =\n  arg{1} = i :: s1 ++ s2 /\\\n  arg{2} = s1 ++ i :: s2 /\\ (glob O){1} = (glob O){2}\n\n    Iter(O).iter ~ Iter(O).iter \n\npost = (glob O){1} = (glob O){2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "elim: s1=> /= [|i' s1 Hrec]; 1:by sim.\n  proc*.\n  rewrite equiv[{1} 1 (iter_cat O) ([i; i'], s1 ++ s2)].\n  rewrite equiv[{2} 1 (iter_cat O) ([i'], s1 ++ i :: s2)].\n  inline {1} Iter(O).iters; sp.\n  rewrite equiv[{1} 1 -(iter_12_eq O) (i, i')].\n  rewrite equiv[{1} 1 iter2_eq].",
+   "goal": "Current goal\n\nType variables: <none>\n\ni: t\ns2: t list\ni': t\ns1: t list\nHrec: equiv[ Iter(O).iter  ~ Iter(O).iter :\n              arg{1} = i :: (s1 ++ s2) /\\\n              arg{2} = s1 ++ i :: s2 /\\ (glob O){1} = (glob O){2} ==>\n              (glob O){1} = (glob O){2}]\n------------------------------------------------------------------------\n&1 (left ) : {r : unit, l, l1, l2 : t list}\n&2 (right) : {r : unit, l : t list}\n\npre =\n  l1{1} = [i; i'] /\\\n  l2{1} = s1 ++ s2 /\\\n  l{1} = i :: i' :: (s1 ++ s2) /\\\n  l{2} = i' :: (s1 ++ i :: s2) /\\ (glob O){1} = (glob O){2}\n\nIter(O).iter_21(i, i')     (1)  Iter(O).iters([i'], s1 ++ i :: s2)\nIter(O).iter(l2)           (2)                                    \n\npost = (glob O){1} = (glob O){2}",
+   "kind": "equiv"
+  }
+ },
+ "looping/IterProc.eca:iter_1s_ll": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nO : Orcl\n------------------------------------------------------------------------\nislossless O.f => islossless Iter(O).iter_1s",
+   "kind": "ambient"
+  }
+ },
+ "encryption/Hybrid.ec:Hybrid_restr": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\np: (glob A) -> (glob Ob) -> int -> outputA -> bool\n------------------------------------------------------------------------\nPr[Ln(Ob, A).main() @ &m : p (glob A) (glob Ob) Count.c res] -\nPr[Rn(Ob, A).main() @ &m : p (glob A) (glob Ob) Count.c res] =\nq%r *\n(Pr[HybGame(A, Ob, L(Ob)).main() @ &m : p (glob A) (glob Ob) HybOrcl.l res] -\n Pr[HybGame(A, Ob, R(Ob)).main() @ &m : p (glob A) (glob Ob) HybOrcl.l res])",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "apply/eq_sym; pose p' := fun ga ge l r, p ga ge l r /\\ l <= q.\n  have ->:   Pr[Ln(Ob,A).main() @ &m : p  (glob A) (glob Ob) Count.c res]\n           = Pr[Ln(Ob,A).main() @ &m : p' (glob A) (glob Ob) Count.c res].\n  + byequiv (: ={glob A, glob Ob} ==> ={glob A, glob Ob, Count.c, res} /\\ Count.c{1} <= q)=> [| |@/p'] //=.\n    conseq (: ={glob A, glob Ob} ==> ={glob A, glob Ob, Count.c, res}) (: true ==> Count.c <= q).\n    + exact/(A_call (<: L(Ob))).\n    by sim.\n  have ->:   Pr[Rn(Ob,A).main() @ &m : p  (glob A) (glob Ob) Count.c res]\n           = Pr[Rn(Ob,A).main() @ &m : p' (glob A) (glob Ob) Count.c res].\n  + byequiv (: ={glob A, glob Ob} ==> ={glob A, glob Ob, Count.c, res} /\\ Count.c{1} <= q)=> [| |@/p'] //=.\n    conseq (: ={glob A, glob Ob} ==> ={glob A, glob Ob, Count.c, res}) (: true ==> Count.c <= q).\n    + exact/(A_call (<: R(Ob))).\n    by sim.\n  rewrite (Pr_Bl &m p) (Pr_Br &m p).\n  have /= H := Hybrid Ob A losslessL losslessOb1 losslessOb2 losslessA &m p.\n  rewrite /p' H.\n  congr; congr.\n  + byequiv (: ={glob A, glob Ob} ==> ={glob A, glob Ob, glob HybOrcl, res} /\\ Count.c{2} <= 1)=> //.\n    proc; inline *; wp.\n    call (: ={glob Ob, glob HybOrcl} /\\ (if HybOrcl.l <= HybOrcl.l0 then Count.c = 0 else Count.c =1){2}).\n    + proc; inline *; wp.\n      if=> //.",
+   "goal": ".l0{2})) /\\\n  if HybOrcl.l{2} <= HybOrcl.l0{2} then Count.c{2} = 0 else Count.c{2} = 1\n\n\n  Goal #6\n  ------------------------------------------------------------------------\n  &1 (left ) : {r : outputA}\n&2 (right) : {r, r0 : outputA}\n\npre = (glob A){1} = (glob A){2} /\\ (glob Ob){1} = (glob Ob){2}\n\nHybOrcl.l0 <$ [0..max 0 (q - 1)]  (1)  Count.c <- 0                    \nHybOrcl.l <- 0                    (2)  HybOrcl.l0 <$ [0..max 0 (q - 1)]\n                                  (3)  HybOrcl.l <- 0                  \n\npost =\n  (true /\\\n   (glob A){1} = (glob A){2} /\\\n   ((glob Ob){1} = (glob Ob){2} /\\\n    (HybOrcl.l{1}, HybOrcl.l0{1}) = (HybOrcl.l{2}, HybOrcl.l0{2})) /\\\n   if HybOrcl.l{2} <= HybOrcl.l0{2} then Count.c{2} = 0 else Count.c{2} = 1) &&\n  forall (result_L result_R : outputA) (A_L : (glob A)) (Ob_L : (glob Ob))\n    (l_L : int) (A_R : (glob A)) (Ob_R : (glob Ob)) (c_R l_R : int),\n    (result_L = result_R /\\\n     A_L = A_R /\\\n     (Ob_L = Ob_R /\\ (l_L, HybOrcl.l0{1}) = (l_R, HybOrcl.l0{2})) /\\\n     if l_R <= HybOrcl.l0{2} then c_R = 0 else c_R = 1) =>\n    (A_L = A_R /\\\n     Ob_L = Ob_R /\\\n     (l_L, HybOrcl.l0{1}) = (l_R, HybOrcl.l0{2}) /\\ result_L = result_R) /\\\n    c_R <= 1\n\n\n  Goal #7\n  ------------------------------------------------------------------------\n  - Pr[HybGame(A, Ob, R(Ob)).main() @ &m :\n     p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q] =\n- Pr[AdvCount(HybGame(A, Ob, OrclCount(R(Ob)))).main() @ &m :\n     (p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q) /\\ Count.c <= 1]",
+   "kind": "phoare"
+  }
+ },
+ "encryption/Hybrid.ec:orcl_no_call": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nA(O : Orcl) : AdvOrcl{-Count}\nO1 : Orcl{-Count, -A}\nO2 : Orcl{-Count, -A}\n&m: {}\np: (glob A) -> int -> outputA -> bool\n------------------------------------------------------------------------\n(forall (O <: Orcl{-A}), islossless O.orcl => islossless A(O).main) =>\nislossless O1.orcl =>\nislossless O2.orcl =>\nlet p' = fun (ga : (glob A)) (l : int) (r : outputA) => p ga l r /\\ l <= 0 in\nPr[AdvCount(A(OrclCount(O1))).main() @ &m : p' (glob A) Count.c res] =\nPr[AdvCount(A(OrclCount(O2))).main() @ &m : p' (glob A) Count.c res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "move=> A_ll O1_ll O2_ll p'; byequiv => //; proc; inline*; auto.\ncall (: 0 < Count.c, 0 <= Count.c{2} /\\ ={Count.c}, 0 < Count.c{1} /\\ 0 < Count.c{2}).\n- proc; inline *; auto; conseq(:_ ==> true); 1: smt().\n  by call{1} O1_ll; call{2} O2_ll.\n- move=> &m2 *; conseq (:_ ==> true) (: 0 < Count.c /\\ 0 < Count.c{m2}); 1,2: smt().",
+   "goal": "O1_ll: islossless O1.orcl\nO2_ll: islossless O2.orcl\np'(ga : (glob A)) (l : int)\n(r : outputA) : bool := p ga l r /\\ l <= 0\n&m2: {}\n_: 0 < Count.c{m2}\n------------------------------------------------------------------------\npre = 0 < Count.c /\\ 0 < Count.c{m2}\n\n    OrclCount(O1).orcl {&1}\n\npost = 0 < Count.c /\\ 0 < Count.c{m2}\n\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  pre = 0 < Count.c /\\ 0 < Count.c{m2}\n\n    OrclCount(O1).orcl {&1}\n    [=] 1%r\n\npost = true\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  forall &1,\n  phoare[ OrclCount(O2).orcl {&2}:\n           0 < Count.c /\\ 0 < Count.c{1} /\\ 0 < Count.c ==>\n           0 < Count.c /\\ 0 < Count.c{1} /\\ 0 < Count.c] = 1%r\n\n\n  Goal #4\n  ------------------------------------------------------------------------\n  &1 (left ) : {r : outputA} [programs are in sync]\n&2 (right) : {r : outputA}\n\npre =\n  (glob O2){2} = (glob O2){m} /\\\n  (glob A){2} = (glob A){m} /\\\n  (glob O1){1} = (glob O1){m} /\\ (glob A){1} = (glob A){m}\n\n(1)  Count.c <- 0             \n\npost =\n  (if 0 < Count.c{2} then 0 < Count.c{1} /\\ 0 < Count.c{2}\n   else\n     true /\\\n     (glob A){1} = (glob A){2} /\\ 0 <= Count.c{2} /\\ Count.c{1} = Count.c{2}) &&\n  forall (result_L result_R : outputA) (A_L : (glob A)) (c_L : int)\n    (A_R : (glob A)) (c_R : int),\n    (if 0 < c_R then 0 < c_L /\\ 0 < c_R\n     else result_L = result_R /\\ A_L = A_R /\\ 0 <= c_R /\\ c_L = c_R) =>\n    p' A_L c_L result_L <=> p' A_R c_R result_R",
+   "kind": "phoare"
+  }
+ },
+ "encryption/Hybrid.ec:GLB_WL": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\np: (glob A) -> (glob Ob) -> int -> outputA -> bool\n------------------------------------------------------------------------\nPr[Ln(Ob, HybGame(A)).main() @ &m :\n   p (glob A) (glob Ob) HybOrcl.l res /\\ Count.c <= 1] =\nPr[Rand(HybGameFixed(L(Ob))).main() @ &m :\n   p (glob A) (glob Ob) HybOrcl.l res.`2]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv (: ={glob A, glob Ob}\n             ==>    ={glob A, glob Ob,glob HybOrcl}\n                 /\\ res{1} = snd res{2}\n                 /\\ Count.c{1} <= 1)=> //.\n  proc.\n  inline {1} HybGame(A, Ob, OrclCount(L(Ob))).main.\n  inline {2} HybGameFixed(L(Ob)).work.\n  wp; call (:    ={glob Ob, glob HybOrcl}\n              /\\ Count.c{1} = (HybOrcl.l0{1} < HybOrcl.l{1}) ? 1 : 0).\n  + proc; wp.",
+   "goal": "b Ob){1} = (glob Ob){2} /\\\n   (HybOrcl.l{1}, HybOrcl.l0{1}) = (HybOrcl.l{2}, HybOrcl.l0{2})) /\\\n  Count.c{1} = if HybOrcl.l0{1} < HybOrcl.l{1} then 1 else 0\n\n    Ob.orclR ~ Ob.orclR \n\npost =\n  res{1} = res{2} /\\\n  ((glob Ob){1} = (glob Ob){2} /\\\n   (HybOrcl.l{1}, HybOrcl.l0{1}) = (HybOrcl.l{2}, HybOrcl.l0{2})) /\\\n  Count.c{1} = if HybOrcl.l0{1} < HybOrcl.l{1} then 1 else 0\n\n\n  Goal #5\n  ------------------------------------------------------------------------\n  &1 (left ) : {r, r0 : outputA}\n&2 (right) : {x, x0 : int, r, r0 : outputA}\n\npre = (glob A){1} = (glob A){2} /\\ (glob Ob){1} = (glob Ob){2}\n\nCount.init()                      (1)  x <$ [0..max 0 (q - 1)]  \nHybOrcl.l0 <$ [0..max 0 (q - 1)]  (2)  x0 <- x                  \nHybOrcl.l <- 0                    (3)  HybOrcl.l <- 0           \n                                  (4)  HybOrcl.l0 <- x0         \n\npost =\n  (true /\\\n   (glob A){1} = (glob A){2} /\\\n   ((glob Ob){1} = (glob Ob){2} /\\\n    (HybOrcl.l{1}, HybOrcl.l0{1}) = (HybOrcl.l{2}, HybOrcl.l0{2})) /\\\n   Count.c{1} = if HybOrcl.l0{1} < HybOrcl.l{1} then 1 else 0) &&\n  forall (result_L result_R : outputA) (A_L : (glob A)) (Ob_L : (glob Ob))\n    (c_L l_L : int) (A_R : (glob A)) (Ob_R : (glob Ob)) (l_R : int),\n    (result_L = result_R /\\\n     A_L = A_R /\\\n     (Ob_L = Ob_R /\\ (l_L, HybOrcl.l0{1}) = (l_R, HybOrcl.l0{2})) /\\\n     c_L = if HybOrcl.l0{1} < l_L then 1 else 0) =>\n    (A_L = A_R /\\ Ob_L = Ob_R /\\ (l_L, HybOrcl.l0{1}) = (l_R, HybOrcl.l0{2})) /\\\n    result_L = (x{2}, result_R).`2 /\\ c_L <= 1",
+   "kind": "equiv"
+  }
+ },
+ "encryption/Hybrid.ec:Hybrid_restr_div": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\np: (glob A) -> (glob Ob) -> int -> outputA -> bool\n------------------------------------------------------------------------\nq <> 0 =>\nPr[HybGame(A, Ob, L(Ob)).main() @ &m : p (glob A) (glob Ob) HybOrcl.l res] -\nPr[HybGame(A, Ob, R(Ob)).main() @ &m : p (glob A) (glob Ob) HybOrcl.l res] =\n1%r / q%r *\n(Pr[Ln(Ob, A).main() @ &m : p (glob A) (glob Ob) Count.c res] -\n Pr[Rn(Ob, A).main() @ &m : p (glob A) (glob Ob) Count.c res])",
+   "kind": "pr"
+  }
+ },
+ "encryption/Hybrid.ec:WRq_GRA": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\np: (glob A) -> (glob Ob) -> int -> outputA -> bool\n------------------------------------------------------------------------\nPr[HybGameFixed(R(Ob)).work(q - 1) @ &m :\n   p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q] =\nPr[Rn(Ob, A).main() @ &m : p (glob A) (glob Ob) Count.c res /\\ Count.c <= q]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv (:    ={glob A, glob Ob}\n             /\\ x{1} = q - 1\n             ==>    (HybOrcl.l{1} <= q) = (Count.c{2} <= q)\n                 /\\ (   Count.c{2} <= q\n                     =>    ={glob A, glob Ob, res}\n                        /\\ HybOrcl.l{1} = Count.c{2}))=> // [|/#].\n  proc.\n  call (: q < Count.c\n        ,    ={glob Ob}\n          /\\ HybOrcl.l0{1} = q - 1\n          /\\ HybOrcl.l{1} = Count.c{2}\n          /\\ 0 <= HybOrcl.l{1}\n        ,    HybOrcl.l0{1} = q - 1\n          /\\ q < HybOrcl.l{1}).\n  + by apply losslessA.\n  + proc; inline {2} Count.incr; wp.\n    if{1}.",
+   "goal": "-----------------------------------------------\n  forall &2,\n  q < Count.c{2} =>\n  phoare[ Ob.orclR {&1}:\n           HybOrcl.l0 = q - 1 /\\ q < HybOrcl.l ==>\n           HybOrcl.l0 = q - 1 /\\ q < HybOrcl.l] = 1%r\n\n\n  Goal #13\n  ------------------------------------------------------------------------\n  forall &1,\n  phoare[ Ob.orclR {&2}:\n           q < Count.c /\\ HybOrcl.l0{1} = q - 1 /\\ q < HybOrcl.l{1} ==>\n           q < Count.c /\\ HybOrcl.l0{1} = q - 1 /\\ q < HybOrcl.l{1}] = 1%r\n\n\n  Goal #14\n  ------------------------------------------------------------------------\n  &1 (left ) : {x : int, r : outputA}\n&2 (right) : {r : outputA}\n\npre =\n  ((glob A){1} = (glob A){2} /\\ (glob Ob){1} = (glob Ob){2}) /\\ x{1} = q - 1\n\nHybOrcl.l <- 0             (1)  Count.init()             \nHybOrcl.l0 <- x            (2)                           \n\npost =\n  (if q < Count.c{2} then HybOrcl.l0{1} = q - 1 /\\ q < HybOrcl.l{1}\n   else\n     true /\\\n     (glob A){1} = (glob A){2} /\\\n     (glob Ob){1} = (glob Ob){2} /\\\n     HybOrcl.l0{1} = q - 1 /\\ HybOrcl.l{1} = Count.c{2} /\\ 0 <= HybOrcl.l{1}) &&\n  forall (result_L result_R : outputA) (A_L : (glob A)) (Ob_L : (glob Ob))\n    (l_L : int) (A_R : (glob A)) (Ob_R : (glob Ob)) (c_R : int),\n    (if q < c_R then HybOrcl.l0{1} = q - 1 /\\ q < l_L\n     else\n       result_L = result_R /\\\n       A_L = A_R /\\\n       Ob_L = Ob_R /\\ HybOrcl.l0{1} = q - 1 /\\ l_L = c_R /\\ 0 <= l_L) =>\n    l_L <= q = c_R <= q /\\\n    (c_R <= q =>\n     (A_L = A_R /\\ Ob_L = Ob_R /\\ result_L = result_R) /\\ l_L = c_R)",
+   "kind": "phoare"
+  }
+ },
+ "encryption/Hybrid.ec:B_Br": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = (glob A){1} = (glob A){2} /\\ (glob Ob){1} = (glob Ob){2}\n\n    HybGame(A, Ob, R(Ob)).main ~ Br.main \n\npost =\n  ((glob A){1} = (glob A){2} /\\\n   (glob Ob){1} = (glob Ob){2} /\\\n   (HybOrcl.l{1}, HybOrcl.l0{1}) = (HybOrcl.l{2}, HybOrcl.l0{2}) /\\\n   res{1} = res{2}) /\\\n  Count.c{2} = HybOrcl.l{2} /\\ Count.c{2} <= q",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "conseq (: ={glob A, glob Ob} ==> ={glob A, glob Ob, glob HybOrcl, res})\n         _\n         (: true ==> Count.c = HybOrcl.l /\\ Count.c <= q).\n  + conseq (: true ==> Count.c = HybOrcl.l) (: true ==> Count.c <= q).\n    + by proc; call (A_call (<: HybOrcl(Ob,R(Ob)))).\n    proc; inline *; wp; call (: Count.c = HybOrcl.l).\n    + by proc; inline *; wp; conseq (: _ ==> true).\n    + by conseq (: _ ==> true).\n    + by conseq (: _ ==> true).",
+   "goal": "Current goal (remaining: 3)\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = Count.c = HybOrcl.l\n\n    Ob.orclR {&2}\n\npost = Count.c = HybOrcl.l\n\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  Context : 2: {r, r0 : outputA}\n\npre = true\n\n(1)  HybOrcl.l0 <$ [0..max 0 (q - 1)]\n(2)  HybOrcl.l <- 0                  \n(3)  Count.c <- 0                    \n\npost = Count.c = HybOrcl.l\n\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  pre = (glob A){1} = (glob A){2} /\\ (glob Ob){1} = (glob Ob){2}\n\n    HybGame(A, Ob, R(Ob)).main ~ Br.main \n\npost =\n  (glob A){1} = (glob A){2} /\\\n  (glob Ob){1} = (glob Ob){2} /\\\n  (HybOrcl.l{1}, HybOrcl.l0{1}) = (HybOrcl.l{2}, HybOrcl.l0{2}) /\\\n  res{1} = res{2}",
+   "kind": "equiv"
+  }
+ },
+ "encryption/Hybrid.ec:Hybrid0": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\np: (glob A) -> (glob Ob) -> int -> outputA -> bool\n------------------------------------------------------------------------\nlet p' =\n  fun (ga : (glob A)) (ge : (glob Ob)) (l : int) (r : outputA) =>\n    p ga ge l r /\\ l <= q in\nq = 0 =>\nPr[Ln(Ob, A).main() @ &m : p' (glob A) (glob Ob) Count.c res] =\nPr[Rn(Ob, A).main() @ &m : p' (glob A) (glob Ob) Count.c res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "move=> /= ?; byequiv => //; proc; inline *.\n    call(: 0 < Count.c, 0 <= Count.c{2} /\\ ={glob Ob,Count.c}, 0 < Count.c{1} /\\ 0 < Count.c{2}).\n    + apply losslessA.\n    + proc; inline *; wp; conseq (: true ==> true); 1: smt(). \n      by call {1} losslessOb1; call {2} losslessOb2.\n    + move => &m2 *; proc; inline*; auto.\n      conseq (:_ ==> true) (:  0 < Count.c /\\ 0 < Count.c{m2});[smt()|smt()|by call(: true)|]. \n      by islossless; apply losslessOb1.\n    + move => &m1 *; proc; inline*; auto.\n      conseq (:_ ==> true) (:  0 < Count.c /\\ 0 < Count.c{m1});[smt()|smt()|by call(: true)|]. \n      by islossless; apply losslessOb2.\n    + by proc (={Count.c} /\\ Count.c{2} = 0); smt().\n    + move => &m2 *; conseq (:_ ==> true) (:  0 < Count.c /\\ 0 < Count.c{m2}); 1,2: smt(). \n        by proc ( 0 < Count.c /\\ 0 < Count.c{m2}); smt(). \n      by conseq losslessL.\n    + move => &m1 *; conseq (:_ ==> true) (:  0 < Count.c /\\ 0 < Count.c{m1}); 1,2: smt(). ",
+   "goal": "t.c{1} /\\ 0 < Count.c{2}\n  else\n    res{1} = res{2} /\\\n    0 <= Count.c{2} /\\ (glob Ob){1} = (glob Ob){2} /\\ Count.c{1} = Count.c{2}\n\n\n  Goal #7\n  ------------------------------------------------------------------------\n  forall &2,\n  0 < Count.c{2} =>\n  phoare[ Ob.orclR {&1}:\n           0 < Count.c /\\ 0 < Count.c{2} ==> 0 < Count.c /\\ 0 < Count.c{2}] = 1%r\n\n\n  Goal #8\n  ------------------------------------------------------------------------\n  forall &1,\n  phoare[ Ob.orclR {&2}:\n           0 < Count.c /\\ 0 < Count.c{1} /\\ 0 < Count.c ==>\n           0 < Count.c /\\ 0 < Count.c{1} /\\ 0 < Count.c] = 1%r\n\n\n  Goal #9\n  ------------------------------------------------------------------------\n  &1 (left ) : {r : outputA} [programs are in sync]\n&2 (right) : {r : outputA}\n\npre =\n  (glob A){2} = (glob A){m} /\\\n  (glob Ob){2} = (glob Ob){m} /\\\n  (glob A){1} = (glob A){m} /\\ (glob Ob){1} = (glob Ob){m}\n\n(1)  Count.c <- 0             \n\npost =\n  (if 0 < Count.c{2} then 0 < Count.c{1} /\\ 0 < Count.c{2}\n   else\n     true /\\\n     (glob A){1} = (glob A){2} /\\\n     0 <= Count.c{2} /\\\n     (glob Ob){1} = (glob Ob){2} /\\ Count.c{1} = Count.c{2}) &&\n  forall (result_L result_R : outputA) (A_L : (glob A)) (Ob_L : (glob Ob))\n    (c_L : int) (A_R : (glob A)) (Ob_R : (glob Ob)) (c_R : int),\n    (if 0 < c_R then 0 < c_L /\\ 0 < c_R\n     else\n       result_L = result_R /\\\n       A_L = A_R /\\ 0 <= c_R /\\ Ob_L = Ob_R /\\ c_L = c_R) =>\n    p A_L Ob_L c_L result_L /\\ c_L <= q <=>\n    p A_R Ob_R c_R result_R /\\ c_R <= q",
+   "kind": "phoare"
+  }
+ },
+ "encryption/Hybrid.ec:Oborcl2": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = arg{1} = arg{2} /\\ (glob Ob){1} = (glob Ob){2}\n\n    Ob.orclR ~ Ob.orclR \n\npost = res{1} = res{2} /\\ (glob Ob){1} = (glob Ob){2}",
+   "kind": "equiv"
+  }
+ },
+ "encryption/Hybrid.ec:Hybrid_div": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\np: (glob A) -> (glob Ob) -> int -> outputA -> bool\n------------------------------------------------------------------------\nq <> 0 =>\nlet p' =\n  fun (ga : (glob A)) (ge : (glob Ob)) (l : int) (r : outputA) =>\n    p ga ge l r /\\ l <= q in\nPr[Ln(Ob, HybGame(A)).main() @ &m :\n   p' (glob A) (glob Ob) HybOrcl.l res /\\ Count.c <= 1] -\nPr[Rn(Ob, HybGame(A)).main() @ &m :\n   p' (glob A) (glob Ob) HybOrcl.l res /\\ Count.c <= 1] =\n1%r / q%r *\n(Pr[Ln(Ob, A).main() @ &m : p' (glob A) (glob Ob) Count.c res] -\n Pr[Rn(Ob, A).main() @ &m : p' (glob A) (glob Ob) Count.c res])",
+   "kind": "pr"
+  }
+ },
+ "encryption/Hybrid.ec:WLR_shift": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\nv: int\np: (glob A) -> (glob Ob) -> int -> outputA -> bool\n------------------------------------------------------------------------\n1 <= v <= q - 1 =>\nPr[HybGameFixed(L(Ob)).work(v) @ &m : p (glob A) (glob Ob) HybOrcl.l res] =\nPr[HybGameFixed(R(Ob)).work(v - 1) @ &m : p (glob A) (glob Ob) HybOrcl.l res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "move=> Hv.\n  byequiv (:    ={glob A, glob Ob}\n             /\\ x{1} = v\n             /\\ x{2} = v - 1\n             ==>    ={glob A, glob Ob, HybOrcl.l, res})=> //.\n  proc.\n  call (: ={glob Ob, HybOrcl.l} /\\ HybOrcl.l0{1} = v /\\ HybOrcl.l0{2} = v - 1).\n  + proc.\n    if{1}.",
+   "goal": "} = arg{2} /\\\n  ((glob Ob){1} = (glob Ob){2} /\\ HybOrcl.l{1} = HybOrcl.l{2}) /\\\n  HybOrcl.l0{1} = v /\\ HybOrcl.l0{2} = v - 1\n\n    Ob.orclL ~ Ob.orclL \n\npost =\n  res{1} = res{2} /\\\n  ((glob Ob){1} = (glob Ob){2} /\\ HybOrcl.l{1} = HybOrcl.l{2}) /\\\n  HybOrcl.l0{1} = v /\\ HybOrcl.l0{2} = v - 1\n\n\n  Goal #5\n  ------------------------------------------------------------------------\n  pre =\n  arg{1} = arg{2} /\\\n  ((glob Ob){1} = (glob Ob){2} /\\ HybOrcl.l{1} = HybOrcl.l{2}) /\\\n  HybOrcl.l0{1} = v /\\ HybOrcl.l0{2} = v - 1\n\n    Ob.orclR ~ Ob.orclR \n\npost =\n  res{1} = res{2} /\\\n  ((glob Ob){1} = (glob Ob){2} /\\ HybOrcl.l{1} = HybOrcl.l{2}) /\\\n  HybOrcl.l0{1} = v /\\ HybOrcl.l0{2} = v - 1\n\n\n  Goal #6\n  ------------------------------------------------------------------------\n  &1 (left ) : {x : int, r : outputA} [programs are in sync]\n&2 (right) : {x : int, r : outputA}\n\npre =\n  ((glob A){1} = (glob A){2} /\\ (glob Ob){1} = (glob Ob){2}) /\\\n  x{1} = v /\\ x{2} = v - 1\n\n(1)  HybOrcl.l <- 0           \n(2)  HybOrcl.l0 <- x          \n\npost =\n  (true /\\\n   (glob A){1} = (glob A){2} /\\\n   ((glob Ob){1} = (glob Ob){2} /\\ HybOrcl.l{1} = HybOrcl.l{2}) /\\\n   HybOrcl.l0{1} = v /\\ HybOrcl.l0{2} = v - 1) &&\n  forall (result_L result_R : outputA) (A_L : (glob A)) (Ob_L : (glob Ob))\n    (l_L : int) (A_R : (glob A)) (Ob_R : (glob Ob)) (l_R : int),\n    result_L = result_R /\\\n    A_L = A_R /\\\n    (Ob_L = Ob_R /\\ l_L = l_R) /\\ HybOrcl.l0{1} = v /\\ HybOrcl.l0{2} = v - 1 =>\n    A_L = A_R /\\ Ob_L = Ob_R /\\ l_L = l_R /\\ result_L = result_R",
+   "kind": "equiv"
+  }
+ },
+ "encryption/Hybrid.ec:Pr_Bl": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\np: (glob A) -> (glob Ob) -> int -> outputA -> bool\n------------------------------------------------------------------------\nPr[HybGame(A, Ob, L(Ob)).main() @ &m : p (glob A) (glob Ob) HybOrcl.l res] =\nPr[HybGame(A, Ob, L(Ob)).main() @ &m :\n   p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "have ->:\n      Pr[HybGame(A,Ob,L(Ob)).main() @ &m : p (glob A) (glob Ob) HybOrcl.l res]\n    = Pr[Bl.main() @ &m : p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q].",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n&m: {}\np: (glob A) -> (glob Ob) -> int -> outputA -> bool\n------------------------------------------------------------------------\nPr[HybGame(A, Ob, L(Ob)).main() @ &m : p (glob A) (glob Ob) HybOrcl.l res] =\nPr[Bl.main() @ &m : p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q]\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  Pr[Bl.main() @ &m : p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q] =\nPr[HybGame(A, Ob, L(Ob)).main() @ &m :\n   p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q]",
+   "kind": "pr"
+  }
+ },
+ "encryption/Hybrid.ec:Pr_Br": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\np: (glob A) -> (glob Ob) -> int -> outputA -> bool\n------------------------------------------------------------------------\nPr[HybGame(A, Ob, R(Ob)).main() @ &m : p (glob A) (glob Ob) HybOrcl.l res] =\nPr[HybGame(A, Ob, R(Ob)).main() @ &m :\n   p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "have ->:\n      Pr[HybGame(A,Ob,R(Ob)).main() @ &m : p (glob A) (glob Ob) HybOrcl.l res]\n    = Pr[Br.main() @ &m : p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q].",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n&m: {}\np: (glob A) -> (glob Ob) -> int -> outputA -> bool\n------------------------------------------------------------------------\nPr[HybGame(A, Ob, R(Ob)).main() @ &m : p (glob A) (glob Ob) HybOrcl.l res] =\nPr[Br.main() @ &m : p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q]\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  Pr[Br.main() @ &m : p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q] =\nPr[HybGame(A, Ob, R(Ob)).main() @ &m :\n   p (glob A) (glob Ob) HybOrcl.l res /\\ HybOrcl.l <= q]",
+   "kind": "pr"
+  }
+ },
+ "encryption/Hybrid.ec:Oborcl1": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = arg{1} = arg{2} /\\ (glob Ob){1} = (glob Ob){2}\n\n    Ob.orclL ~ Ob.orclL \n\npost = res{1} = res{2} /\\ (glob Ob){1} = (glob Ob){2}",
+   "kind": "equiv"
+  }
+ },
+ "encryption/Hybrid.ec:B_Bl": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = (glob A){1} = (glob A){2} /\\ (glob Ob){1} = (glob Ob){2}\n\n    HybGame(A, Ob, L(Ob)).main ~ Bl.main \n\npost =\n  ((glob A){1} = (glob A){2} /\\\n   (glob Ob){1} = (glob Ob){2} /\\\n   (HybOrcl.l{1}, HybOrcl.l0{1}) = (HybOrcl.l{2}, HybOrcl.l0{2}) /\\\n   res{1} = res{2}) /\\\n  Count.c{2} = HybOrcl.l{2} /\\ Count.c{2} <= q",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "conseq (:  ={glob A, glob Ob} ==> ={glob A, glob Ob, glob HybOrcl, res})\n         _\n         (: true ==> Count.c = HybOrcl.l /\\ Count.c <= q).\n  + conseq (: true ==> Count.c = HybOrcl.l) (: true ==> Count.c <= q).\n    + by proc; call (A_call (<: HybOrcl(Ob,L(Ob))))=> //.\n    proc; inline *; wp; call (: Count.c = HybOrcl.l).\n    + by proc; inline *; wp; conseq (: _ ==> true).\n    + by conseq (: _ ==> true).\n    + by conseq (: _ ==> true).",
+   "goal": "Current goal (remaining: 3)\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = Count.c = HybOrcl.l\n\n    Ob.orclR {&2}\n\npost = Count.c = HybOrcl.l\n\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  Context : 2: {r, r0 : outputA}\n\npre = true\n\n(1)  HybOrcl.l0 <$ [0..max 0 (q - 1)]\n(2)  HybOrcl.l <- 0                  \n(3)  Count.c <- 0                    \n\npost = Count.c = HybOrcl.l\n\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  pre = (glob A){1} = (glob A){2} /\\ (glob Ob){1} = (glob Ob){2}\n\n    HybGame(A, Ob, L(Ob)).main ~ Bl.main \n\npost =\n  (glob A){1} = (glob A){2} /\\\n  (glob Ob){1} = (glob Ob){2} /\\\n  (HybOrcl.l{1}, HybOrcl.l0{1}) = (HybOrcl.l{2}, HybOrcl.l0{2}) /\\\n  res{1} = res{2}",
+   "kind": "equiv"
+  }
+ },
+ "encryption/Hybrid.ec:Obleaks": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = arg{1} = arg{2} /\\ (glob Ob){1} = (glob Ob){2}\n\n    Ob.leaks ~ Ob.leaks \n\npost = res{1} = res{2} /\\ (glob Ob){1} = (glob Ob){2}",
+   "kind": "equiv"
+  }
+ },
+ "encryption/Hybrid.ec:GRB_WR": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\np: (glob A) -> (glob Ob) -> int -> outputA -> bool\n------------------------------------------------------------------------\nPr[Rn(Ob, HybGame(A)).main() @ &m :\n   p (glob A) (glob Ob) HybOrcl.l res /\\ Count.c <= 1] =\nPr[Rand(HybGameFixed(R(Ob))).main() @ &m :\n   p (glob A) (glob Ob) HybOrcl.l res.`2]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv (: ={glob A, glob Ob}\n             ==>    ={glob A, glob Ob, glob HybOrcl}\n                 /\\ res{1} = snd res{2}\n                 /\\ Count.c{1} <= 1)=> //.\n  proc.\n  inline {1} HybGame(A, Ob, OrclCount(R(Ob))).main.\n  inline {2} HybGameFixed(R(Ob)).work.\n  wp; call (:    ={glob Ob, glob HybGame}\n              /\\ Count.c{1} = (HybOrcl.l0{1} < HybOrcl.l{1}) ? 1 : 0).\n  + proc; wp.",
+   "goal": "b Ob){1} = (glob Ob){2} /\\\n   (HybOrcl.l{1}, HybOrcl.l0{1}) = (HybOrcl.l{2}, HybOrcl.l0{2})) /\\\n  Count.c{1} = if HybOrcl.l0{1} < HybOrcl.l{1} then 1 else 0\n\n    Ob.orclR ~ Ob.orclR \n\npost =\n  res{1} = res{2} /\\\n  ((glob Ob){1} = (glob Ob){2} /\\\n   (HybOrcl.l{1}, HybOrcl.l0{1}) = (HybOrcl.l{2}, HybOrcl.l0{2})) /\\\n  Count.c{1} = if HybOrcl.l0{1} < HybOrcl.l{1} then 1 else 0\n\n\n  Goal #5\n  ------------------------------------------------------------------------\n  &1 (left ) : {r, r0 : outputA}\n&2 (right) : {x, x0 : int, r, r0 : outputA}\n\npre = (glob A){1} = (glob A){2} /\\ (glob Ob){1} = (glob Ob){2}\n\nCount.init()                      (1)  x <$ [0..max 0 (q - 1)]  \nHybOrcl.l0 <$ [0..max 0 (q - 1)]  (2)  x0 <- x                  \nHybOrcl.l <- 0                    (3)  HybOrcl.l <- 0           \n                                  (4)  HybOrcl.l0 <- x0         \n\npost =\n  (true /\\\n   (glob A){1} = (glob A){2} /\\\n   ((glob Ob){1} = (glob Ob){2} /\\\n    (HybOrcl.l{1}, HybOrcl.l0{1}) = (HybOrcl.l{2}, HybOrcl.l0{2})) /\\\n   Count.c{1} = if HybOrcl.l0{1} < HybOrcl.l{1} then 1 else 0) &&\n  forall (result_L result_R : outputA) (A_L : (glob A)) (Ob_L : (glob Ob))\n    (c_L l_L : int) (A_R : (glob A)) (Ob_R : (glob Ob)) (l_R : int),\n    (result_L = result_R /\\\n     A_L = A_R /\\\n     (Ob_L = Ob_R /\\ (l_L, HybOrcl.l0{1}) = (l_R, HybOrcl.l0{2})) /\\\n     c_L = if HybOrcl.l0{1} < l_L then 1 else 0) =>\n    (A_L = A_R /\\ Ob_L = Ob_R /\\ (l_L, HybOrcl.l0{1}) = (l_R, HybOrcl.l0{2})) /\\\n    result_L = (x{2}, result_R).`2 /\\ c_L <= 1",
+   "kind": "equiv"
+  }
+ },
+ "encryption/Means.ec:Mean": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\nev: input -> (glob A) -> output -> bool\n------------------------------------------------------------------------\nis_finite (support d) =>\nlet sup = to_seq (support d) in\nPr[Rand(A).main() @ &m : ev res.`1 (glob A) res.`2] =\nbig predT<:input>\n  (fun (v : input) => mu1 d v * Pr[A.work(v) @ &m : ev v (glob A) res]) sup",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "move=> Fsup /=.\nhave:= introOrs A &m ev _=> //= ->.\nelim: (to_seq (support d)) (uniq_to_seq (support d))=> //=\n  => [|v vs ih [] v_notin_vs uniq_vs].\n+ by rewrite big_nil; byphoare (: true ==> false).\nrewrite big_cons {2}/predT /=.",
+   "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\nev: input -> (glob A) -> output -> bool\nFsup: is_finite (support d)\nv: input\nvs: input list\nih: uniq vs =>\n    Pr[Rand(A).main() @ &m :\n       big predT<:input>\n         (fun (v0 : input) => ev v0 (glob A) res.`2 /\\ v0 = res.`1) vs] =\n    big predT<:input>\n      (fun (v0 : input) =>\n         mu1 d v0 * Pr[A.work(v0) @ &m : ev v0 (glob A) res]) vs\nv_notin_vs: ! (v \\in vs)\nuniq_vs: uniq vs\n------------------------------------------------------------------------\nPr[Rand(A).main() @ &m :\n   big predT<:input>\n     (fun (v0 : input) => ev v0 (glob A) res.`2 /\\ v0 = res.`1) (v :: vs)] =\nmu1 d v * Pr[A.work(v) @ &m : ev v (glob A) res] +\nbig predT<:input>\n  (fun (v0 : input) => mu1 d v0 * Pr[A.work(v0) @ &m : ev v0 (glob A) res])\n  vs",
+   "kind": "pr"
+  }
+ },
+ "encryption/Means.ec:introOrs": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\nev: input -> (glob A) -> output -> bool\n------------------------------------------------------------------------\nis_finite (support d) =>\nlet sup = to_seq (support d) in\nPr[Rand(A).main() @ &m : ev res.`1 (glob A) res.`2] =\nPr[Rand(A).main() @ &m :\n   big predT<:input> (fun (v : input) => ev v (glob A) res.`2 /\\ v = res.`1)\n     sup]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "move=> Fsup sup.\nbyequiv (: ={glob A} ==> ={glob A, res} /\\ (fst res{1}) \\in d)=> //.\n+ by proc; call (_: true); rnd.\nmove=> |> &2 res2_in_d.",
+   "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\nev: input -> (glob A) -> output -> bool\nFsup: is_finite (support d)\nsup: input list := to_seq (support d)\n&2: {res : input * output}\nres2_in_d: res{2}.`1 \\in d\n------------------------------------------------------------------------\n(ev res{2}.`1 (glob A){2} res{2}.`2 =>\n big predT<:input>\n   (fun (v : input) => ev v (glob A){2} res{2}.`2 /\\ v = res{2}.`1) sup) /\\\n(big predT<:input>\n   (fun (v : input) => ev v (glob A){2} res{2}.`2 /\\ v = res{2}.`1) sup =>\n ev res{2}.`1 (glob A){2} res{2}.`2)",
+   "kind": "ambient"
+  }
+ },
+ "encryption/Means.ec:Mean_uni": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\nev: input -> (glob A) -> output -> bool\nr: real\n------------------------------------------------------------------------\n(forall (x : input), x \\in d => mu1 d x = r) =>\nis_finite (support d) =>\nlet sup = to_seq (support d) in\nPr[Rand(A).main() @ &m : ev res.`1 (glob A) res.`2] =\nr *\nbig predT<:input> (fun (v : input) => Pr[A.work(v) @ &m : ev v (glob A) res])\n  sup",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "move=> Hd Hfin /=.\nhave := Mean A &m ev => /= -> //.",
+   "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\nev: input -> (glob A) -> output -> bool\nr: real\nHd: forall (x : input), x \\in d => mu1 d x = r\nHfin: is_finite (support d)\n------------------------------------------------------------------------\nbig predT<:input>\n  (fun (v : input) => mu1 d v * Pr[A.work(v) @ &m : ev v (glob A) res])\n  (to_seq (support d)) =\nr *\nbig predT<:input> (fun (v : input) => Pr[A.work(v) @ &m : ev v (glob A) res])\n  (to_seq (support d))",
+   "kind": "pr"
+  }
+ },
+ "encryption/Means.ec:prCond": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\nv: input\nev: input -> (glob A) -> output -> bool\n------------------------------------------------------------------------\nPr[Rand(A).main() @ &m : ev v (glob A) res.`2 /\\ v = res.`1] =\nmu1 d v * Pr[A.work(v) @ &m : ev v (glob A) res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byphoare (: (glob A) = (glob A){m}\n            ==> ev (fst res) (glob A) (snd res) /\\ fst res = v) => //.\npose pr:= Pr[A.work(v) @ &m: ev v (glob A) res].\nproc.\nseq 1: (v = x) (mu1 d v) pr 1%r 0%r ((glob A) = (glob A){m})=> //.",
+   "goal": "Current goal (remaining: 4)\n\nType variables: <none>\n\nA : Worker\n&m: {}\nv: input\nev: input -> (glob A) -> output -> bool\npr: real := Pr[A.work(v) @ &m : ev v (glob A) res]\n------------------------------------------------------------------------\nContext : hr: {x : input, r : output}\n\npre = (glob A) = (glob A){m}\n\n(1)  x <$ d                   \n\npost = (glob A) = (glob A){m}\n\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  Context : hr: {x : input, r : output}\nBound   : [=] mu1 d v\n\npre = (glob A) = (glob A){m}\n\n(1)  x <$ d                   \n\npost = v = x\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  Context : hr: {x : input, r : output}\nBound   : [=] pr\n\npre = (glob A) = (glob A){m} /\\ v = x\n\n(1)  r <@ A.work(x)           \n\npost = ev (x, r).`1 (glob A) (x, r).`2 /\\ (x, r).`1 = v\n\n\n  Goal #4\n  ------------------------------------------------------------------------\n  Context : hr: {x : input, r : output}\nBound   : [=] 0%r\n\npre = (glob A) = (glob A){m} /\\ v <> x\n\n(1)  r <@ A.work(x)           \n\npost = ev (x, r).`1 (glob A) (x, r).`2 /\\ (x, r).`1 = v",
+   "kind": "hoare"
+  }
+ },
+ "encryption/SampleBool.ec:Sample_bool_lossless": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\n------------------------------------------------------------------------\nPr[A.work(false) @ &m : true] = 1%r =>\nPr[Rand(A).main() @ &m : res.`1 = res.`2] - 1%r / 2%r =\n1%r / 2%r * (Pr[A.work(true) @ &m : res] - Pr[A.work(false) @ &m : res])",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "move=> Hloss.",
+   "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\nHloss: Pr[A.work(false) @ &m : true] = 1%r\n------------------------------------------------------------------------\nPr[Rand(A).main() @ &m : res.`1 = res.`2] - 1%r / 2%r =\n1%r / 2%r * (Pr[A.work(true) @ &m : res] - Pr[A.work(false) @ &m : res])",
+   "kind": "pr"
+  }
+ },
+ "encryption/SampleBool.ec:Sample_bool": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\np: (glob A) -> bool\n------------------------------------------------------------------------\nPr[Rand(A).main() @ &m : res.`1 = res.`2 /\\ p (glob A)] -\nPr[A.work(false) @ &m : p (glob A)] / 2%r =\n1%r / 2%r *\n(Pr[A.work(true) @ &m : res /\\ p (glob A)] -\n Pr[A.work(false) @ &m : res /\\ p (glob A)])",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "have:= Mean A &m (fun b (gA:glob A) (b':bool), b = b' /\\ p gA)=> //= ->.\nhave Hd: 2%r <> 0%r by smt().\nhave -> : Pr[A.work(true) @ &m : true = res /\\ p (glob A)] =\n          Pr[A.work(true) @ &m : res /\\ p (glob A)].\n+ by rewrite Pr[mu_eq] /#.",
+   "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\np: (glob A) -> bool\nHd: 2%r <> 0%r\n------------------------------------------------------------------------\n(Pr[A.work(true) @ &m : res /\\ p (glob A)] +\n Pr[A.work(false) @ &m : false = res /\\ p (glob A)]) /\n2%r - Pr[A.work(false) @ &m : p (glob A)] / 2%r =\n(Pr[A.work(true) @ &m : res /\\ p (glob A)] -\n Pr[A.work(false) @ &m : res /\\ p (glob A)]) /\n2%r",
+   "kind": "pr"
+  }
+ },
+ "encryption/SampleBool.ec:Mean": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\np: bool -> (glob A) -> output -> bool\n------------------------------------------------------------------------\nPr[Rand(A).main() @ &m : p res.`1 (glob A) res.`2] =\n1%r / 2%r *\n(Pr[A.work(true) @ &m : p true (glob A) res] +\n Pr[A.work(false) @ &m : p false (glob A) res])",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "have Hf : is_finite (support {0,1}).\n+ by exists ([true;false])=> - []; rewrite DBool.supp_dbool.\nhave:= Mean_uni A &m p (1%r/2%r) => /= -> //.\n+ by move=> x _; rewrite DBool.dbool1E.",
+   "goal": "Current goal\n\nType variables: <none>\n\nA : Worker\n&m: {}\np: bool -> (glob A) -> output -> bool\nHf: is_finite (support DBool.dbool)\n------------------------------------------------------------------------\nbig predT<:bool> (fun (v : bool) => Pr[A.work(v) @ &m : p v (glob A) res])\n  (to_seq (support DBool.dbool)) /\n2%r =\n(Pr[A.work(true) @ &m : p true (glob A) res] +\n Pr[A.work(false) @ &m : p false (glob A) res]) /\n2%r",
+   "kind": "pr"
+  }
+ },
+ "query_counting/Counter.eca:D_ll": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nS : System{-Counter, -D}\n------------------------------------------------------------------------\nislossless S.oracle => islossless D(Counter(S)).distinguish",
+   "kind": "ambient"
+  },
+  "mid": {
+   "script": "move=> S_ll.\n  exists* Counter.c; elim*=> c0.",
+   "goal": "Current goal\n\nType variables: <none>\n\nS : System{-Counter, -D}\nS_ll: islossless S.oracle\nc0: int\n------------------------------------------------------------------------\npre = c0 = Counter.c /\\ true\n\n    D(Counter(S)).distinguish \n    [=] 1%r\n\npost = true",
+   "kind": "hoare"
+  }
+ },
+ "query_counting/Counter.eca:ind_counting": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nE: (glob S) -> bool\n&m: {}\n------------------------------------------------------------------------\nPr[D(S).distinguish() @ &m : E (glob S)] =\nPr[D(Counter(S)).distinguish() @ &m : E (glob S)]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv=> //=; proc *.",
+   "goal": "Current goal\n\nType variables: <none>\n\nE: (glob S) -> bool\n&m: {}\n------------------------------------------------------------------------\n&1 (left ) : {r : unit}\n&2 (right) : {r : unit}\n\npre =\n  (glob D){2} = (glob D){m} /\\\n  (glob S){2} = (glob S){m} /\\\n  (glob D){1} = (glob D){m} /\\ (glob S){1} = (glob S){m}\n\nr <@ D(S).distinguish()    (1)  r <@ D(Counter(S)).distinguish()\n\npost = E (glob S){1} <=> E (glob S){2}",
+   "kind": "hoare"
+  }
+ },
+ "query_counting/Counter.eca:D_bounded_hoare": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nS : System{-Counter, -D}\nc0: int\n------------------------------------------------------------------------\nislossless S.oracle =>\nhoare[ D(Counter(S)).distinguish : Counter.c = c0 ==> Counter.c <= c0 + q ]",
+   "kind": "ambient"
+  },
+  "mid": {
+   "script": "move=> S_ll; hoare.\n  bypr=> &m0 /(D_bounded S c0 &m0 S_ll).",
+   "goal": "Current goal\n\nType variables: <none>\n\nS : System{-Counter, -D}\nc0: int\nS_ll: islossless S.oracle\n&m0: {arg: {}}\n------------------------------------------------------------------------\nPr[D(Counter(S)).distinguish() @ &m0 : Counter.c <= c0 + q] = 1%r =>\nPr[D(Counter(S)).distinguish() @ &m0 : ! Counter.c <= c0 + q] = 0%r",
+   "kind": "pr"
+  }
+ },
+ "query_counting/Counter.eca:eq_counting": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = (glob S){1} = (glob S){2} /\\ arg{1} = arg{2}\n\n    S.oracle ~ Counter(S).oracle \n\npost = (glob S){1} = (glob S){2} /\\ res{1} = res{2}",
+   "kind": "equiv"
+  }
+ },
+ "crypto/assumptions/DHIES.ec:mencDHIES_eq": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = tag{1} = tag{2} /\\ ptxt{1} = ptxt{2} /\\ kks{1} = kks{2}\n\n    MEnc.mencDHIES1 ~ MEnc.mencDHIES2 \n\npost = res{1} = res{2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc.\n  outline {1} 1 by { mcph <@ MEncDHIES_loop.S.sample(encDHIES tag ptxt, kks); }.\n  rewrite equiv[{1} 1 MEncDHIES_loop.Sample_Loop_eq].\n  outline {2} 2 by { cs <@ MEnc_loop.S.sample(fun k => enc k tag ptxt, skeys); }.\n  rewrite equiv[{2} 2 MEnc_loop.Sample_Loop_eq].\n  inline*; wp.\n  while ( ={i,kks,tag,ptxt} /\\\n           (d = encDHIES tag ptxt /\\ xs = kks /\\ i < size kks){1} /\\\n           (d = (fun k => enc k tag ptxt) /\\ xs = map (snd \\o snd) kks){2} /\\\n           l{1} = map (fun x:(_*(_*_))*_ => (x.`1.`1, (x.`1.`2.`1, x.`2)))\n                      (zip (drop (i+1) kks) l){2}).",
+   "goal": "xs <- kks                  (2)  d <- fun (k : K) => enc k tag ptxt      \ni <- size xs - 1           (3)  xs <- skeys                             \nl <- []                    (4)  i <- size xs - 1                        \n                           (5)  l <- []                                 \n\npost =\n  (((i{1} = i{2} /\\ kks{1} = kks{2} /\\ tag{1} = tag{2} /\\ ptxt{1} = ptxt{2}) /\\\n    (d{1} = encDHIES tag{1} ptxt{1} /\\ xs{1} = kks{1} /\\ i{1} < size kks{1}) /\\\n    ((d{2} = fun (k : K) => enc k tag{2} ptxt{2}) /\\\n     xs{2} =\n     map\n       ((fun (p : group * K) => p.`2) \\o fun (p : Pk * (group * K)) => p.`2)\n       kks{2}) /\\\n    l{1} =\n    map (fun (x : (Pk * (group * K)) * Cph) => (x.`1.`1, (x.`1.`2.`1, x.`2)))\n      (zip (drop (i{2} + 1) kks{2}) l{2})) /\\\n   (0 <= i{1} <=> 0 <= i{2})) /\\\n  forall (i_L : int) (l_L : (Pk * (group * Cph)) list) (i_R : int)\n    (l_R : Cph list),\n    ! 0 <= i_L =>\n    ! 0 <= i_R =>\n    (i_L = i_R /\\ kks{1} = kks{2} /\\ tag{1} = tag{2} /\\ ptxt{1} = ptxt{2}) /\\\n    (d{1} = encDHIES tag{1} ptxt{1} /\\ xs{1} = kks{1} /\\ i_L < size kks{1}) /\\\n    ((d{2} = fun (k : K) => enc k tag{2} ptxt{2}) /\\\n     xs{2} =\n     map\n       ((fun (p : group * K) => p.`2) \\o fun (p : Pk * (group * K)) => p.`2)\n       kks{2}) /\\\n    l_L =\n    map (fun (x : (Pk * (group * K)) * Cph) => (x.`1.`1, (x.`1.`2.`1, x.`2)))\n      (zip (drop (i_R + 1) kks{2}) l_R) =>\n    l_L =\n    map (fun (x : (Pk * (group * K)) * Cph) => (x.`1.`1, (x.`1.`2.`1, x.`2)))\n      (zip kks{2} l_R)",
+   "kind": "ambient"
+  }
+ },
+ "crypto/assumptions/DHIES.ec:decryptdef": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = sk{1} = sk{2} /\\ tag{1} = tag{2} /\\ ctxt{1} = ctxt{2}\n\n    DHIES.decrypt ~ Scheme.decrypt \n\npost = res{1} = res{2}",
+   "kind": "equiv"
+  }
+ },
+ "crypto/assumptions/DHIES.ec:hop1true": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\nA(O : MRPKE_OrclT) : MRPKE_Adv{-ODH_Orcl, -Adv1_Procs, -MRPKErnd_lor}\n------------------------------------------------------------------------\nPr[MRPKErnd_Sec(A).main() @ &m : res] =\nPr[ODH_Sec(Adv1(A)).game(true) @ &m : res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv (_: b{2} /\\ ={glob A} ==> res{1} = res{2}) => //.\nproc; inline *.\npose inv (gPKE1:glob MRPKErnd_lor) (gPKE2:glob MRPKE_lor) (gODH2:glob ODH_Orcl)\n         (skeys2:(Pk*group,K) fmap) :=\n  gODH2.`1 /\\ gPKE1.`2=gPKE2.`1 /\\ gPKE1.`3=gPKE2.`2 /\\ gPKE1.`5=gPKE2.`4 /\\ gPKE1.`4=gPKE2.`3 /\\\n  gPKE1.`6=gPKE2.`5 /\\ fdom gPKE2.`6 = fdom gODH2.`4 /\\ gODH2.`3 <= gPKE1.`5 /\\\n  gODH2.`2 = gPKE2.`3 /\\ gODH2.`4 = gPKE1.`7 /\\ gPKE1.`1 = skeys2 /\\ gODH2.`5 = fdom skeys2 /\\\n  (forall pk cph tag, ((pk,cph,tag) \\in gPKE1.`6)%List => pk \\in gPKE1.`7) /\\\n  (forall pk tag (ctxt : CTxt), (pk, tag, ctxt) \\in gPKE1.`6 => (pk,ctxt.`1) \\in skeys2).\nwp; call (_: inv (glob MRPKErnd_lor){1} (glob MRPKE_lor){2} (glob ODH_Orcl){2} Adv1_Procs.skeys{2});\n last by wp; rnd; wp; skip => /> *; smt(fdom0).\n+ proc;inline*.\n  sp; if; first by rewrite /inv.\n   rcondt {2} 3; first by auto => />.\n   seq 2 3: (#[/3:]pre /\\ k.`1{1}=y{2} /\\ k.`2{1}=gy{2}).\n    wp; rnd (fun (x:_*_) => x.`1) (fun x => (x, g^x)); skip; rewrite /inv /=; clear inv; progress.\n    + rewrite /genDH dmap1E /(\\o) /pred1 /=.\n      by apply mu_eq => /= x /#.\n    + by move: H6; rewrite /genDH supp_dmap; move => [x [Hx ->]].\n    + by move: H6; rewrite /genDH supp_dmap; move => [x [Hx ->]].\n   if; first by rewrite /inv.\n    wp; skip; rewrite /inv => />; smt (fdom_set mem_fdom in_fsetU).\n   by wp; skip; rewrite /inv => />; smt (fdom_set mem_fdom in_fsetU).\n  by skip; rewrite /inv.\n+ proc.\n  sp; if; 1: (by rewrite /inv; progress; smt()); 2: (by wp;skip;progress;smt()).\n  if => //=; 1: by smt ().\n  inline *.\n  rcondt {2} 9; 1: by move => *;wp;rnd;rnd;wp;rewrite /inv /=; clear inv;wp;skip => />; smt().\n  rcondt {2} 9; 1: by move => *;wp;rnd;rnd;wp;rewrite /inv /=; clear inv;wp;skip => />; smt().\n  swap{2} 10 1.\n  seq 1 10 : (#pre /\\ keys{1} = hs{2} /\\ (map fst hs = elems pks){2} /\\\n              (gygxlist = amap (fun pk (x:_*_) => x.`1) hs){2}).\n   outline {1} 1 by { keys <@ MEnc.mrndkeys1(elems pks); }.",
+   "goal": "KE_lor.count_dec{1},\n     MRPKE_lor.count_gen{1}, MRPKE_lor.count_lor{1}, MRPKE_lor.lorlist{1},\n     MRPKE_lor.pklist{1})\n    (MRPKE_lor.b{2}, MRPKE_lor.count_dec{2}, MRPKE_lor.count_gen{2},\n     MRPKE_lor.count_lor{2}, MRPKE_lor.lorlist{2}, MRPKE_lor.pklist{2})\n    (ODH_Orcl.b{2}, ODH_Orcl.count_gen{2}, ODH_Orcl.count_ror{2},\n     ODH_Orcl.genMap{2}, ODH_Orcl.rorList{2}) Adv1_Procs.skeys{2}\n\n\n  Goal #4\n  ------------------------------------------------------------------------\n  pre =\n  (pk{1} = pk{2} /\\ tag{1} = tag{2} /\\ ctxt{1} = ctxt{2}) /\\\n  inv\n    (MRPKErnd_lor.skeys{1}, MRPKE_lor.b{1}, MRPKE_lor.count_dec{1},\n     MRPKE_lor.count_gen{1}, MRPKE_lor.count_lor{1}, MRPKE_lor.lorlist{1},\n     MRPKE_lor.pklist{1})\n    (MRPKE_lor.b{2}, MRPKE_lor.count_dec{2}, MRPKE_lor.count_gen{2},\n     MRPKE_lor.count_lor{2}, MRPKE_lor.lorlist{2}, MRPKE_lor.pklist{2})\n    (ODH_Orcl.b{2}, ODH_Orcl.count_gen{2}, ODH_Orcl.count_ror{2},\n     ODH_Orcl.genMap{2}, ODH_Orcl.rorList{2}) Adv1_Procs.skeys{2}\n\n    MRPKErnd_lor.dec ~ Adv1_Procs(ODH_Orcl).dec \n\npost =\n  res{1} = res{2} /\\\n  inv\n    (MRPKErnd_lor.skeys{1}, MRPKE_lor.b{1}, MRPKE_lor.count_dec{1},\n     MRPKE_lor.count_gen{1}, MRPKE_lor.count_lor{1}, MRPKE_lor.lorlist{1},\n     MRPKE_lor.pklist{1})\n    (MRPKE_lor.b{2}, MRPKE_lor.count_dec{2}, MRPKE_lor.count_gen{2},\n     MRPKE_lor.count_lor{2}, MRPKE_lor.lorlist{2}, MRPKE_lor.pklist{2})\n    (ODH_Orcl.b{2}, ODH_Orcl.count_gen{2}, ODH_Orcl.count_ror{2},\n     ODH_Orcl.genMap{2}, ODH_Orcl.rorList{2}) Adv1_Procs.skeys{2}",
+   "kind": "equiv"
+  }
+ },
+ "crypto/assumptions/DHIES.ec:mrndkeys_def": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = arg{1} = arg{2}\n\n    MEnc.mrndkeys1 ~ MEnc.mrndkeys2 \n\npost = res{1} = res{2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc.\n  outline {2} [2 .. 3] by { keys <@ MRnd_map.S.map(\n                      dlist gen (size pkl),\n                      fun (ks:K list) => amap (fun pk k => (g ^ x, k))\n                                              (zip pkl ks)); }.\n  rewrite equiv[{2} 2 -MRnd_map.sample].",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\n&1 (left ) : {pkl : Pk list, keys : (Pk * (group * K)) list}\n&2 (right) : {ks : K list, x : GP.ZModE.exp, pkl : Pk list,\n             keys : (Pk * (G.group * K)) list}\n\npre = pkl{1} = pkl{2}\n\nkeys <$ mrndkeyDHIES pkl   (1)  x <$ dt                              \n                           (2)  keys <@                              \n                           ( )    S.sample(dlist gen (size pkl),     \n                           ( )      fun (ks0 : K list) =>            \n                           ( )        amap                           \n                           ( )          (fun (_ : Pk) (k : K) =>     \n                           ( )             (g ^ x, k)) (zip pkl ks0))\n\npost = keys{1} = keys{2}",
+   "kind": "hoare"
+  }
+ },
+ "crypto/assumptions/DHIES.ec:mencryptdef": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = mpk{1} = mpk{2} /\\ tag{1} = tag{2} /\\ ptxt{1} = ptxt{2}\n\n    DHIES.mencrypt ~ Scheme.mencrypt \n\npost = res{1} = res{2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc*.\n  rewrite equiv[{2} 1 -mencrypt_def1].\n  inline.\n  outline {2} 7 by { cphs <@ MEncDHIES_loop.S.sample(encDHIES tag ptxt, keys); }.\n  rewrite equiv[{2} 7 MEncDHIES_loop.Sample_Loop_eq].\n  inline*; wp.",
+   "goal": "( 9.2)                                          \n    ((nth witness<:G.group * (G.group *       (    )                                          \n        K)> pkl i).`1,                        (    )                                          \n     ((nth witness<:G.group * (G.group *      (    )                                          \n         K)> pkl i).`2.`1, scph)) :: cphList  (    )                                          \n  i <- i - 1                                  ( 9.3)                                          \n}                                             ( 9--)                                          \n                                              (10--)  l <- []                                 \n                                              (11--)  while (0 <= i) {                        \n                                              (11.1)    r0 <$                                 \n                                              (    )      d                                   \n                                              (    )        (nth witness<:Pk * (group * K)> xs\n                                              (    )           i)                             \n                                              (11.2)    l <- r0 :: l                          \n                                              (11.3)    i <- i - 1                            \n                                              (11--)  }                                       \n\npost = ofassoc cphList{1} = ofassoc l{2}",
+   "kind": "ambient"
+  }
+ },
+ "crypto/assumptions/DHIES.ec:hop1false": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\nA(O : MRPKE_OrclT) : MRPKE_Adv{-ODH_Orcl, -MRPKE_lor, -Adv1_Procs}\n------------------------------------------------------------------------\nPr[MRPKE_Sec(A).main() @ &m : res] =\nPr[ODH_Sec(Adv1(A)).game(false) @ &m : !res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv (_: !b{2} /\\ ={glob A} ==> res{1} = !res{2}) => //.\nproc; inline *.\npose inv (gPKE1 : glob MRPKE_lor) (gPKE2 : glob MRPKE_lor) (gODH2 : glob ODH_Orcl)\n         (skeys2:(Pk * group, K) fmap) :=\n  !gODH2.`1 /\\\n  gPKE1.`1=gPKE2.`1 /\\ gPKE1.`2=gPKE2.`2 /\\ gPKE1.`3=gPKE2.`3 /\\ gPKE1.`4=gPKE2.`4 /\\\n  gPKE1.`5=gPKE2.`5  /\\  fdom gPKE2.`6 = fdom gODH2.`4 /\\ fdom skeys2 = gODH2.`5 /\\\n  gODH2.`3 <= gPKE1.`4 /\\\n  gODH2.`2 = gPKE2.`3 /\\ gODH2.`4 = gPKE1.`6 /\\\n  (forall pk sk, gPKE1.`6.[pk] = Some sk => pk = g ^ sk) /\\\n  (forall pk gx k, skeys2.[(pk,gx)] = Some k => pk \\in gPKE2.`6 && exists (x : exp), gx = g ^ x && k = hash(pk ^ x)) /\\\n  (forall pk sk, gPKE1.`6.[pk] = Some sk => pk = g ^ sk) /\\\n  (forall pk tag cph,\n    ((pk, tag, cph) \\in gPKE1.`5)%List => pk \\in gPKE1.`6 && (pk, cph.`1) \\in skeys2)  /\\\n  (forall pk sk gx k, gPKE1.`6.[pk] = Some sk => skeys2.[(pk, gx)] = Some k => k = hash(gx ^ sk)).\nwp; call (_: inv (glob MRPKE_lor){1} (glob MRPKE_lor){2} (glob ODH_Orcl){2} Adv1_Procs.skeys{2}); last first.\n wp; rnd; wp; skip; rewrite /inv /=; clear inv => />; smt (fdom0 emptyE).\n+ proc; inline*.\n   sp; if; first by rewrite /inv.\n   rcondt {2} 3; first by auto => />.\n  seq 2 3: (#[/3:]pre /\\ k{1}.`1=y{2} /\\ k{1}.`2=gy{2} /\\ (gy = g^y){2}).\n   wp; rnd (fun (x:_*_) => x.`1) (fun x => (x, g^x)); skip; rewrite /inv /=; clear inv; progress.\n   + rewrite /genDH dmap1E /(\\o) /pred1 /=.\n     by apply mu_eq => /= x /#.\n   + by move: H9; rewrite /genDH supp_dmap; move => [x [Hx ->]] /=.\n   by move: H9; rewrite /genDH supp_dmap; move => [x [Hx ->]] /=.\n  if; first by rewrite /inv.\n  + by wp; skip; rewrite /inv /=; clear inv => />; smt (fdom_set get_setE mem_fdom).\n    by wp; skip; rewrite /inv /=; clear inv => />; smt (fdom_set get_setE mem_fdom).\n  by skip.\n+ proc.\n  sp; if; 1: (by rewrite /inv; progress; smt()); 2: (by wp;skip;progress;smt()).\n  if => //=.\n  + by move=> /> /#.\n  wp; rewrite equiv[{1} 1 -mencrypt_def1].\n  + inline*; wp; rnd; wp.\n    rnd{2}; rnd; wp; skip; rewrite /inv /=; clear inv; progress; last 18 by smt().\n    + by apply dlist_ll; apply AEAD.gen_ll.\n    + move: H15; rewrite !H /=.\n      rewrite (L1 (fun k v => (g^ephL, hash(k^ephL))) pks{2} keys00) //.\n      by apply/(supp_dlist_size _ _ _ _ H12)/size_ge0.\n    + move: H15; rewrite !H /= (L1 (fun k v => (g^ephL, hash(k^ephL))) pks{2} keys00) //.\n      by apply/(supp_dlist_size _ _ _ _ H12)/size_ge0.\n    + move: H15 H16; rewrite !H /= (L1 (fun k v => (g^ephL, hash(k^ephL))) pks{2} keys00) //=.\n       by apply/(supp_dlist_size _ _ _ _ H12)/size_ge0.\n      move=> ? ?.\n      rewrite -map_comp /(\\o) /= fdom_join; congr.\n      by rewrite fdom_ofassoc -map_comp /(\\o) /= .\n    + smt().\n    + move: H16 H17 H18; rewrite !H /=.\n      rewrite (L1 (fun k v => (g^ephL, hash(k^ephL))) pks{2} keys00) //.\n       by apply/(supp_dlist_size _ _ _ _ H12)/size_ge0.\n      move=> /= ? ?.\n      rewrite joinE; pose E := (_ \\in _)%FMap; case: E; rewrite /E; clear E; last smt().\n      rewrite -map_comp /(\\o) /= ofassoc_get mem_ofassoc -map_comp /(\\o) /=.\n      move=> /mapP [pk' [Hpl' /= [-> ->]]] ?.\n      move: (H8 pk'); rewrite -H0 mem_fdom; apply.",
+   "goal": "or + 1\n\npost =\n  ro{1} = ro{2} /\\\n  inv\n    (MRPKE_lor.b{1}, MRPKE_lor.count_dec{1}, MRPKE_lor.count_gen{1},\n     MRPKE_lor.count_lor{1}, MRPKE_lor.lorlist{1}, MRPKE_lor.pklist{1})\n    (MRPKE_lor.b{2}, MRPKE_lor.count_dec{2}, MRPKE_lor.count_gen{2},\n     MRPKE_lor.count_lor{2}, MRPKE_lor.lorlist{2}, MRPKE_lor.pklist{2})\n    (ODH_Orcl.b{2}, ODH_Orcl.count_gen{2}, ODH_Orcl.count_ror{2},\n     ODH_Orcl.genMap{2}, ODH_Orcl.rorList{2}) Adv1_Procs.skeys{2}\n\n\n  Goal #7\n  ------------------------------------------------------------------------\n  pre =\n  (pk{1} = pk{2} /\\ tag{1} = tag{2} /\\ ctxt{1} = ctxt{2}) /\\\n  inv\n    (MRPKE_lor.b{1}, MRPKE_lor.count_dec{1}, MRPKE_lor.count_gen{1},\n     MRPKE_lor.count_lor{1}, MRPKE_lor.lorlist{1}, MRPKE_lor.pklist{1})\n    (MRPKE_lor.b{2}, MRPKE_lor.count_dec{2}, MRPKE_lor.count_gen{2},\n     MRPKE_lor.count_lor{2}, MRPKE_lor.lorlist{2}, MRPKE_lor.pklist{2})\n    (ODH_Orcl.b{2}, ODH_Orcl.count_gen{2}, ODH_Orcl.count_ror{2},\n     ODH_Orcl.genMap{2}, ODH_Orcl.rorList{2}) Adv1_Procs.skeys{2}\n\n    MRPKE_lor.dec ~ Adv1_Procs(ODH_Orcl).dec \n\npost =\n  res{1} = res{2} /\\\n  inv\n    (MRPKE_lor.b{1}, MRPKE_lor.count_dec{1}, MRPKE_lor.count_gen{1},\n     MRPKE_lor.count_lor{1}, MRPKE_lor.lorlist{1}, MRPKE_lor.pklist{1})\n    (MRPKE_lor.b{2}, MRPKE_lor.count_dec{2}, MRPKE_lor.count_gen{2},\n     MRPKE_lor.count_lor{2}, MRPKE_lor.lorlist{2}, MRPKE_lor.pklist{2})\n    (ODH_Orcl.b{2}, ODH_Orcl.count_gen{2}, ODH_Orcl.count_ror{2},\n     ODH_Orcl.genMap{2}, ODH_Orcl.rorList{2}) Adv1_Procs.skeys{2}",
+   "kind": "equiv"
+  }
+ },
+ "crypto/assumptions/DHIES.ec:mencrypt_def1": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = mpk{1} = mpk{2} /\\ tag{1} = tag{2} /\\ ptxt{1} = ptxt{2}\n\n    MEnc.mencrypt ~ Scheme.mencrypt \n\npost = res{1} = res{2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "symmetry; proc.\n  transitivity* {1} { cph <@ MEncrypt_map.S.sample(\n                       dlet_locked (mkeyDHIES (elems mpk))\n                       (mencDHIES tag ptxt),\n                       FMap.ofassoc <: Pk, group * Cph> ); }.\n  + by inline*; auto; rewrite dlet_lockedE.\n  rewrite equiv[{1} 1 MEncrypt_map.sample].\n  inline*; swap{1} 2 1.\n  proc rewrite {1} ^d<- dlet_lockedE.",
+   "goal": "k * (group * Cph)) list,\n             d : (Pk * (group * Cph)) list Distr.distr, tag : Tag,\n             ptxt : PTxt, cph : MRPKE.MCTxt, mpk : MRPKE.MPk,\n             f : (Pk * (group * Cph)) list -> (Pk, group * Cph) fmap}\n&2 (right) : {eph : GP.ZModE.exp, keys : (G.group * (G.group * K)) list,\n             pkl : Pk list, cphs : (Pk * (group * Cph)) list, tag : Tag,\n             ptxt : PTxt, mpk : MRPKE.MPk, cph : (Pk, group * Cph) fmap}\n\npre =\n  (mpk{2}, tag{2}, ptxt{2}).`1 = (mpk{1}, tag{1}, ptxt{1}).`1 /\\\n  (mpk{2}, tag{2}, ptxt{2}).`2 = (mpk{1}, tag{1}, ptxt{1}).`2 /\\\n  (mpk{2}, tag{2}, ptxt{2}).`3 = (mpk{1}, tag{1}, ptxt{1}).`3\n\nd <-                            (1)  pkl <- elems mpk                        \n  dlet (mkeyDHIES (elems mpk))  ( )                                          \n    (mencDHIES tag ptxt)        ( )                                          \nr1 <$ d                         (2)  eph <$ dt                               \nf <- ofassoc<:Pk, group * Cph>  (3)  keys <-                                 \n                                ( )    map                                   \n                                ( )      (fun (pk : G.group) =>              \n                                ( )         (pk, (g ^ eph, hash (pk ^ eph))))\n                                ( )      pkl                                 \ncph <- f r1                     (4)  cphs <$ mencDHIES tag ptxt keys         \n                                (5)  cph <- ofassoc cphs                     \n\npost = cph{2} = cph{1}",
+   "kind": "hoare"
+  }
+ },
+ "crypto/assumptions/DHIES.ec:gendef": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = true\n\n    DHIES.gen ~ Scheme.gen \n\npost = res{1} = res{2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc; wp; rnd (fun x => (x, g ^ x)) (fun (x : exp * group)=> x.` 1); skip; progress.\n    by move: H; rewrite /genDH supp_dmap; move => [x [Hx ->]].\n   rewrite /genDH dmap1E /(\\o) /=.",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\nH: forall (kpairR : GP.ZModE.exp * G.group),\n     kpairR \\in genDH => kpairR = (kpairR.`1, g ^ kpairR.`1)\nkpairR: GP.ZModE.exp * G.group\nH0: kpairR \\in genDH\n------------------------------------------------------------------------\nmu dt (fun (x : GP.ZModE.exp) => (x, g ^ x) = kpairR) = mu1 dt kpairR.`1\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  (yL, g ^ yL) \\in genDH",
+   "kind": "ambient"
+  }
+ },
+ "crypto/assumptions/DHIES.ec:mencDHIES_menc": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\npkl: K list\nkk: (Pk * (group * K)) list\ntag: AData\nptxt: Msg\n------------------------------------------------------------------------\npkl =\nmap ((fun (p : group * K) => p.`2) \\o fun (p : Pk * (group * K)) => p.`2) kk =>\nmenc pkl tag ptxt =\ndmap (mencDHIES tag ptxt kk)\n  (map\n     ((fun (p : group * Cph) => p.`2) \\o fun (p : Pk * (group * Cph)) => p.`2))",
+   "kind": "ambient"
+  },
+  "mid": {
+   "script": "rewrite /mencDHIES /menc /encDHIES /=.\n  rewrite djoin_dmap.",
+   "goal": "Current goal\n\nType variables: <none>\n\npkl: K list\nkk: (Pk * (group * K)) list\ntag: AData\nptxt: Msg\n------------------------------------------------------------------------\npkl =\nmap ((fun (p : group * K) => p.`2) \\o fun (p : Pk * (group * K)) => p.`2) kk =>\ndjoinmap (fun (k : K) => enc k tag ptxt) pkl =\ndjoinmap\n  (fun (x : Pk * (group * K)) =>\n     dmap\n       ((fun (kk0 : Pk * (group * K)) =>\n           dmap (enc kk0.`2.`2 tag ptxt)\n             (fun (c : Cph) => (kk0.`1, (kk0.`2.`1, c)))) x)\n       ((fun (p : group * Cph) => p.`2) \\o\n        fun (p : Pk * (group * Cph)) => p.`2)) kk",
+   "kind": "ambient"
+  }
+ },
+ "crypto/assumptions/DHIES.ec:L1": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: 'a, 'b, 'c, 'd\n\nf: 'a -> 'b -> 'c * 'd\ns: 'a fset\nl: 'b list\n------------------------------------------------------------------------\nsize l = size (elems s) =>\namap f (zip (elems s) l) =\nmap\n  (fun (x : 'a) =>\n     (x,\n      ((f x (nth witness<:'b> l (index x (elems s)))).`1,\n       (f x (nth witness<:'b> l (index x (elems s)))).`2))) (elems s)",
+   "kind": "ambient"
+  },
+  "mid": {
+   "script": "move=> /eq_sym *.\nrewrite -(@map_fst_zip _ (elems s) l) // /(\\o) /=.",
+   "goal": "Current goal\n\nType variables: 'a, 'b, 'c, 'd\n\nf: 'a -> 'b -> 'c * 'd\ns: 'a fset\nl: 'b list\nH: size (elems s) = size l\n------------------------------------------------------------------------\namap f (zip (elems s) l) =\nmap\n  (fun (x : 'a * 'b) =>\n     (x.`1,\n      ((f x.`1 (nth witness<:'b> l (index x.`1 (elems s)))).`1,\n       (f x.`1 (nth witness<:'b> l (index x.`1 (elems s)))).`2)))\n  (zip (elems s) l)",
+   "kind": "ambient"
+  }
+ },
+ "crypto/assumptions/DHIES.ec:ephmem_foldenc": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\npk: Pk\nt: Tag\nc: CTxt\npks: MRPKE.MPk\ntag: AData\nptxt: Msg\nmctxt: (Pk * (group * Cph)) list\nkk: (Pk * (group * K)) list\n------------------------------------------------------------------------\npk \\in unzip1 kk =>\nmctxt \\in mencDHIES tag ptxt kk =>\n(pk, t, c) \\in fold_encs pks tag (ofassoc mctxt) =>\nc.`1 = (oget (assoc kk pk)).`1",
+   "kind": "ambient"
+  },
+  "mid": {
+   "script": "move=> Hin2 /mem_mencDHIES Hmap H.\nmove: (Hin2); move: (eq_keys_amap _ _ _ _ Hmap) => <- Hin1.\nrewrite -(Core.oget_omap_some fst (assoc kk pk)).",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\npk: Pk\nt: Tag\nc: CTxt\npks: MRPKE.MPk\ntag: AData\nptxt: Msg\nmctxt: (Pk * (group * Cph)) list\nkk: (Pk * (group * K)) list\nHin2: pk \\in unzip1 kk\nHmap: amap (fun (_ : Pk) (p : group * Cph) => p.`1) mctxt =\n      amap (fun (_ : Pk) (p : group * K) => p.`1) kk\nH: (pk, t, c) \\in fold_encs pks tag (ofassoc mctxt)\nHin1: pk \\in unzip1 mctxt\n------------------------------------------------------------------------\nassoc kk pk <> None<:group * K>\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  c.`1 = oget (omap (fun (p : group * K) => p.`1) (assoc kk pk))",
+   "kind": "ambient"
+  }
+ },
+ "crypto/assumptions/DHIES.ec:tagmem_foldenc": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\npk: Pk\nt: Tag\nc: CTxt\npks: MRPKE.MPk\ntag: Tag\nmctxt: MRPKE.MCTxt\n------------------------------------------------------------------------\n(pk, t, c) \\in fold_encs pks tag mctxt => t = tag",
+   "kind": "ambient"
+  }
+ },
+ "crypto/assumptions/DHIES.ec:mem_mencDHIES": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\ncphs: (Pk * (group * Cph)) list\ntag: AData\nptxt: Msg\nkk: (Pk * (group * K)) list\n------------------------------------------------------------------------\ncphs \\in mencDHIES tag ptxt kk =>\namap (fun (_ : Pk) (p : group * Cph) => p.`1) cphs =\namap (fun (_ : Pk) (p : group * K) => p.`1) kk",
+   "kind": "ambient"
+  },
+  "mid": {
+   "script": "rewrite supp_djoinmap; move=> [Hsz /allP H].\nrewrite -(map_snd_zip _ kk) // -(map_fst_zip _ kk cphs) //.",
+   "goal": "Current goal\n\nType variables: <none>\n\ncphs: (Pk * (group * Cph)) list\ntag: AData\nptxt: Msg\nkk: (Pk * (group * K)) list\nHsz: size kk = size cphs\nH: forall (x : (Pk * (group * K)) * (Pk * (group * Cph))),\n     x \\in zip kk cphs =>\n     (fun (xy : (Pk * (group * K)) * (Pk * (group * Cph))) =>\n        xy.`2 \\in encDHIES tag ptxt xy.`1) x\n------------------------------------------------------------------------\nmap\n  ((fun (xy : Pk * (group * Cph)) =>\n      (xy.`1, (fun (_ : Pk) (p : group * Cph) => p.`1) xy.`1 xy.`2)) \\o\n   fun (p : (Pk * (group * K)) * (Pk * (group * Cph))) => p.`2) (zip kk cphs) =\nmap\n  ((fun (xy : Pk * (group * K)) =>\n      (xy.`1, (fun (_ : Pk) (p : group * K) => p.`1) xy.`1 xy.`2)) \\o\n   fun (p : (Pk * (group * K)) * (Pk * (group * Cph))) => p.`1) (zip kk cphs)",
+   "kind": "ambient"
+  }
+ },
+ "crypto/assumptions/DHIES.ec:pkmem_foldenc": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\npk: Pk\nt: Tag\nc: CTxt\npks: MRPKE.MPk\ntag: Tag\nmctxt: MRPKE.MCTxt\n------------------------------------------------------------------------\n(pk, t, c) \\in fold_encs pks tag mctxt => pk \\in elems pks",
+   "kind": "ambient"
+  }
+ },
+ "crypto/assumptions/DHIES.ec:dlet_lockedE": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: 'a, 'b\n\n------------------------------------------------------------------------\ndlet_locked<:'a, 'b> = dlet<:'a, 'b>",
+   "kind": "ambient"
+  }
+ },
+ "crypto/assumptions/DHIES.ec:ctxt1mem_foldenc": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\npk: Pk\nt: Tag\nc: CTxt\npks: MRPKE.MPk\ntag: Tag\nmctxt: (Pk * CTxt) list\n------------------------------------------------------------------------\n(pk, t, c) \\in fold_encs pks tag (ofassoc mctxt) =>\nc.`1 = (oget (assoc mctxt pk)).`1",
+   "kind": "ambient"
+  },
+  "mid": {
+   "script": "move=> /mapP [x [Hx //=]] [<<- [? ->]].",
+   "goal": "Current goal\n\nType variables: <none>\n\npk: Pk\nt: Tag\nc: CTxt\npks: MRPKE.MPk\ntag: Tag\nmctxt: (Pk * CTxt) list\nHx: pk \\in elems pks\nH: t = tag\n------------------------------------------------------------------------\n(oget (ofassoc mctxt).[pk]).`1 = (oget (assoc mctxt pk)).`1",
+   "kind": "ambient"
+  }
+ },
+ "crypto/assumptions/AEAD.ec:condprob_equiv": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = (glob A){1} = (glob A){2}\n\n    AEAD_LoR(A).main ~ AEAD_LoRCondProb(A).main \n\npost = res{1} = res{2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc; inline*.\n  wp.  \n  call (_: ={glob AEAD_Oracles}).\n    sim.\n    sim.",
+   "goal": "e = (glob A){1} = (glob A){2}\n\nAEAD_Oracles.b <$ {0,1}                 (1)  b <$ {0,1}                            \nAEAD_Oracles.keycount <- 0              (2)  b0 <- b                               \nAEAD_Oracles.cphlist <- fset0<:int *    (3)  bval <- b0                            \n  AData * Cph>                          ( )                                        \nAEAD_Oracles.keylist <- empty<:int, K>  (4)  AEAD_Oracles.b <- bval                \n                                        (5)  AEAD_Oracles.keycount <- 0            \n                                        (6)  AEAD_Oracles.cphlist <- fset0<:int *  \n                                        ( )    AData * Cph>                        \n                                        (7)  AEAD_Oracles.keylist <- empty<:int, K>\n\npost =\n  (true /\\\n   (glob A){1} = (glob A){2} /\\\n   (AEAD_Oracles.b{1}, AEAD_Oracles.cphlist{1}, AEAD_Oracles.keycount{1},\n    AEAD_Oracles.keylist{1}) =\n   (AEAD_Oracles.b{2}, AEAD_Oracles.cphlist{2}, AEAD_Oracles.keycount{2},\n    AEAD_Oracles.keylist{2})) &&\n  forall (result_L result_R : bool) (A_L : (glob A)) (cphlist_L : (int *\n    AData * Cph) fset) (keycount_L : int) (keylist_L : (int, K) fmap)\n    (A_R : (glob A)) (cphlist_R : (int * AData * Cph) fset)\n    (keycount_R : int) (keylist_R : (int, K) fmap),\n    result_L = result_R /\\\n    A_L = A_R /\\\n    (AEAD_Oracles.b{1}, cphlist_L, keycount_L, keylist_L) =\n    (AEAD_Oracles.b{2}, cphlist_R, keycount_R, keylist_R) =>\n    (result_L = AEAD_Oracles.b{1}) = (b0{2} = result_R)",
+   "kind": "ambient"
+  }
+ },
+ "crypto/SplitRO.ec:RO_get": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre =\n  arg{1} = arg{2} /\\\n  RO.m{1} = map (fun (_ : from) => ofpair) (pair_map I1.RO.m{2} I2.RO.m{2}) /\\\n  forall (x0 : from),\n    (x0 \\in RO.m{1}) = (x0 \\in I1.RO.m{2}) /\\\n    (x0 \\in RO.m{1}) = (x0 \\in I2.RO.m{2})\n\n    RO.get ~ RO_Pair(I1.RO, I2.RO).get \n\npost =\n  res{1} = res{2} /\\\n  RO.m{1} = map (fun (_ : from) => ofpair) (pair_map I1.RO.m{2} I2.RO.m{2}) /\\\n  forall (x : from),\n    (x \\in RO.m{1}) = (x \\in I1.RO.m{2}) /\\\n    (x \\in RO.m{1}) = (x \\in I2.RO.m{2})",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc; inline *.\n    swap{2} 5 -3; swap{2} 6 -2; sp 0 2.\n    seq 1 2 : (#pre /\\ r{1} = ofpair (r{2}, r0{2})).\n    + conseq />.\n      alias{2} 2 one = 1. swap{2} 2 1.\n      alias{2} 3 rr = ofpair (r, r0).\n      kill{2} 4 ! 1; first by auto.",
+   "goal": "(x2 \\in I1.RO.m{2}) /\\\n    (x2 \\in RO.m{1}) = (x2 \\in I2.RO.m{2})\n\nr <$ sampleto x            (1)  r <$ sampleto1 x0        \n                           (2)  r0 <$ sampleto2 x1       \n                           (3)  rr <- ofpair (r, r0)     \n\npost = r{1} = ofpair (r{2}, r0{2})\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  &1 (left ) : {r : to, x : from}\n&2 (right) : {x, x0, x1 : from, r1, r : to1, r2, r0 : to2}\n\npre =\n  (x0{2} = x{2} /\\\n   x1{2} = x{2} /\\\n   x{1} = x{2} /\\\n   RO.m{1} = map (fun (_ : from) => ofpair) (pair_map I1.RO.m{2} I2.RO.m{2}) /\\\n   forall (x2 : from),\n     (x2 \\in RO.m{1}) = (x2 \\in I1.RO.m{2}) /\\\n     (x2 \\in RO.m{1}) = (x2 \\in I2.RO.m{2})) /\\\n  r{1} = ofpair (r{2}, r0{2})\n\nif (x \\notin RO.m) {       (1--)  if (x0 \\notin I1.RO.m) {       \n  RO.m <- RO.m.[x <- r]    (1.1)    I1.RO.m <- I1.RO.m.[x0 <- r] \n}                          (1--)  }                              \n                           (2--)  r1 <- oget I1.RO.m.[x0]        \n                           (3--)  if (x1 \\notin I2.RO.m) {       \n                           (3.1)    I2.RO.m <- I2.RO.m.[x1 <- r0]\n                           (3--)  }                              \n                           (4--)  r2 <- oget I2.RO.m.[x1]        \n\npost =\n  oget RO.m{1}.[x{1}] = ofpair (r1{2}, r2{2}) /\\\n  RO.m{1} = map (fun (_ : from) => ofpair) (pair_map I1.RO.m{2} I2.RO.m{2}) /\\\n  forall (x2 : from),\n    (x2 \\in RO.m{1}) = (x2 \\in I1.RO.m{2}) /\\\n    (x2 \\in RO.m{1}) = (x2 \\in I2.RO.m{2})",
+   "kind": "phoare"
+  }
+ },
+ "modules/TotalProb.ec:total_prob": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nM : T\nsupp: t list\ndt: t Distr.distr\ni: input\n&m: {}\n------------------------------------------------------------------------\nis_finite_for (support dt) supp =>\nPr[Rand(M).f(dt, i) @ &m : res] =\nbig predT<:t> (fun (x : t) => mu1 dt x * Pr[M.main(i, x) @ &m : res]) supp",
+   "kind": "pr"
+  }
+ },
+ "modules/TotalProb.ec:total_prob_bool": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nM : T\ni: input\n&m: {}\n------------------------------------------------------------------------\nPr[Rand(M).f({0,1}, i) @ &m : res] =\nPr[M.main(i, true) @ &m : res] / 2%r + Pr[M.main(i, false) @ &m : res] / 2%r",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "rewrite (total_prob M [true; false]) //.",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\nM : T\ni: input\n&m: {}\n------------------------------------------------------------------------\nis_finite_for (support {0,1}) [true; false]\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  big predT<:bool>\n  (fun (x : bool) => mu1 {0,1} x * Pr[M.main(i, x) @ &m : res]) [true; false] =\nPr[M.main(i, true) @ &m : res] / 2%r + Pr[M.main(i, false) @ &m : res] / 2%r",
+   "kind": "pr"
+  }
+ },
+ "modules/TotalProb.ec:RandAux_partition_eq": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\ndt': t Distr.distr\ni': input\nx': t\n&m: {}\n------------------------------------------------------------------------\nPr[RandAux.f(dt', i') @ &m : res /\\ x_of_glob_RA ((glob M), RandAux.x) = x'] =\nmu1 dt' x' * Pr[M.main(i', x') @ &m : res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byphoare\n  (:\n   dt = dt' /\\ i = i' /\\ (glob M) = (glob M){m} ==>\n   res /\\ x_of_glob_RA (glob RandAux) = x') => //.\nproc; rewrite /x_of_glob_RA /=.",
+   "goal": "Current goal\n\nType variables: <none>\n\ndt': t Distr.distr\ni': input\nx': t\n&m: {}\n------------------------------------------------------------------------\nContext : hr: {b : bool, i : input, dt : t Distr.distr}\nBound   : [=] mu1 dt' x' * Pr[M.main(i', x') @ &m : res]\n\npre = dt = dt' /\\ i = i' /\\ (glob M) = (glob M){m}\n\n(1)  RandAux.x <$ dt          \n(2)  b <@ M.main(i, RandAux.x)\n\npost = b /\\ RandAux.x = x'",
+   "kind": "hoare"
+  }
+ },
+ "modules/TotalProb.ec:total_prob_uniform": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nM : T\nxs: t list\ni: input\n&m: {}\n------------------------------------------------------------------------\nuniq xs =>\nxs <> [] =>\nPr[Rand(M).f(duniform xs, i) @ &m : res] =\nbig predT<:t> (fun (x : t) => Pr[M.main(i, x) @ &m : res] / (size xs)%r) xs",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "move => uniq_xs xs_ne_nil; rewrite (total_prob M xs).",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\nM : T\nxs: t list\ni: input\n&m: {}\nuniq_xs: uniq xs\nxs_ne_nil: xs <> []\n------------------------------------------------------------------------\nis_finite_for (support (duniform xs)) xs\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  big predT<:t>\n  (fun (x : t) => mu1 (duniform xs) x * Pr[M.main(i, x) @ &m : res]) xs =\nbig predT<:t> (fun (x : t) => Pr[M.main(i, x) @ &m : res] / (size xs)%r) xs",
+   "kind": "pr"
+  }
+ },
+ "modules/TotalProb.ec:total_prob_drange": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nM : T\nm: int\nn: int\ni: input\n&m: {}\n------------------------------------------------------------------------\nm < n =>\nPr[Rand(M).f(drange m n, i) @ &m : res] =\nbigi predT<:int> (fun (j : int) => Pr[M.main(i, j) @ &m : res] / (n - m)%r) m\n  n",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "move => lt_m_n; rewrite (total_prob M (range m n)).",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\nM : T\nm: int\nn: int\ni: input\n&m: {}\nlt_m_n: m < n\n------------------------------------------------------------------------\nis_finite_for (support (drange m n)) (range m n)\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  bigi predT<:int>\n  (fun (x : int) => mu1 (drange m n) x * Pr[M.main(i, x) @ &m : res]) m n =\nbigi predT<:int> (fun (j : int) => Pr[M.main(i, j) @ &m : res] / (n - m)%r) m\n  n",
+   "kind": "pr"
+  }
+ },
+ "modules/TotalProb.ec:total_prob'": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nsupp: t list\ndt': t Distr.distr\ni': input\n&m: {}\n------------------------------------------------------------------------\nis_finite_for (support dt') supp =>\nPr[Rand(M).f(dt', i') @ &m : res] =\nbig predT<:t> (fun (x' : t) => mu1 dt' x' * Pr[M.main(i', x') @ &m : res])\n  supp",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "move => [uniq_supp supp_iff]. \nhave ->:\n  Pr[Rand(M).f(dt', i') @ &m : res] = Pr[RandAux.f(dt', i') @ &m : res].\n  + by byequiv (_ : ={dt, i, glob M} ==> ={res}) => //; proc; sim.\nrewrite (EPL.list_partitioning RandAux (dt', i') E phi supp &m) //.\nhave -> /= :\n  Pr[RandAux.f(dt', i') @ &m: res /\\ ! (x_of_glob_RA (glob RandAux) \\in supp)] =\n  0%r.\n+ byphoare (: dt = dt' /\\ i = i' ==> _) => //; proc.",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\nsupp: t list\ndt': t Distr.distr\ni': input\n&m: {}\nuniq_supp: uniq supp\nsupp_iff: forall (x : t), x \\in supp <=> x \\in dt'\n------------------------------------------------------------------------\nContext : hr: {b : bool, i : input, dt : t Distr.distr}\nBound   : [=] 0%r\n\npre = (dt, i).`1 = dt' /\\ (dt, i).`2 = i'\n\n(1)  RandAux.x <$ dt          \n(2)  b <@ M.main(i, RandAux.x)\n\npost = b /\\ ! (x_of_glob_RA ((glob M), RandAux.x) \\in supp)\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  big predT<:t>\n  (fun (a : t) =>\n     Pr[RandAux.f(dt', i') @ &m :\n        E (dt', i') ((glob M), RandAux.x) res /\\\n        phi (dt', i') ((glob M), RandAux.x) res = a]) supp =\nbig predT<:t> (fun (x' : t) => mu1 dt' x' * Pr[M.main(i', x') @ &m : res])\n  supp",
+   "kind": "hoare"
+  }
+ },
+ "looping/LoopTransform.ec:loopk_loopc": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = (n{1} = n{2} /\\ t{1} = t{2} /\\ (glob B){1} = (glob B){2}) /\\ k{1} = c\n\n    Loop(B).loopk ~ Loop(B).loopc \n\npost = res{1} = res{2} /\\ (glob B){1} = (glob B){2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc => /=.\n  while (={glob B, i, t, n} /\\ k{1} = c);2: by auto.",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\n&1 (left ) : {n, k, i, j : int, t : t}\n&2 (right) : {n, i, j : int, t : t}\n\npre =\n  (((glob B){1} = (glob B){2} /\\ i{1} = i{2} /\\ t{1} = t{2} /\\ n{1} = n{2}) /\\\n   k{1} = c) /\\\n  i{1} < n{1} /\\ i{2} < n{2}\n\nj <- 0                       (1--)  j <- 0                     \nwhile (j < k) {              (2--)  while (j < c) {            \n  t <@ B.body(t, k * i + j)  (2.1)    t <@ B.body(t, c * i + j)\n  j <- j + 1                 (2.2)    j <- j + 1               \n}                            (2--)  }                          \ni <- i + 1                   (3--)  i <- i + 1                 \n\npost =\n  (((glob B){1} = (glob B){2} /\\ i{1} = i{2} /\\ t{1} = t{2} /\\ n{1} = n{2}) /\\\n   k{1} = c) /\\\n  (i{1} < n{1} <=> i{2} < n{2})",
+   "kind": "hoare"
+  }
+ },
+ "looping/LoopTransform.ec:loop1_loopc": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = (t{1} = t{2} /\\ (glob B){1} = (glob B){2}) /\\ n{1} = c * n{2}\n\n    Loop(B).loop1 ~ Loop(B).loopc \n\npost = res{1} = res{2} /\\ (glob B){1} = (glob B){2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "transitivity Loop(B).loopk\n    (={t, glob B} /\\ n{1} = c * n{2} /\\ k{2} = c ==> ={res, glob B})\n    (={n,t, glob B} /\\ k{1} = c ==> ={res, glob B}).",
+   "goal": "Current goal (remaining: 4)\n\nType variables: <none>\n\n------------------------------------------------------------------------\nforall &1 &2,\n  (t{1} = t{2} /\\ (glob B){1} = (glob B){2}) /\\ n{1} = c * n{2} =>\n  exists (B0 : (glob B)) (arg0 : t * int * int),\n    ((t{1} = arg0.`1 /\\ (glob B){1} = B0) /\\\n     n{1} = c * arg0.`2 /\\ arg0.`3 = c) /\\\n    (arg0.`2 = n{2} /\\ arg0.`1 = t{2} /\\ B0 = (glob B){2}) /\\ arg0.`3 = c\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  forall &1 &m &2,\n  res{1} = res{m} /\\ (glob B){1} = (glob B){m} =>\n  res{m} = res{2} /\\ (glob B){m} = (glob B){2} =>\n  res{1} = res{2} /\\ (glob B){1} = (glob B){2}\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  pre =\n  (t{1} = t{2} /\\ (glob B){1} = (glob B){2}) /\\ n{1} = c * n{2} /\\ k{2} = c\n\n    Loop(B).loop1 ~ Loop(B).loopk \n\npost = res{1} = res{2} /\\ (glob B){1} = (glob B){2}\n\n\n  Goal #4\n  ------------------------------------------------------------------------\n  pre = (n{1} = n{2} /\\ t{1} = t{2} /\\ (glob B){1} = (glob B){2}) /\\ k{1} = c\n\n    Loop(B).loopk ~ Loop(B).loopc \n\npost = res{1} = res{2} /\\ (glob B){1} = (glob B){2}",
+   "kind": "equiv"
+  }
+ },
+ "looping/LoopTransform.ec:Iloopk_loopc": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = (n{1} = n{2} /\\ t{1} = t{2} /\\ (glob B){1} = (glob B){2}) /\\ k{1} = c\n\n    ILoop(B).loopk ~ ILoop(B).loopc \n\npost = res{1} = res{2} /\\ (glob B){1} = (glob B){2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc => /=; sim.\n  while (={glob B, i, t, n} /\\ k{1} = c);2: by auto.",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\n&1 (left ) : {n, k, i, j : int, t : t}\n&2 (right) : {n, i, j : int, t : t}\n\npre =\n  (((glob B){1} = (glob B){2} /\\ i{1} = i{2} /\\ t{1} = t{2} /\\ n{1} = n{2}) /\\\n   k{1} = c) /\\\n  i{1} + step * k{1} <= n{1} /\\ i{2} + step * c <= n{2}\n\nj <- 0                     (1--)  j <- 0                   \nwhile (j < k) {            (2--)  while (j < c) {          \n  t <@ B.body(t, i)        (2.1)    t <@ B.body(t, i)      \n  i <- i + step            (2.2)    i <- i + step          \n  j <- j + 1               (2.3)    j <- j + 1             \n}                          (2--)  }                        \n\npost =\n  (((glob B){1} = (glob B){2} /\\ i{1} = i{2} /\\ t{1} = t{2} /\\ n{1} = n{2}) /\\\n   k{1} = c) /\\\n  (i{1} + step * k{1} <= n{1} <=> i{2} + step * c <= n{2})",
+   "kind": "hoare"
+  }
+ },
+ "looping/LoopTransform.ec:loop1_loopk": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre =\n  (t{1} = t{2} /\\ (glob B){1} = (glob B){2}) /\\\n  n{1} = k{2} * n{2} /\\ 0 < k{2}\n\n    Loop(B).loop1 ~ Loop(B).loopk \n\npost = res{1} = res{2} /\\ (glob B){1} = (glob B){2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc => /=.\n  case: (n{2} < 0).\n  + rcondf{1} ^while; 1: by auto => /> /#.\n    by rcondf{2} ^while; auto => /> /#.\n  async while [ (fun r => i%r < r), (i{1}+k{2})%r ] \n              [ (fun r => i%r < r), (i{2} + 1)%r ]\n              ( !(i < n){1}) (!(i < n){2}) : \n              (={t, glob B} /\\ (0 <= i <= n){2} /\\ 0 < k{2} /\\ n{1} = (k * n){2} /\\ i{1} = k{2} * i{2}).\n  + smt().\n  + move=> v1 v2.\n    rcondt{2} 1; 1: by auto => /> /#.\n    rcondf{2} 4; 1: by auto; conseq (_: true);auto.",
+   "goal": "2} /\\ i = k{2} * i{2}) /\\\n  i < n /\\ ! i < n\n\n(1--)  while (i < n) {          \n(1.1)    t <@ B.body(t, i)      \n(1.2)    i <- i + 1             \n(1--)  }                        \n\npost = true\n\n\n  Goal #5\n  ------------------------------------------------------------------------\n  Context : 2: {n, k, i, j : int, t : t}\nBound   : [=] 1%r\n\npre =\n  ((t{1} = t /\\ (glob B){1} = (glob B)) /\\\n   0 <= i <= n /\\ 0 < k /\\ n{1} = k * n /\\ i{1} = k * i) /\\\n  i < n /\\ ! i < n\n\n(1----)  while (i < n) {              \n(1.1--)    j <- 0                     \n(1.2--)    while (j < k) {            \n(1.2.1)      t <@ B.body(t, k * i + j)\n(1.2.2)      j <- j + 1               \n(1.2--)    }                          \n(1.3--)    i <- i + 1                 \n(1----)  }                            \n\npost = true\n\n\n  Goal #6\n  ------------------------------------------------------------------------\n  &1 (left ) : {n, i : int, t : t}\n&2 (right) : {n, k, i, j : int, t : t}\n\npre =\n  ((t{1} = t{2} /\\ (glob B){1} = (glob B){2}) /\\\n   n{1} = k{2} * n{2} /\\ 0 < k{2}) /\\\n  ! n{2} < 0\n\ni <- 0                     (1)  i <- 0                   \n\npost =\n  ((t{1} = t{2} /\\ (glob B){1} = (glob B){2}) /\\\n   0 <= i{2} <= n{2} /\\ 0 < k{2} /\\ n{1} = k{2} * n{2} /\\ i{1} = k{2} * i{2}) /\\\n  forall (B_L : (glob B)) (i_L : int) (t_L : t) (B_R : (glob B)) (i_R : int)\n    (t_R : t),\n    ! i_L < n{1} =>\n    ! i_R < n{2} =>\n    (t_L = t_R /\\ B_L = B_R) /\\\n    0 <= i_R <= n{2} /\\ 0 < k{2} /\\ n{1} = k{2} * n{2} /\\ i_L = k{2} * i_R =>\n    t_L = t_R /\\ B_L = B_R",
+   "kind": "hoare"
+  }
+ },
+ "looping/LoopTransform.ec:Iloop1_loopk": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = (t{1} = t{2} /\\ (glob B){1} = (glob B){2} /\\ n{1} = n{2}) /\\ 0 < k{2}\n\n    ILoop(B).loop1 ~ ILoop(B).loopk \n\npost = res{1} = res{2} /\\ (glob B){1} = (glob B){2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "proc => /=; exlim k{2} => k0.\n  case: (n{2} < 0).\n  + rcondf{2} 2; 1: by move=> &m1; wp; skip => &m2 />; smt (step_gt0).\n    by sim; wp; skip.\n  splitwhile{1} 2 : (i < floor n (step * k0)). \n  seq 2 2: (={glob B, t, n, i}); last by sim;wp;skip.\n  async while [ (fun r => i%r < r), (i{1} + step * k{2})%r ] \n              [ (fun r => i%r < r), (i{2} + step * k{2})%r ]\n              (!(i < floor n (step * k0)){1}) \n              (!(i + step * k <= n){2}) : \n              (={t, glob B, i, n} /\\ k{2} = k0 /\\ 0 < k{2} /\\ (step * k0) %| i{1}).\n  + move=> />;smt (lt_floorE floor_le step_gt0). \n  + move=> v1 v2.\n    rcondt{2} 1. \n    + move=> &1;skip => /> *; smt (step_gt0 lt_floorE floor_le).\n    rcondf{2} 3. \n    + move=> &1. \n      while (j <= k /\\ i = i{1} + step * j).\n      + by wp; call (_:true); skip => /#.",
+   "goal": "(1--)  }                                                    \n\npost = true\n\n\n  Goal #6\n  ------------------------------------------------------------------------\n  Context : 2: {n, k, i, j : int, t : t}\nBound   : [=] 1%r\n\npre =\n  ((t{1} = t /\\ (glob B){1} = (glob B) /\\ i{1} = i /\\ n{1} = n) /\\\n   k = k0 /\\ 0 < k /\\ step * k0 %| i{1}) /\\\n  i + step * k <= n /\\ ! i + step * k <= n\n\n(1----)  while (i + step * k <= n) {\n(1.1--)    j <- 0                   \n(1.2--)    while (j < k) {          \n(1.2.1)      t <@ B.body(t, i)      \n(1.2.2)      i <- i + step          \n(1.2.3)      j <- j + 1             \n(1.2--)    }                        \n(1----)  }                          \n\npost = true\n\n\n  Goal #7\n  ------------------------------------------------------------------------\n  &1 (left ) : {n, i : int, t : t}\n&2 (right) : {n, k, i, j : int, t : t}\n\npre =\n  (k0 = k{2} /\\\n   (t{1} = t{2} /\\ (glob B){1} = (glob B){2} /\\ n{1} = n{2}) /\\ 0 < k{2}) /\\\n  ! n{2} < 0\n\ni <- 0                     (1)  i <- 0                   \n\npost =\n  ((t{1} = t{2} /\\ (glob B){1} = (glob B){2} /\\ i{1} = i{2} /\\ n{1} = n{2}) /\\\n   k{2} = k0 /\\ 0 < k{2} /\\ step * k0 %| i{1}) /\\\n  forall (B_L : (glob B)) (i_L : int) (t_L : t) (B_R : (glob B)) (i_R : int)\n    (t_R : t),\n    ! (i_L < n{1} /\\ i_L < n{1} %/ (step * k0) * (step * k0)) =>\n    ! i_R + step * k{2} <= n{2} =>\n    (t_L = t_R /\\ B_L = B_R /\\ i_L = i_R /\\ n{1} = n{2}) /\\\n    k{2} = k0 /\\ 0 < k{2} /\\ step * k0 %| i_L =>\n    B_L = B_R /\\ t_L = t_R /\\ n{1} = n{2} /\\ i_L = i_R",
+   "kind": "hoare"
+  }
+ },
+ "looping/LoopTransform.ec:Iloop1_loopc": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = t{1} = t{2} /\\ (glob B){1} = (glob B){2} /\\ n{1} = n{2}\n\n    ILoop(B).loop1 ~ ILoop(B).loopc \n\npost = res{1} = res{2} /\\ (glob B){1} = (glob B){2}",
+   "kind": "equiv"
+  },
+  "mid": {
+   "script": "transitivity ILoop(B).loopk\n    (={t, glob B} /\\ n{1} = n{2} /\\ k{2} = c ==> ={res, glob B})\n    (={n,t, glob B} /\\ k{1} = c ==> ={res, glob B}).",
+   "goal": "Current goal (remaining: 4)\n\nType variables: <none>\n\n------------------------------------------------------------------------\nforall &1 &2,\n  t{1} = t{2} /\\ (glob B){1} = (glob B){2} /\\ n{1} = n{2} =>\n  exists (B0 : (glob B)) (arg0 : t * int * int),\n    ((t{1} = arg0.`1 /\\ (glob B){1} = B0) /\\ n{1} = arg0.`2 /\\ arg0.`3 = c) /\\\n    (arg0.`2 = n{2} /\\ arg0.`1 = t{2} /\\ B0 = (glob B){2}) /\\ arg0.`3 = c\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  forall &1 &m &2,\n  res{1} = res{m} /\\ (glob B){1} = (glob B){m} =>\n  res{m} = res{2} /\\ (glob B){m} = (glob B){2} =>\n  res{1} = res{2} /\\ (glob B){1} = (glob B){2}\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  pre = (t{1} = t{2} /\\ (glob B){1} = (glob B){2}) /\\ n{1} = n{2} /\\ k{2} = c\n\n    ILoop(B).loop1 ~ ILoop(B).loopk \n\npost = res{1} = res{2} /\\ (glob B){1} = (glob B){2}\n\n\n  Goal #4\n  ------------------------------------------------------------------------\n  pre = (n{1} = n{2} /\\ t{1} = t{2} /\\ (glob B){1} = (glob B){2}) /\\ k{1} = c\n\n    ILoop(B).loopk ~ ILoop(B).loopc \n\npost = res{1} = res{2} /\\ (glob B){1} = (glob B){2}",
+   "kind": "equiv"
+  }
+ },
+ "looping/LoopTransform.ec:floor_le": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nn: int\nk: int\n------------------------------------------------------------------------\n0 < k => n %/ k * k <= n",
+   "kind": "ambient"
+  }
+ },
+ "looping/LoopTransform.ec:lt_floorE": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nk: int\ni: int\nn: int\n------------------------------------------------------------------------\n0 < k => k %| i => i < n %/ k * k <=> i + k <= n %/ k * k",
+   "kind": "ambient"
+  },
+  "mid": {
+   "script": "move => hk /dvdzP [q] ->.",
+   "goal": "Current goal\n\nType variables: <none>\n\nk: int\ni: int\nn: int\nhk: 0 < k\nq: int\n------------------------------------------------------------------------\nq * k < n %/ k * k <=> q * k + k <= n %/ k * k",
+   "kind": "ambient"
+  }
+ },
+ "looping/LoopTransform.ec:le_floorE": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nk: int\ni: int\nn: int\n------------------------------------------------------------------------\n0 < k => k %| i => i <= n <=> i <= n %/ k * k",
+   "kind": "ambient"
+  }
+ },
+ "looping/LoopTransform.ec:le_floor": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nk: int\ni: int\nn: int\n------------------------------------------------------------------------\n0 < k => k %| i => i <= n => i <= n %/ k * k",
+   "kind": "ambient"
+  },
+  "mid": {
+   "script": "rewrite {1}(divz_eq n k)=> hk /dvdzP [q] ->.",
+   "goal": "Current goal\n\nType variables: <none>\n\nk: int\ni: int\nn: int\nhk: 0 < k\nq: int\n------------------------------------------------------------------------\nq * k <= n %/ k * k + n %% k => q * k <= n %/ k * k",
+   "kind": "ambient"
+  }
+ },
+ "crypto/PRP.eca:IND_bounded": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = true\n\n    IND(PRFi, D).main \n\npost = card (fdom PRFi.m) <= q",
+   "kind": "hoare"
+  }
+ },
+ "crypto/PRP.eca:A_ll": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nS : ASampler{-A}\n------------------------------------------------------------------------\nislossless S.s => islossless A(S).a",
+   "kind": "ambient"
+  },
+  "mid": {
+   "script": "move=> S_ll; proc; inline*; wp.\n  call (_: true).",
+   "goal": "Current goal (remaining: 3)\n\nType variables: <none>\n\nS : ASampler{-A}\nS_ll: islossless S.s\n------------------------------------------------------------------------\nforall (F <: PRF_Oracles{-D}), islossless F.f => islossless D(F).distinguish\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  pre = true\n\n    A(S).F.f \n    [=] 1%r\n\npost = true\n\n\n  Goal #3\n  ------------------------------------------------------------------------\n  Context : hr: {b, b0 : bool}\nBound   : [=] 1%r\n\npre = true\n\n(1)  PRFi.m <- empty<:D, D>   \n\npost = true",
+   "kind": "hoare"
+  }
+ },
+ "crypto/PRP.eca:pr_PRFi_collision": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[IND(PRFi, D).main() @ &m : collision PRFi.m] <=\n(q * (q - 1))%r / 2%r * mu1 dD witness<:D>",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "have ->: mu1 dD witness = mu1 dD maxu by apply /rnd_funi /dD_funi.\n  apply (ler_trans (Pr[Exp(Sample,A).main() @ &m: !uniq Sample.l])).\n  + byequiv => //.",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\npre = (glob D){2} = (glob D){m} /\\ (glob D){1} = (glob D){m}\n\n    IND(PRFi, D).main ~ Exp(Sample, A).main \n\npost = collision PRFi.m{1} => ! uniq Sample.l{2}\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  Pr[Exp(Sample, A).main() @ &m : ! uniq Sample.l] <=\n(q * (q - 1))%r / 2%r * mu1 dD maxu",
+   "kind": "equiv"
+  }
+ },
+ "crypto/PRP.eca:Conclusion_DBounder": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\n`|Pr[IND(RP, DBounder(D)).main() @ &m : res] -\n  Pr[IND(PRFi, DBounder(D)).main() @ &m : res]| <=\n(q * (q - 1))%r / 2%r * mu1 dD witness<:D>",
+   "kind": "pr"
+  }
+ },
+ "crypto/PRP.eca:pr_PRPi_PRPi'_Indirect": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\nPr[IND(RP, D).main() @ &m : res] =\nPr[IND(PRPi'(Indirect), D).main() @ &m : res]",
+   "kind": "pr"
+  },
+  "mid": {
+   "script": "byequiv=> //=.\n  proc.",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\n&1 (left ) : {b : bool}\n&2 (right) : {b : bool}\n\npre = (glob D){2} = (glob D){m} /\\ (glob D){1} = (glob D){m}\n\nRP.init()                  (1)  PRPi'(Indirect).init()               \nb <@ D(RP).distinguish()   (2)  b <@ D(PRPi'(Indirect)).distinguish()\n\npost = b{1} = b{2}",
+   "kind": "hoare"
+  }
+ },
+ "crypto/PRP.eca:Conclusion": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {}\n------------------------------------------------------------------------\n`|Pr[IND(RP, D).main() @ &m : res] - Pr[IND(PRFi, D).main() @ &m : res]| <=\n(q * (q - 1))%r / 2%r * mu1 dD witness<:D>",
+   "kind": "pr"
+  }
+ },
+ "crypto/PRP.eca:DBounder_card": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = PRFi.m = empty<:D, D>\n\n    DBounder(D, PRFi).distinguish \n\npost = card (fdom PRFi.m) <= q",
+   "kind": "hoare"
+  },
+  "mid": {
+   "script": "proc.\n  call (: card (fdom PRFi.m) <= FBounder.c /\\ FBounder.c <= q).",
+   "goal": "Current goal (remaining: 2)\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = card (fdom PRFi.m) <= FBounder.c /\\ FBounder.c <= q\n\n    FBounder(PRFi).f \n\npost = card (fdom PRFi.m) <= FBounder.c /\\ FBounder.c <= q\n\n\n\n\n  Goal #2\n  ------------------------------------------------------------------------\n  Context : hr: {b : bool}\n\npre = PRFi.m = empty<:D, D>\n\n(1)  FBounder.c <- 0          \n\npost =\n  (card (fdom PRFi.m) <= FBounder.c /\\ FBounder.c <= q) &&\n  forall (c : int) (m : (D, D) fmap),\n    card (fdom m) <= c /\\ c <= q => card (fdom m) <= q",
+   "kind": "hoare"
+  }
+ },
+ "crypto/PRP.eca:DBounder_ll": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\nO : PRF_Oracles{-DBounder(D)}\n------------------------------------------------------------------------\nislossless O.f => islossless DBounder(D, O).distinguish",
+   "kind": "ambient"
+  },
+  "mid": {
+   "script": "move=> hll; islossless.",
+   "goal": "Current goal\n\nType variables: <none>\n\nO : PRF_Oracles{-DBounder(D)}\nhll: islossless O.f\n------------------------------------------------------------------------\npre = true\n\n    D(FBounder(O)).distinguish \n    [=] 1%r\n\npost = true",
+   "kind": "hoare"
+  }
+ },
+ "crypto/PRP.eca:PRPi'_Indirect_ll": {
+  "top": {
+   "script": "",
+   "goal": "Current goal\n\nType variables: <none>\n\n------------------------------------------------------------------------\npre = true\n\n    PRPi'(Indirect).f \n    [=] 1%r\n\npost = true",
+   "kind": "hoare"
+  },
+  "mid": {
+   "script": "proc; if=> //=; wp; call Indirect_ll.\nauto=> /> &m x_notin_m.\nhave:= excepted_lossless (RP.m{m}) _.\n+ by exists x{m}.",
+   "goal": "Current goal\n\nType variables: <none>\n\n&m: {x, r : D}\nx_notin_m: x{m} \\notin RP.m{m}\n------------------------------------------------------------------------\nweight (dD \\ rng RP.m{m}) = 1%r =>\nexists (x0 : D), (x0 \\in dD) /\\ ! rng RP.m{m} x0",
+   "kind": "ambient"
+  }
+ }
+}

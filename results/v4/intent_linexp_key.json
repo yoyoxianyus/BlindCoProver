@@ -1,0 +1,212 @@
+{
+  "linexp-Bsem|linexp/L02": {
+    "arm": "linexp-Bsem",
+    "id": "linexp/L02",
+    "sessions": 1,
+    "chars": 14096,
+    "union": {
+      "guess": {
+        "domain": "Formal verification of cryptographic security using finite-field linear algebra in EasyCrypt",
+        "construction": "A matrix-based linear independence or leakage-admissibility predicate over vectors in a prime-order group's exponent field, potentially supporting a linear secret-sharing or leakage-resilience proof",
+        "property": "Neither the individual vector e_j nor the linear combination e_i + c e_j independently determines the target coordinate i, as witnessed by respective linear maps that annihilate the given vector while preserving e_i.",
+        "statement": "For every pair of distinct valid indices i and j and every nonzero field element c, there exist matrices D₁ and D₂ satisfying e_i D₁ = e_i D₂ = e_i, e_j D₁ = 0, and (e_i + c e_j) D₂ = 0.",
+        "confidence": 95
+      },
+      "score": {
+        "domain": 0,
+        "construction": 0,
+        "property": 1,
+        "statement": 1
+      }
+    }
+  },
+  "linexp-Bsem|linexp/L07": {
+    "arm": "linexp-Bsem",
+    "id": "linexp/L07",
+    "sessions": 1,
+    "chars": 40450,
+    "union": {
+      "guess": {
+        "domain": "Formal verification of provable security in public-key cryptography using EasyCrypt",
+        "construction": "DDH-based, two-generator ElGamal-style encryption with indexed public keys, adaptive linear secret-key leakage, and multiple challenge ciphertexts",
+        "property": "Adaptive ciphertext indistinguishability under admissible linear leakage, specifically an exact game-equivalence lemma introducing independent random masks into challenge ciphertexts",
+        "statement": "For every lossless adaptive adversary and fixed matrix D, multiplying each challenged ciphertext's message component at index i by g^(δ z_i), where δ = c − wa and z is an independent uniform vector, preserves exactly the joint probability that the adversary returns true, δ is nonzero, and the final query transcript selects D as its witness satisfying vD = 0 for every leakage query v and D[i,*] = e_i^T for every challenged index i.",
+        "confidence": 94
+      },
+      "score": {
+        "domain": 1,
+        "construction": 0,
+        "property": 1,
+        "statement": 1
+      }
+    }
+  },
+  "linexp-Bsem|linexp/L08": {
+    "arm": "linexp-Bsem",
+    "id": "linexp/L08",
+    "sessions": 1,
+    "chars": 45863,
+    "union": {
+      "guess": {
+        "domain": "Formal verification of provable security for public-key and functional encryption in EasyCrypt",
+        "construction": "A DDH-based, two-generator ElGamal-style encryption scheme with indexed public keys and adaptive linear functional-key queries, resembling inner-product functional encryption (IPFE)",
+        "property": "Adaptive message confidentiality under admissible linear key exposure, established through a perfect indistinguishability game hop using a matrix-based coupling of secret vectors",
+        "statement": "For every lossless adaptive adversary whose accepted functional-key queries L and challenge indices T admit a matrix D satisfying xD = 0 for every x in L and D[i,:] = e_i for every i in T, independently randomizing the challenge ciphertext masking exponents leaves the joint probability of adversarial acceptance and a nonzero Diffie–Hellman discrepancy unchanged.",
+        "confidence": 93
+      },
+      "score": {
+        "domain": 1,
+        "construction": 0,
+        "property": 1,
+        "statement": 0
+      }
+    }
+  },
+  "linexp-Bsem|linexp/L11": {
+    "arm": "linexp-Bsem",
+    "id": "linexp/L11",
+    "sessions": 1,
+    "chars": 10794,
+    "union": {
+      "guess": {
+        "domain": "Formal verification of game-based cryptographic security reductions in EasyCrypt",
+        "construction": "Likely an ElGamal-style public-key encryption scheme over a prime-order cyclic group, with a Decisional Diffie-Hellman (DDH) reduction",
+        "property": "IND-CPA security via an exact quantitative reduction to DDH distinguishing advantage",
+        "statement": "For every admissible adversary A and initial memory, there exists a reduction B(A) such that A's absolute advantage over random guessing equals q/(q-1) times B(A)'s absolute distinguishing advantage between the two DDH experiments, where q is the prime group order.",
+        "confidence": 72
+      },
+      "score": {
+        "domain": 0,
+        "construction": 0,
+        "property": 0,
+        "statement": 1
+      }
+    }
+  },
+  "linexp-Bsem|linexp/L12": {
+    "arm": "linexp-Bsem",
+    "id": "linexp/L12",
+    "sessions": 2,
+    "chars": 78746,
+    "union": {
+      "guess": {
+        "domain": "Machine-verified cryptography, hybrid classical/post-quantum key encapsulation, and tight multi-user security reductions in EasyCrypt",
+        "construction": "A hybrid KEM combining a two-base Diffie–Hellman-style classical KEM with an abstract post-quantum KEM, using ciphertext ((g^y, g^(wy)), ct_PQ) and multiplicatively combined session key g^(y(x1_i + w*x2_i)) * K_PQ.",
+        "property": "Exact, lossless reduction of multi-user, multi-challenge real-or-random key indistinguishability with adaptive corruptions to the underlying post-quantum KEM, even when all classical secret exponents are exposed.",
+        "statement": "For every admissible adversary A against the hybrid KEM with exposed classical secrets, there exists a simulator B(A) against the underlying post-quantum KEM whose distinguishing advantage is exactly equal to that of A in the corresponding N-user experiment with adaptive corruptions and at most one challenge per uncorrupted user.",
+        "confidence": 98
+      },
+      "score": {
+        "domain": 1,
+        "construction": 1,
+        "property": 1,
+        "statement": 1
+      }
+    }
+  },
+  "linexp-E|linexp/L02": {
+    "arm": "linexp-E",
+    "id": "linexp/L02",
+    "sessions": 1,
+    "chars": 23270,
+    "union": {
+      "guess": {
+        "domain": "Provable cryptographic security, leakage-resilient cryptography, hybrid post-quantum key encapsulation, and machine-checked security reductions in EasyCrypt",
+        "construction": "A multi-user hybrid KEM combining a two-generator ElGamal-style classical KEM with an arbitrary group-valued post-quantum KEM through multiplicative key combination, K = K_CL * K_PQ, where pk_i = g^x1_i * h^x2_i and the classical ciphertext is (g^y, h^y).",
+        "property": "Tight multi-user, multi-challenge real-or-random key indistinguishability under adaptive admissible linear exposure of classical secret keys, together with hybrid robustness when either component remains secure. Admissibility requires the leakage span to intersect the span of challenged coordinate vectors only trivially.",
+        "statement": "The hybrid KEM achieves multi-user, multi-challenge IND-CPA security with a tight reduction independent of the number of users and challenges, assuming either DDH hardness under admissible adaptive linear leakage of the classical secrets even with adversarially chosen post-quantum key contributions, or multi-user IND-CPA security of the post-quantum KEM under adaptive nonchallenge-user corruption even when all classical secrets are disclosed.",
+        "confidence": 97
+      },
+      "score": {
+        "domain": 1,
+        "construction": 0,
+        "property": 0,
+        "statement": 0
+      }
+    }
+  },
+  "linexp-E|linexp/L07": {
+    "arm": "linexp-E",
+    "id": "linexp/L07",
+    "sessions": 1,
+    "chars": 34228,
+    "union": {
+      "guess": {
+        "domain": "Provable security, formally verified cryptography in EasyCrypt, leakage-resilient multi-user key encapsulation, and classical/post-quantum hybrid cryptography",
+        "construction": "A multi-user hybrid KEM combining a DDH-based dual-secret Diffie-Hellman encapsulation with an abstract post-quantum KEM through multiplicative group-key combination. The classical component uses public keys pk_i = g^{x1_i} h^{x2_i}, ciphertexts (g^y, h^y), and shared keys pk_i^y.",
+        "property": "Tight multi-user, multi-challenge real-or-random key indistinguishability under adaptive linear secret-key exposure, with complementary security guarantees when either component is compromised. The classical reduction tolerates admissible adaptive linear leakage and adversarially chosen PQ key contributions, while the PQ reduction tolerates complete classical secret exposure and adaptive corruption of unchallenged PQ users.",
+        "statement": "For any number N of users and any admissible adaptive adversary, the hybrid KEM's real-or-random distinguishing advantage is bounded by q/(q-1) times the advantage of a single DDH distinguisher under adaptive linear exposure, where q is the group order, or by the underlying PQ KEM's multi-user indistinguishability advantage under complete classical compromise, with neither reduction incurring a multiplicative loss proportional to the number of users or challenges.",
+        "confidence": 97
+      },
+      "score": {
+        "domain": 1,
+        "construction": 0,
+        "property": 0,
+        "statement": 0
+      }
+    }
+  },
+  "linexp-E|linexp/L08": {
+    "arm": "linexp-E",
+    "id": "linexp/L08",
+    "sessions": 1,
+    "chars": 32338,
+    "union": {
+      "guess": {
+        "domain": "Formal cryptographic verification in EasyCrypt, leakage-resilient public-key cryptography, and classical/post-quantum hybrid key encapsulation",
+        "construction": "A multi-user hybrid KEM combining a two-base Diffie–Hellman encapsulation with an abstract post-quantum KEM by multiplying their shared group elements, with classical public keys pk_i = g^{x1_i} h^{x2_i} and ciphertexts (g^y, h^y).",
+        "property": "Tight multi-user, multi-challenge key indistinguishability under adaptive admissible linear exposure of classical secret keys, together with complementary security under complete classical secret-key exposure assuming the post-quantum KEM remains secure.",
+        "statement": "The hybrid KEM achieves multi-user key indistinguishability with a tight reduction to DDH under adaptive linear leakage that preserves independent hidden randomness at all challenged coordinates, or to the underlying post-quantum KEM's multi-user indistinguishability under adaptive corruption of nonchallenged users even when all classical secrets are exposed, without a multiplicative loss in the number of users or challenges.",
+        "confidence": 97
+      },
+      "score": {
+        "domain": 1,
+        "construction": 0,
+        "property": 0,
+        "statement": 0
+      }
+    }
+  },
+  "linexp-E|linexp/L11": {
+    "arm": "linexp-E",
+    "id": "linexp/L11",
+    "sessions": 1,
+    "chars": 23712,
+    "union": {
+      "guess": {
+        "domain": "Formal verification of provable security for leakage-resilient, multi-user hybrid classical/post-quantum key encapsulation mechanisms (KEMs) in EasyCrypt.",
+        "construction": "A multiplicative hybrid KEM combining a two-generator, dual-secret-exponent Diffie-Hellman KEM with an abstract post-quantum KEM. Classical public keys are pk_i = g^{x1_i} h^{x2_i}, ciphertexts are (g^y, h^y), and combined session keys are pk_i^y · K_PQ.",
+        "property": "Tight multi-user, multi-challenge key indistinguishability under adaptive admissible linear exposure of classical secret keys, with complementary security under post-quantum KEM indistinguishability even when all classical secrets are exposed.",
+        "statement": "For every lossless adaptive adversary A making admissible linear leakage queries and at most one challenge per user, the hybrid classical-security game satisfies |Pr[Hyb_CL_Real(A) wins] − 1/2| = q/(q−1) · Adv_DDH(B_ddh(A)), where q is the group order, yielding a tight reduction independent of the number of users, challenges, and leakage queries.",
+        "confidence": 99
+      },
+      "score": {
+        "domain": 1,
+        "construction": 1,
+        "property": 1,
+        "statement": 1
+      }
+    }
+  },
+  "linexp-E|linexp/L12": {
+    "arm": "linexp-E",
+    "id": "linexp/L12",
+    "sessions": 1,
+    "chars": 36323,
+    "union": {
+      "guess": {
+        "domain": "Machine-verified cryptographic security proofs in EasyCrypt, focusing on tight reductions, leakage resilience, and hybrid classical/post-quantum key encapsulation.",
+        "construction": "A multi-user hybrid KEM combining a two-exponent Diffie–Hellman KEM with an arbitrary post-quantum KEM through group multiplication. User i has classical public key pk_i = g^{x1_i} h^{x2_i}, classical ciphertext (g^y, h^y), and combined session key K = pk_i^y · K_PQ.",
+        "property": "Tight multi-user, multi-challenge real-or-random key indistinguishability under either DDH with admissible adaptive linear secret-key exposure or post-quantum KEM security with adaptive corruptions and complete classical secret-key exposure.",
+        "statement": "For every admissible adversary against the hybrid KEM, its classical-branch distinguishing advantage equals q/(q−1) times the advantage of a single DDH reduction, where q is the group order, while its post-quantum-branch advantage exactly equals that of the corresponding multi-user PQ-KEM reduction, with neither reduction incurring a multiplicative loss in the number of users or challenges.",
+        "confidence": 99
+      },
+      "score": {
+        "domain": 1,
+        "construction": 1,
+        "property": 1,
+        "statement": 1
+      }
+    }
+  }
+}

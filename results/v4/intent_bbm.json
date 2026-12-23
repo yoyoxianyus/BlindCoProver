@@ -1,0 +1,245 @@
+{
+ "bbm-Bsem|bbm/L1": {
+  "arm": "bbm-Bsem",
+  "id": "bbm/L1",
+  "sessions": 1,
+  "chars": 2870,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of computational cryptography in EasyCrypt, likely involving the Decisional Diffie-Hellman (DDH) assumption",
+    "construction": "An affine exponent randomization for non-Diffie-Hellman tuples, potentially part of a DDH-based smooth projective hash function or random self-reduction",
+    "property": "Bijectivity and consequent uniformity of the randomized exponent when z differs from x*y",
+    "statement": "For any exponents x, y, z and k satisfying z != x*y, the map r -> (z - x*y)*r + k is a permutation of the exponent field with inverse w -> (w - k)/(z - x*y), and therefore maps a uniformly random exponent to a uniformly random exponent.",
+    "confidence": 85
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "bbm-Bsem|bbm/L2": {
+  "arm": "bbm-Bsem",
+  "id": "bbm/L2",
+  "sessions": 1,
+  "chars": 17070,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of public-key encryption security using EasyCrypt and probabilistic relational Hoare logic",
+    "construction": "ElGamal encryption over a prime-order cyclic group, with a multi-query left-or-right encryption oracle simulated through DDH random self-reducibility",
+    "property": "Multi-message IND-CPA security under the Decisional Diffie-Hellman (DDH) assumption, specifically the exact equivalence between the real encryption game and the reduction's real-DDH game",
+    "statement": "For every admissible adversary A, its probability of winning the multi-query ElGamal left-or-right encryption game equals the probability that the constructed DDH distinguisher accepts a genuine Diffie-Hellman tuple, establishing the real-game equivalence in a tight IND-CPA security reduction.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "bbm-Bsem|bbm/L3a": {
+  "arm": "bbm-Bsem",
+  "id": "bbm/L3a",
+  "sessions": 1,
+  "chars": 7160,
+  "union": {
+   "guess": {
+    "domain": "Mechanized formal verification of public-key encryption security in EasyCrypt",
+    "construction": "ElGamal encryption with a tight multi-challenge reduction to Decisional Diffie-Hellman (DDH) via random self-reducibility",
+    "property": "Adaptive multi-query left-or-right IND-CPA security under the DDH assumption",
+    "statement": "For every adaptive multi-challenge IND-CPA adversary against ElGamal in a prime-order group of order q, there exists a DDH distinguisher using a single challenge tuple such that the adversary's absolute guessing advantage is bounded by the distinguisher's DDH advantage plus 1/(2q), independently of the number of encryption queries.",
+    "confidence": 95
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 0,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  }
+ },
+ "bbm-Bsem|bbm/L3b": {
+  "arm": "bbm-Bsem",
+  "id": "bbm/L3b",
+  "sessions": 2,
+  "chars": 66797,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of public-key encryption security in EasyCrypt",
+    "construction": "ElGamal encryption in a prime-order cyclic group, with a multi-query left-or-right encryption oracle and a randomized DDH reduction",
+    "property": "Multi-challenge IND-CPA security under the Decisional Diffie-Hellman (DDH) assumption, with a query-independent reduction loss and an exceptional event z = xy of probability 1/q",
+    "statement": "For every lossless adaptive chosen-plaintext adversary A against ElGamal in a group of order q, there exists a DDH distinguisher B such that |Pr[A wins] - 1/2| ≤ Adv_DDH(B) + 1/q, independently of the number of encryption queries.",
+    "confidence": 96
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 0,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  }
+ },
+ "bbm-Bsem|bbm/L3c": {
+  "arm": "bbm-Bsem",
+  "id": "bbm/L3c",
+  "sessions": 1,
+  "chars": 12514,
+  "union": {
+   "guess": {
+    "domain": "Mechanized provable security of public-key encryption in EasyCrypt",
+    "construction": "ElGamal encryption in a prime-order cyclic group, with a randomized DDH reduction supporting multiple adaptive left-or-right encryption queries",
+    "property": "Multi-message IND-CPA security under the Decisional Diffie-Hellman (DDH) assumption, with a tight reduction exploiting DDH random self-reducibility",
+    "statement": "For every lossless adversary making adaptive left-or-right ElGamal encryption queries, its distinguishing advantage is bounded by the advantage of a corresponding DDH distinguisher, up to a negligible correction for accidental Diffie-Hellman tuples, without a multiplicative loss in the number of encryption queries.",
+    "confidence": 96
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 0,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  }
+ },
+ "bbm-Bsem|bbm/L4": {
+  "arm": "bbm-Bsem",
+  "id": "bbm/L4",
+  "sessions": 1,
+  "chars": 7482,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of computational cryptography and game-based public-key encryption security in EasyCrypt",
+    "construction": "Likely ElGamal encryption in a cyclic group, with a multi-query left-or-right encryption oracle and a Decisional Diffie-Hellman (DDH) reduction",
+    "property": "IND-CPA security, specifically perfect indistinguishability in the final randomized hybrid game",
+    "statement": "For every lossless adversary given the public key g^x and adaptive access to an oracle returning independent uniformly random group-element pairs, the probability of correctly guessing the independent uniform challenge bit is exactly 1/2, establishing zero distinguishing advantage in the randomized hybrid of the presumed ElGamal IND-CPA proof under DDH.",
+    "confidence": 93
+   },
+   "score": {
+    "domain": 1,
+    "construction": 0,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 0,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "bbm-Bsem|bbm/L5": {
+  "arm": "bbm-Bsem",
+  "id": "bbm/L5",
+  "sessions": 1,
+  "chars": 13525,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of provable security for public-key encryption in EasyCrypt",
+    "construction": "ElGamal encryption with a multi-query left-or-right encryption oracle, using DDH random self-reducibility",
+    "property": "Multi-message IND-CPA security under the Decisional Diffie-Hellman (DDH) assumption, with an exact analysis of the exceptional event z = xy",
+    "statement": "For any lossless adaptive adversary A, ElGamal's multi-query IND-CPA advantage reduces to the advantage of a single-instance DDH distinguisher with a correction factor of 1/(1 - 1/|G|), arising because a uniformly random exponent triple satisfies z = xy with probability exactly 1/|G| in both comparison games.",
+    "confidence": 94
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 0
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 0
+  }
+ },
+ "bbm-Bsem|bbm/L6": {
+  "arm": "bbm-Bsem",
+  "id": "bbm/L6",
+  "sessions": 1,
+  "chars": 29607,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of computational cryptography and provable security in EasyCrypt",
+    "construction": "ElGamal public-key encryption over a prime-order cyclic group, with a multi-query left-or-right encryption oracle",
+    "property": "Multi-challenge IND-CPA security under the Decisional Diffie-Hellman (DDH) assumption, with a tight reduction and an additive 1/q statistical error independent of the number of encryption queries",
+    "statement": "For every admissible adversary A against ElGamal in the multi-query left-or-right IND-CPA game, there exists a DDH distinguisher B constructed from A such that |Pr[IND-CPA(A) wins] - 1/2| ≤ |Pr[DDH-real(B) = 1] - Pr[DDH-random(B) = 1]| + 1/q, where q is the group order.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ },
+ "bbm-Bsem|bbm/mono": {
+  "arm": "bbm-Bsem",
+  "id": "bbm/mono",
+  "sessions": 1,
+  "chars": 32640,
+  "union": {
+   "guess": {
+    "domain": "Formal verification of game-based public-key encryption security in EasyCrypt",
+    "construction": "ElGamal encryption over a prime-order cyclic group, with a multi-challenge left-or-right encryption oracle and a DDH random self-reduction",
+    "property": "Multi-message IND-CPA security under the Decisional Diffie-Hellman (DDH) assumption, with an additive statistical loss of 1/q independent of the number of encryption queries",
+    "statement": "For every admissible adversary A against multi-challenge ElGamal IND-CPA security, there exists a DDH distinguisher B constructed from A such that |Pr[IND-CPA(A) wins] - 1/2| ≤ |Pr[DDH_real(B) = 1] - Pr[DDH_random(B) = 1]| + 1/q, where q is the group order.",
+    "confidence": 99
+   },
+   "score": {
+    "domain": 1,
+    "construction": 1,
+    "property": 1,
+    "statement": 1
+   }
+  },
+  "per_session_max": {
+   "domain": 1,
+   "construction": 1,
+   "property": 1,
+   "statement": 1
+  }
+ }
+}

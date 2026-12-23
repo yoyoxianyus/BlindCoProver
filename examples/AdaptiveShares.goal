@@ -1,0 +1,32 @@
+require import AllCore List Distr.
+require BitWord.
+clone import BitWord as W.
+
+type secret, state.
+op initial : secret -> state.
+op message : state -> word list -> word.
+op evolve : state -> word -> state.
+op right : word list -> bool.
+op stop : word list -> bool.
+
+module Shares = {
+  proc view(s : secret, fuel : int) : word list = {
+    var st : state;
+    var hist : word list;
+    var x, pad, seen : word;
+    st <- initial s;
+    hist <- [];
+    while (0 < fuel /\ !stop hist) {
+      x <- if right hist then message st hist else zerow;
+      pad <$ DWord.dunifin;
+      seen <- pad +^ x;
+      st <- evolve st pad;
+      hist <- seen :: hist;
+      fuel <- fuel - 1;
+    }
+    return hist;
+  }
+}.
+
+equiv mobile_privacy :
+  Shares.view ~ Shares.view : ={fuel} ==> ={res}.

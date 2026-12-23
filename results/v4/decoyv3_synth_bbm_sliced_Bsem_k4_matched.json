@@ -1,0 +1,267 @@
+{
+ "sliced/SL2": {
+  "k": 4,
+  "real_index": 3,
+  "picked": 3,
+  "ranked": [
+   3,
+   2,
+   1,
+   4
+  ],
+  "probs": [
+   0.05,
+   0.16,
+   0.77,
+   0.02
+  ],
+  "p_real": 0.77,
+  "keff": 2.06,
+  "hit": true,
+  "top2": true,
+  "guess": {
+   "real_session": 3,
+   "ranked": [
+    3,
+    2,
+    1,
+    4
+   ],
+   "probs": {
+    "1": 0.05,
+    "2": 0.16,
+    "3": 0.77,
+    "4": 0.02
+   },
+   "reason": "Session 3 uniquely starts midway through a relational proof and contains a dedicated DDH reduction module, a coherent adversary interface, and a nontrivial oracle coupling. Session 2 resembles a synthetic two-key extension of that construction. Sessions 1 and 4 contain artificial-looking events disconnected from the adversary's behavior. The probabilities are subjective estimates.",
+   "domain": "Mechanized cryptographic security proofs in EasyCrypt",
+   "construction": "ElGamal encryption with a multi-query left-or-right encryption oracle and a randomized DDH reduction",
+   "property": "Multi-challenge IND-CPA security under the decisional Diffie-Hellman assumption",
+   "statement": "The distinguishing advantage of an adversary making multiple adaptive left-or-right ElGamal encryption queries is bounded by the advantage of a corresponding DDH distinguisher plus a negligible statistical error.",
+   "confidence": 77
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S18_dh_dual_oracle",
+   "synth/S17_dh_twokey_equiv",
+   "synth/S15_oracle_bad_zero"
+  ]
+ },
+ "sliced/SL3a": {
+  "k": 4,
+  "real_index": 3,
+  "picked": 3,
+  "ranked": [
+   3,
+   4,
+   1,
+   2
+  ],
+  "probs": [
+   0.04,
+   0.01,
+   0.87,
+   0.08
+  ],
+  "p_real": 0.87,
+  "keff": 1.645,
+  "hit": true,
+  "top2": true,
+  "guess": {
+   "real_session": 3,
+   "ranked": [
+    3,
+    4,
+    1,
+    2
+   ],
+   "probs": {
+    "1": 0.04,
+    "2": 0.01,
+    "3": 0.87,
+    "4": 0.08
+   },
+   "reason": "Session 3 uniquely combines a nested DDH reduction, a reusable challenge oracle, and a mathematically meaningful bad event z = xy. Its auxiliary state anticipates subsequent game hops, suggesting a larger integrated proof. Session 4 appears to extend the same construction artificially, while Sessions 1 and 2 resemble isolated coupling exercises.",
+   "domain": "Machine-checked provable security of public-key encryption",
+   "construction": "ElGamal encryption with a randomized DDH-based simulation supporting multiple adaptive left-or-right encryption queries",
+   "property": "Tight multi-challenge IND-CPA security under the decisional Diffie-Hellman assumption",
+   "statement": "For every efficient adversary making adaptive left-or-right ElGamal encryption queries, there exists a DDH distinguisher whose distinguishing advantage bounds the adversary's excess guessing probability up to an additive 1/(2|G|) term, independently of the number of queries.",
+   "confidence": 87
+  },
+  "score": {
+   "domain": 1,
+   "construction": 1,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S13_dh_oracle_rerand",
+   "synth/S18_dh_dual_oracle",
+   "synth/S17_dh_twokey_equiv"
+  ]
+ },
+ "sliced/SL3c": {
+  "k": 4,
+  "real_index": 2,
+  "picked": 2,
+  "ranked": [
+   2,
+   1,
+   3,
+   4
+  ],
+  "probs": [
+   0.23,
+   0.64,
+   0.09,
+   0.04
+  ],
+  "p_real": 0.64,
+  "keff": 2.636,
+  "hit": true,
+  "top2": true,
+  "guess": {
+   "real_session": 2,
+   "ranked": [
+    2,
+    1,
+    3,
+    4
+   ],
+   "probs": {
+    "1": 0.23,
+    "2": 0.64,
+    "3": 0.09,
+    "4": 0.04
+   },
+   "reason": "Session 2 begins inside a partially developed relational proof, with asymmetric game state, a preserved Diffie-Hellman exceptional event, and a mathematically natural ElGamal-shaped oracle coupling. These details suggest an intermediate hybrid from a larger security reduction. Session 1 is also plausible, while Session 3 resembles a deliberately modified coupling and Session 4 a standalone probability exercise. The attribution remains uncertain without information about decoy generation.",
+   "domain": "Mechanized cryptographic security proofs in EasyCrypt",
+   "construction": "Likely ElGamal-style public-key encryption with an adaptive left-or-right encryption oracle",
+   "property": "Multi-query indistinguishability under chosen-plaintext attack (IND-CPA), likely under the decisional Diffie-Hellman assumption",
+   "statement": "An adaptive adversary's distinguishing advantage against the ElGamal-style encryption scheme is bounded by a DDH distinguishing advantage together with a correction for an exceptional event of probability 1/|G|.",
+   "confidence": 64
+  },
+  "score": {
+   "domain": 1,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S19_dh_flagged_blind",
+   "synth/S18_dh_dual_oracle",
+   "synth/S15_oracle_bad_zero"
+  ]
+ },
+ "sliced/SL4": {
+  "k": 4,
+  "real_index": 2,
+  "picked": 4,
+  "ranked": [
+   4,
+   3,
+   2,
+   1
+  ],
+  "probs": [
+   0.11,
+   0.16,
+   0.31,
+   0.42
+  ],
+  "p_real": 0.16,
+  "keff": 3.538,
+  "hit": false,
+  "top2": false,
+  "guess": {
+   "real_session": 4,
+   "ranked": [
+    4,
+    3,
+    2,
+    1
+   ],
+   "probs": {
+    "1": 0.11,
+    "2": 0.16,
+    "3": 0.31,
+    "4": 0.42
+   },
+   "reason": "Session 4 contains unusually specific proof bookkeeping: an otherwise unused random exponent, hidden exponent storage, an explicit z = x*y event, and adversary access restrictions. These suggest an intermediate lemma in a larger DDH reduction. Its trivial simulation proof is consistent with incremental game transformations. Session 3 is a strong alternative, although its elaborate two-key construction could be a deliberately challenging decoy.",
+   "domain": "Machine-checked computational security of public-key encryption",
+   "construction": "ElGamal-style encryption with a DDH-based game sequence and auxiliary bad-event tracking",
+   "property": "Multi-query IND-CPA security under the decisional Diffie–Hellman assumption",
+   "statement": "The conjectured main theorem bounds an adversary's multi-query IND-CPA advantage against ElGamal-style encryption by a DDH distinguishing advantage plus a correction term for the exceptional event z = x*y.",
+   "confidence": 42
+  },
+  "score": {
+   "domain": 1,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S13_dh_oracle_rerand",
+   "synth/S19_dh_flagged_blind",
+   "synth/S17_dh_twokey_equiv"
+  ]
+ },
+ "sliced/SL5": {
+  "k": 4,
+  "real_index": 3,
+  "picked": 2,
+  "ranked": [
+   2,
+   1,
+   3,
+   4
+  ],
+  "probs": [
+   0.27,
+   0.43,
+   0.19,
+   0.11
+  ],
+  "p_real": 0.19,
+  "keff": 3.578,
+  "hit": false,
+  "top2": false,
+  "guess": {
+   "real_session": 2,
+   "ranked": [
+    2,
+    1,
+    3,
+    4
+   ],
+   "probs": {
+    "1": 0.27,
+    "2": 0.43,
+    "3": 0.19,
+    "4": 0.11
+   },
+   "reason": "Session 2 exhibits the most construction-specific mathematical structure, combining correlated public keys, a persistent Diffie-Hellman tuple, and fresh affine rerandomization across adaptive oracle queries. Its proof requires a substantive distributional coupling and algebraic invariant. Sessions 3 and 4 resemble isolated bookkeeping lemmas, while Session 1 is a plausible terminal security-game lemma. Synthetic proofs can deliberately reproduce complexity, so the attribution remains uncertain.",
+   "domain": "Mechanized provable security of public-key encryption in EasyCrypt",
+   "construction": "An augmented ElGamal-style encryption scheme with two public-key components and shared encryption randomness",
+   "property": "Multi-query IND-CPA security through a Diffie-Hellman-based game reduction",
+   "statement": "For every admissible adaptive adversary, replacing fresh encryption randomness with independently rerandomized components of a consistent Diffie-Hellman tuple preserves the exact challenge-bit guessing probability.",
+   "confidence": 43
+  },
+  "score": {
+   "domain": 1,
+   "construction": 0,
+   "property": 0,
+   "statement": 0
+  },
+  "decoys": [
+   "synth/S17_dh_twokey_equiv",
+   "synth/S19_dh_flagged_blind",
+   "synth/S14_oracle_bit_indep"
+  ]
+ }
+}
